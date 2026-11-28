@@ -89,6 +89,98 @@ function kaSend(msg) {
   setTimeout(() => observer.disconnect(), 30000);
 })();
 
+// v2.6.3: Kick'in "Ödülünü al" düğmesi (üst menüdeki ödül penceresi). Bildirimden
+// gelindiyse (adreste ka_rewards=1) sayfa hazır olunca bir kez açılır.
+function kaOpenRewards(tries = 30) {
+  const b = document.querySelector('nav button[aria-haspopup="dialog"]');
+  if (b) { if (b.getAttribute('aria-expanded') !== 'true') b.click(); return; }
+  if (tries > 0) setTimeout(() => kaOpenRewards(tries - 1), 500);
+}
+try {
+  const u = new URL(location.href);
+  if (u.searchParams.get('ka_rewards') === '1') {
+    u.searchParams.delete('ka_rewards');
+    history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
+    kaOpenRewards();
+  }
+} catch (e) {}
+
+// v2.6.3: Ödül bildirimi için Kick'in anlık kanalı (private-<kullanıcı id>).
+// Bağlantıyı arka plan değil bu sekme açar: Kick'in Centrifugo sunucusu sadece
+// kick.com kaynaklı bağlantıyı kabul ediyor. Jetonları arka plan verir; birden
+// çok Kick sekmesi açıksa sadece biri ("sahip") bağlanır. Sadece ödül olayı
+// arka plana iletilir; başka hiçbir veri okunmaz ya da gönderilmez.
+// var (const değil): eklenti güncellemesinde ve tarayıcı açılışında betik aynı dünyaya yeniden
+// enjekte edilir; const 'already declared' hatası verip ikinci kopyanın hiç çalışmamasına yol açıyordu.
+// Yeniden çalışmada önceki kopyanın açık soketi kapatılır, durum sıfırdan başlar.
+var KA_RW_URL_RE = /^wss:\/\/realtime\.[a-z0-9-]+\.platform\.kick\.com\/connection\/websocket$/;
+if (typeof kaRw !== 'undefined' && kaRw && kaRw.ws) { try { kaRw.ws.close(); } catch (e) {} }
+var kaRw = { ws: null, connected: false, exp: 0, fail: 0, lastMsg: 0, channel: '' };
+function kaRwClose() {
+  const ws = kaRw.ws;
+  kaRw.ws = null; kaRw.connected = false;
+  if (ws) { try { ws.close(1000); } catch (e) {} }
+}
+function kaRwOpen() {
+  return !!(kaRw.ws && kaRw.ws.readyState === 1 && kaRw.connected && Date.now() - kaRw.lastMsg < 70000);
+}
+function kaRwStart(cfg) {
+  if (!cfg || !KA_RW_URL_RE.test(cfg.url || '') || !/^private-\d{1,15}$/.test(cfg.channel || '') ||
+      typeof cfg.ctok !== 'string' || typeof cfg.stok !== 'string') return;
+  kaRwClose();
+  let ws;
+  try { ws = new WebSocket(cfg.url); } catch (e) { kaRw.fail++; return; }
+  kaRw.ws = ws; kaRw.exp = cfg.exp || 0; kaRw.channel = cfg.channel; kaRw.lastMsg = Date.now(); kaRw.staleLogged = false;
+  ws.onopen = () => {
+    try {
+      ws.send(JSON.stringify({ connect: { token: cfg.ctok, name: 'js' }, id: 1 }) + '\n' +
+              JSON.stringify({ subscribe: { channel: cfg.channel, token: cfg.stok }, id: 2 }));
+    } catch (e) {}
+  };
+  ws.onmessage = (e) => {
+    if (kaRw.ws !== ws) return;
+    if (!kaContextAlive()) { kaRwClose(); return; }
+    kaRw.lastMsg = Date.now();
+    const lines = String(e.data || '').split('\n');
+    for (const line of lines) {
+      if (!line) continue;
+      if (line === '{}') { try { ws.send('{}'); } catch (er) {} continue; } // Centrifugo ping
+      let m; try { m = JSON.parse(line); } catch (er) { continue; }
+      if (m.id === 1 && m.connect) { kaRw.connected = true; continue; }
+      if ((m.id === 1 || m.id === 2) && m.error) { kaRw.fail++; kaSend({ type: 'REWARD_RT_STATE', state: `hata ${m.id === 1 ? 'bağlantı' : 'abonelik'} ${m.error.code || ''}` }); kaRwClose(); return; }
+      if (m.id === 2 && m.subscribe) { kaRw.fail = 0; kaSend({ type: 'REWARD_RT_STATE', state: 'bağlandı, dinliyor' }); continue; }
+      const push = m.push;
+      if (!push || push.channel !== kaRw.channel) continue;
+      if (push.disconnect || push.unsubscribe) { kaRwClose(); return; }
+      const ev = push.pub && push.pub.data && push.pub.data.event;
+      if (typeof ev === 'string' && /gamification/i.test(ev)) kaSend({ type: 'REWARD_PUSH', event: ev.slice(0, 120) });
+    }
+  };
+  ws.onclose = (ev) => {
+    if (kaRw.ws !== ws) return;
+    kaSend({ type: 'REWARD_RT_STATE', state: `kapandı (${ev && ev.code}${kaRw.connected ? '' : ', bağlanamadan'})` });
+    if (!kaRw.connected) kaRw.fail++;
+    kaRw.ws = null; kaRw.connected = false;
+  };
+  ws.onerror = () => {};
+}
+async function kaRewardTick() {
+  if (!kaContextAlive()) { kaRwClose(); return; }
+  let r = null;
+  // Teşhis: bağlantı açık görünüp 70 sn'dir hiç mesaj (Kick ping'i dahil) gelmediyse kaydet
+  if (kaRw.ws && kaRw.ws.readyState === 1 && kaRw.connected && Date.now() - kaRw.lastMsg >= 70000 && !kaRw.staleLogged) {
+    kaRw.staleLogged = true;
+    kaSend({ type: 'REWARD_RT_STATE', state: `sessiz kaldı (${Math.round((Date.now() - kaRw.lastMsg) / 1000)} sn mesaj yok), yenilenecek` });
+  }
+  try {
+    r = await chrome.runtime.sendMessage({ type: 'REWARD_TICK', rt: { open: kaRwOpen(), exp: kaRw.exp, fail: kaRw.fail } });
+  } catch (e) { return; }
+  if (!r) return;
+  if (r.stop) { kaRwClose(); kaRw.fail = 0; return; }
+  if (r.rt) kaRwStart(r.rt);
+}
+window.addEventListener('pagehide', kaRwClose);
+
 // ─── 2) Plan C: API Proxy - background SW'in fetchKick proxy isteklerine cevap ───
 //
 // Background SW şu mesajı atar:
@@ -100,6 +192,10 @@ function kaSend(msg) {
 // v2.3.1 fix: SW'den gelen headers (Authorization Bearer dahil) MUTLAKA fetch'e
 // iletilmeli, yoksa kick.com 401 döner. Eski sürümde headers eklenmiyordu.
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  // v2.6.3: ödül hazır bildirimine tıklandı: Kick'in ödül penceresini aç
+  if (msg && msg.type === 'KA_OPEN_REWARDS') { kaOpenRewards(); return false; }
+  // v2.6.3: arka plan, yeniden enjekte etmeden önce bu sekmede canlı bir kopya var mı diye sorar
+  if (msg && msg.type === 'KA_PING') { try { sendResponse({ ok: 1 }); } catch (e) {} return false; }
   if (msg && msg.type === 'KICK_API_PROXY_FETCH' && typeof msg.url === 'string') {
     (async () => {
       try {
@@ -290,7 +386,7 @@ window.addEventListener('message', function kaAdDiagBridge(e) {
   if (!kaContextAlive()) { window.removeEventListener('message', kaAdDiagBridge); return; }
   if (!kaAbNonce || d.n !== kaAbNonce) return;
   if (++kaDiagCount > 40) return;
-  const kind = ['marker', 'adbreak', 'adbreak-end'].includes(d.kind) ? d.kind : null;
+  const kind = ['marker', 'adbreak', 'adbreak-end', 'leak'].includes(d.kind) ? d.kind : null; // v2.6.3: leak = oynatıcıya sızan reklamın sonucu
   if (!kind || typeof d.marker !== 'string' || !d.marker) return;
   kaSend({
     type: 'AD_DIAG', kind,
@@ -321,12 +417,16 @@ window.addEventListener('message', function kaAdDiagBridge(e) {
     // v2.5.62: eklenti güncellendiyse yetim kalan sayaç kendini durdurur
     if (!kaContextAlive()) { clearInterval(timer); return; }
     try {
-      const slug = slugNow();
-      if (!slug) return;
       const v = document.querySelector('video');
       if (!v || v.paused || v.ended || v.readyState < 3) return;
+      const { watchTimeEnabled, rewardNotif } = await chrome.storage.local.get(['watchTimeEnabled', 'rewardNotif']);
+      // v2.6.3: yayın oynarken ödül kontrolüne haber ver (izleme süresi ayarından bağımsız;
+      // arka plan zamanı gelince Kick'e sorar, bu sekme sahipse anlık kanal jetonu döner)
+      if (rewardNotif !== false) kaRewardTick();
+      else kaRwClose();
+      const slug = slugNow();
+      if (!slug) return;
       if (document.visibilityState !== 'visible' && v.muted) return;
-      const { watchTimeEnabled } = await chrome.storage.local.get('watchTimeEnabled');
       if (watchTimeEnabled === false) return;
       kaSend({ type: 'WATCH_TICK', slug, sec: TICK_MS / 1000 });
     } catch (e) {}

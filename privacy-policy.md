@@ -1,6 +1,6 @@
 # KickAlert - Privacy Policy
 
-**Last updated:** October 2026
+**Last updated:** November 2026
 
 ## Overview
 
@@ -27,6 +27,7 @@ All data is stored locally in your browser using `chrome.storage.local` and is n
 - Viewer history data (viewer counts per live channel, used for anomaly detection - local only)
 - Anomaly detection settings (sensitivity level, spike/drop thresholds, enabled state)
 - Default channel alert mode (used by channels without their own bell setting)
+- Kick reward check state, when reward notifications are on (which rewards were already announced, the next check time, the reward images shown in notifications, the streak reminder state and the last 40 reward check events - no account details; the short-lived tokens for Kick's real-time service are kept only in session memory and are cleared when the browser closes)
 - Ad diagnostics log, when ad blocking is on (stream marker names, counts, times, average ad break length and cleaned playlist tag lines - no channel names, addresses or tokens; last 100 entries)
 
 ### What is synced (when Cloud Sync is enabled)
@@ -53,7 +54,7 @@ All settings listed above **except**: custom sound files, notification history, 
 | `declarativeNetRequestWithHostAccess` | Set Referer header for Kick.com API requests |
 | `scripting` | Inject the content script into open kick.com tabs as a reliability fallback (reads only public channel status) |
 | `host: kick.com` | Fetch followed channels and live status; read session cookie for auth |
-| `host: web.kick.com` | Ask Kick which real-time (Pusher) app to connect to, the same request Kick's own website makes; no cookies or personal data are sent |
+| `host: web.kick.com` | Ask Kick which real-time (Pusher) app to connect to, the same request Kick's own website makes; no cookies or personal data are sent. When Kick reward notifications are on, also read your own reward list and streak from Kick with your Kick session, the same requests Kick's website makes |
 | `optional host: Google ad domains` (doubleclick.net, googlesyndication.com, googleadservices.com, imasdk.googleapis.com, adservice.google.com, 2mdn.net, googletagservices.com, kickproduction.api.useinsider.com) | Requested only when you turn on Ad Blocking, so its block rules can stop ad requests made by kick.com pages. Nothing is read from these sites; you can revoke it any time in the browser's extension settings |
 | `optional host: *.kick.com` (and `wss://*.kick.com`) | Requested only when Kick's main real-time service stops working and you allow the backup connection: lets KickAlert connect to Kick's own Centrifugo server (platform.kick.com) for the same public live-stream events. Not asked on install or update; you can revoke it any time in the browser's extension settings |
 | `host: ws-us2.pusher.com` | Connect to Kick's real-time WebSocket service for instant live-stream events |
@@ -63,9 +64,9 @@ All settings listed above **except**: custom sound files, notification history, 
 KickAlert communicates only with:
 
 - **kick.com** - To fetch followed channels and their live status via the official API
-- **web.kick.com** - To get the current connection details (app key and region) for Kick's real-time service. The request contains only a random one-time identifier and the word "web", is sent without cookies, and is repeated at most every 12 hours or when the connection is rejected
+- **web.kick.com** - To get the current connection details (app key and region) for Kick's real-time service. The request contains only a random one-time identifier and the word "web", is sent without cookies, and is repeated at most every 12 hours or when the connection is rejected. When Kick reward notifications are on (Settings > Notifications, on by default), KickAlert also asks web.kick.com, with your own Kick session and exactly as Kick's website does, for your reward list and Daily Reward streak (`/api/v1/gamification/...`) and for a short-lived token to Kick's real-time service for your account (`/api/v1/realtime/auth/...`). The answers are used only in your browser
 - **ws-us2.pusher.com** - Kick's own real-time WebSocket service, used to receive instant live-stream events for channels you follow (only public stream-start events are read)
-- **platform.kick.com** - Kick's own Centrifugo real-time server, used only as a backup when the Pusher service goes quiet and only if you granted the optional *.kick.com permission (same public events, nothing about you is sent)
+- **platform.kick.com** - Kick's own Centrifugo real-time server, used only as a backup when the Pusher service goes quiet and only if you granted the optional *.kick.com permission (same public events, nothing about you is sent). Separately, while a Kick tab is open and Kick reward notifications are on, that Kick tab connects to Kick's real-time server (realtime.*.platform.kick.com) with the token above, as Kick's own website does, only to receive Kick's "reward ready" event for your account
 - **player.kick.com** - To embed live streams in the multi-stream viewer (via iframe); the Multi-Stream chat drawer embeds Kick's own pop-out chat page (kick.com/popout/&lt;channel&gt;/chat)
 - **script.google.com** - Only if you turn on *Share ad diagnostics*: receives the technical ad diagnostics summary (no personal data)
 

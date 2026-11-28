@@ -5,6 +5,22 @@ meaningful milestone rather than every internal build - small consecutive
 patch versions with no user-facing change are folded into the entry that
 follows them.
 
+## v2.6.3 - Kick reward alerts, streak reminder
+
+- **Reward ready notification:** when a Kick reward (Daily Reward or a reward case) becomes claimable, KickAlert shows a notification with that reward's own case image (black background removed, transparent icon) and the label "KickAlert", so it is not confused with Kick's own or another extension's notification. Clicking it opens Kick's reward window. Settings > Notifications: "Notify when a Kick reward is ready" (on by default) with a Test button
+- **How it is detected:** while a Kick tab is open and you are signed in, the Kick tab listens to Kick's own realtime event for your account (the same event Kick uses to light up its reward button), so the alert comes within seconds. As a fallback, the reward list (`/api/v1/gamification/challenges`) is checked on a schedule based on the time left to the next reward (1 to 30 minutes). Each reward is notified once per day window
+- **Streak reminder:** in the last 3 hours before Kick's day resets (UTC 00:00), if today's Daily Reward is not claimed yet, one reminder that names your current streak (checked at most every 30 minutes, at most once per day; skipped when there is no streak to keep; follows quiet hours and the global notification switch). Settings > Notifications: "Remind me before my Daily Reward streak breaks" (on by default) with a Test button
+- **Reward sounds:** two new sounds, "Coin shower" and "Treasure chest". Reward alerts have their own row under "Different sound per event" (default Coin shower)
+- **Developer test panel:** "Reward notification" section at the top of Live status: realtime connection state, last check, next check and the last 40 reward events
+- **Ad blocking:** since November Kick starts stream ad breaks with `#EXT-X-PREFETCH` lines; these are now removed inside an ad break in both fallback layers (marker based and source-label based), and the two layers now run one after the other. `#EXT-X-ENDLIST` is treated as a known tag, so normal stream ends are no longer reported as unknown
+- **Ad diagnostics:** when an ad reaches the fallback layers, the outcome ("removed" or "passed") is now sent to the diagnostics log as its own kind (`leak`, at most once per 45 s). Earlier "ad" rows came from the background monitor of the ad-bearing stream and mean ads that were avoided, not ads that were shown
+- **Duplicate page script fixed:** when the browser started with Kick tabs open, KickAlert could load its Kick page script a second time into a tab where it was already running, so watch time and ad diagnostics could be counted twice. It now asks the tab first and only reloads the script into tabs left without a working copy (for example right after an update). The script also no longer fails with "Identifier has already been declared" when it is loaded again
+- **Notification click fix:** clicking the live alert of a channel named "reward" or "missed" opened the reward window or did nothing instead of opening the stream
+- **Bot score:** known chat bots (BotRix, Kicklet, KickBot, Nightbot, StreamElements, Moobot, Fossabot, and any message with a Kick "bot" badge) no longer count as active chatters. BotRix and Kicklet were added to the default chat bot list
+- New strings (14 languages): `rewardNotifCheckbox`, `rewardNotifHint`, `rewardReadyTitle`, `rewardReadyMsg`, `rewardTestNone`, `streakRemindCheckbox`, `streakRemindHint`, `streakTitle`, `streakMsgClaim`, `streakMsgWatch`, `evTypeReward`, `eventSoundGroupReward`, `eventSoundRewardCoins`, `eventSoundRewardChest`
+- What's New (14 languages): new V0 entry and banner; v2.6.2 and v2.6.1 kept
+- No new permissions. No remote code. New kick.com endpoints only (`/api/v1/gamification/*`, `/api/v1/realtime/*`) and Kick's own realtime server
+
 ## v2.6.2 - Smarter filters, missed-stream summary, volume
 
 - **Viewer threshold in the channel filter:** new "Viewers at least" field in each channel's settings. Below the threshold the alert waits; it comes once the stream reaches it (checked on every background check). Stored per channel as `minViewers`

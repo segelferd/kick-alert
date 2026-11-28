@@ -1191,6 +1191,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     await cleanupNotifiedLives(); // BUG 15 FIX
     await checkSafe();
     await checkQuietTransition(); // v2.6.2
+    checkStreakReminder().catch(() => {}); // v2.6.3: seri hatırlatması (sadece penceredeyse ağ isteği)
 
     // M4: Bu tick sonrası failure penceresini değerlendir, gerekirse alarm aralığını ayarla
     try {
@@ -1217,7 +1218,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== 'local') return;
   // Skip internal keys
-  const internalKeys = ['_liveSlugs', '_notifiedLives', '_lastCheckDone', '_adDiag', '_filterPending', '_quietSince']; // v2.5.74: teşhis deposu
+  const internalKeys = ['_liveSlugs', '_notifiedLives', '_lastCheckDone', '_adDiag', '_filterPending', '_quietSince', '_rewardNext', '_rewardSeen', '_rewardImg', '_rewardRt', '_rewardDiag', '_streakState']; // v2.5.74: teşhis deposu; v2.6.3: ödül kontrolü
   const changedKeys = Object.keys(changes);
   if (changedKeys.every(k => internalKeys.includes(k))) return;
 
@@ -2834,6 +2835,571 @@ async function checkQuietTransition() {
   }
 }
 
+// ─── v2.6.3: Kick ödülü hazır bildirimi ───
+// Kick'in izleme süresi ödülleri (Daily Reward, Sunset Reward Case gibi kampanya
+// kutuları) web.kick.com/api/v1/gamification/challenges ucunda listeleniyor: her
+// birinde condition {progress, threshold, type: 'watch_time_minutes'}, status,
+// window {starts_at, ends_at} ve animations.idle_url var. Kick sayfasında yayın
+// oynarken content.js 30 sn'de bir REWARD_TICK gönderir; burada istek sadece bir
+// sonraki ödülün dolması beklenen zamanda atılır (kalan dakika kadar sonra, en
+// az 1, en çok 30 dk). Bildirimde her ödülün kendi kutu görseli kullanılır
+// (idle_url + '.gif' ilk kare, kare kırpılmış PNG); görsel alınamazsa eklenti
+// ikonu. Tıklayınca açık Kick sekmesinde ödül penceresi açılır.
+const REWARD_API_URL = 'https://web.kick.com/api/v1/gamification/challenges';
+const REWARD_NEXT_KEY = '_rewardNext';   // bir sonraki kontrol zamanı (ms)
+const REWARD_SEEN_KEY = '_rewardSeen';   // { 'id|starts_at': bildirildiği an }
+const REWARD_IMG_KEY = '_rewardImg';     // { idle_url: { du, at } } görsel önbelleği
+const REWARD_MIN_GAP_MS = 60 * 1000;
+const REWARD_MAX_GAP_MS = 30 * 60 * 1000;
+const REWARD_ERR_GAP_MS = 15 * 60 * 1000;
+let _rewardBusy = false;
+
+function _rewardKey(c) {
+  return `${c.id}|${(c.window && c.window.starts_at) || ''}`;
+}
+
+function _rewardIsReady(c, now) {
+  if (!c || !c.id || c.claimed_at || c.status === 'claimed' || c.status === 'expired') return false;
+  const cond = c.condition || {};
+  if (typeof cond.progress !== 'number' || typeof cond.threshold !== 'number' || cond.threshold <= 0) return false;
+  if (cond.progress < cond.threshold) return false;
+  const end = c.window && c.window.ends_at ? Date.parse(c.window.ends_at) : NaN;
+  if (!isNaN(end) && end <= now) return false;
+  return true;
+}
+
+// Bir sonraki kontrol: dolmamış izleme süresi ödüllerinin en kısa kalan dakikası
+// (izleme gerçek zamandan hızlı birikemez), yoksa pencerenin bitişi, en çok 30 dk.
+function _rewardNextGap(list, now) {
+  let gap = REWARD_MAX_GAP_MS;
+  for (const c of list) {
+    if (!c || c.claimed_at || c.status === 'claimed') {
+      const end = c && c.window && c.window.ends_at ? Date.parse(c.window.ends_at) : NaN;
+      if (!isNaN(end) && end > now) gap = Math.min(gap, end - now + 2 * 60 * 1000);
+      continue;
+    }
+    const cond = c.condition || {};
+    if (cond.type === 'watch_time_minutes' && typeof cond.progress === 'number' && typeof cond.threshold === 'number') {
+      const left = cond.threshold - cond.progress;
+      if (left > 0) gap = Math.min(gap, left * 60 * 1000);
+    }
+  }
+  return Math.max(REWARD_MIN_GAP_MS, Math.min(REWARD_MAX_GAP_MS, gap));
+}
+
+async function fetchRewardChallenges() {
+  const token = await KickAPI.getSessionToken();
+  if (!token) return { error: 'nologin' };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const r = await fetch(REWARD_API_URL, {
+      headers: { 'Accept': 'application/json', 'X-App-Platform': 'web', 'Authorization': 'Bearer ' + token },
+      credentials: 'include', redirect: 'error', signal: ctrl.signal,
+    });
+    if (r.status === 401) return { error: 'nologin' };
+    if (!r.ok) return { error: 'http' + r.status };
+    const j = await r.json();
+    return { list: Array.isArray(j && j.data) ? j.data : [] };
+  } catch (e) {
+    return { error: (e && e.name === 'AbortError') ? 'timeout' : 'net' };
+  } finally { clearTimeout(timer); }
+}
+
+
+// v2.6.3: Kutunun ilk karesinden şeffaf PNG ikon. Kick'in kutu animasyonları siyah
+// zemin üzerinde (alfa yok). Kenarlardan başlayan koyu bölge (en parlak kanal <= 8)
+// taşma doldurmayla zemin sayılıp şeffaf yapılır, zemine değen koyu kenar pikselleri
+// yumuşatılır, en büyük parça (kutu) dışındakiler (ör. kampanya alt yazısı) atılır,
+// kutu kare tuvalin ortasına sığdırılır. Zemin bulunamazsa eski kare kırpma kullanılır.
+const REWARD_IMG_VER = 'v2|';
+function rewardCaseIcon(bm, S) {
+  const W = bm.width, H = bm.height, N = W * H;
+  const src = new OffscreenCanvas(W, H);
+  const sctx = src.getContext('2d', { willReadFrequently: true });
+  sctx.drawImage(bm, 0, 0);
+  const out = new OffscreenCanvas(S, S);
+  const octx = out.getContext('2d');
+  octx.imageSmoothingQuality = 'high';
+  const squareFallback = () => {
+    const side = Math.round(Math.min(W, H) * 0.75);
+    const sx = Math.max(0, Math.round((W - side) / 2));
+    const sy = Math.max(0, Math.min(H - side, Math.round(H * 0.42 - side / 2)));
+    octx.drawImage(bm, sx, sy, side, side, 0, 0, S, S);
+    return out;
+  };
+  try {
+    const img = sctx.getImageData(0, 0, W, H);
+    const d = img.data;
+    const T = 8, T2 = 50;
+    const lum = new Uint8Array(N);
+    for (let i = 0, j = 0; i < N; i++, j += 4) lum[i] = Math.max(d[j], d[j + 1], d[j + 2]);
+    const bg = new Uint8Array(N);
+    const q = new Int32Array(N);
+    let qh = 0, qt = 0;
+    const seed = (i) => { if (!bg[i] && lum[i] <= T) { bg[i] = 1; q[qt++] = i; } };
+    for (let x = 0; x < W; x++) { seed(x); seed((H - 1) * W + x); }
+    for (let y = 0; y < H; y++) { seed(y * W); seed(y * W + W - 1); }
+    while (qh < qt) {
+      const i = q[qh++], x = i % W;
+      if (x > 0) seed(i - 1);
+      if (x < W - 1) seed(i + 1);
+      if (i >= W) seed(i - W);
+      if (i < N - W) seed(i + W);
+    }
+    let bgCount = qt;
+    if (bgCount < N * 0.2) return squareFallback();
+    // En büyük ön plan parçası
+    const lab = new Int32Array(N);
+    let best = 0, bestId = 0, bx0 = 0, by0 = 0, bx1 = 0, by1 = 0, id = 0;
+    for (let s0 = 0; s0 < N; s0++) {
+      if (bg[s0] || lab[s0]) continue;
+      id++; lab[s0] = id; qh = 0; qt = 0; q[qt++] = s0;
+      let cnt = 0, x0 = W, y0 = H, x1 = 0, y1 = 0;
+      while (qh < qt) {
+        const i = q[qh++], x = i % W, y = (i - x) / W;
+        cnt++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i < N - W ? i + W : -1];
+        for (const n of nb) if (n >= 0 && !bg[n] && !lab[n]) { lab[n] = id; q[qt++] = n; }
+      }
+      if (cnt > best) { best = cnt; bestId = id; bx0 = x0; by0 = y0; bx1 = x1; by1 = y1; }
+    }
+    if (best < N * 0.02) return squareFallback();
+    for (let i = 0, j = 3; i < N; i++, j += 4) {
+      if (bg[i] || lab[i] !== bestId) { d[j] = 0; continue; }
+      const x = i % W;
+      const edge = (x > 0 && bg[i - 1]) || (x < W - 1 && bg[i + 1]) || (i >= W && bg[i - W]) || (i < N - W && bg[i + W]);
+      if (edge) d[j] = Math.round(Math.max(0, Math.min(1, (lum[i] - T) / (T2 - T))) * 255);
+    }
+    sctx.putImageData(img, 0, 0);
+    const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
+    const scale = S / (Math.max(bw, bh) * 1.08);
+    const dw = bw * scale, dh = bh * scale;
+    octx.drawImage(src, bx0, by0, bw, bh, (S - dw) / 2, (S - dh) / 2, dw, dh);
+    return out;
+  } catch (e) {
+    return squareFallback();
+  }
+}
+
+// Kutu görselinin ilk karesinden 160 px şeffaf PNG (data URL), bkz. rewardCaseIcon.
+async function getRewardImage(c) {
+  const fallback = chrome.runtime.getURL('icons/icon128.png');
+  const base = c && c.animations && typeof c.animations.idle_url === 'string' ? c.animations.idle_url : '';
+  if (!/^https:\/\/static\.kick\.com\/rewards\/[A-Za-z0-9._\/-]+$/.test(base)) return fallback;
+  try {
+    const cache = (await chrome.storage.local.get(REWARD_IMG_KEY))[REWARD_IMG_KEY] || {};
+    const ck = REWARD_IMG_VER + base;
+    const hit = cache[ck];
+    if (hit && hit.du && Date.now() - hit.at < 7 * 24 * 3600 * 1000) return hit.du;
+    if (typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap !== 'function') return fallback;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    let blob;
+    try {
+      const r = await fetch(base + '.gif', { credentials: 'omit', signal: ctrl.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      blob = await r.blob();
+    } finally { clearTimeout(timer); }
+    const bm = await createImageBitmap(blob);
+    const cv = rewardCaseIcon(bm, 160);
+    if (bm.close) bm.close();
+    const png = await cv.convertToBlob({ type: 'image/png' });
+    const du = await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onloadend = () => resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(png);
+    });
+    const keys = Object.keys(cache).sort((a, b) => (cache[a].at || 0) - (cache[b].at || 0));
+    while (keys.length >= 8) delete cache[keys.shift()];
+    for (const k of Object.keys(cache)) if (!k.startsWith(REWARD_IMG_VER)) delete cache[k]; // eski biçim önbellek
+    cache[ck] = { du, at: Date.now() };
+    await chrome.storage.local.set({ [REWARD_IMG_KEY]: cache });
+    return du;
+  } catch (e) {
+    KLog.info('RWD-05', `Ödül görseli alınamadı (${e && e.message}), eklenti ikonu kullanılacak`);
+    return fallback;
+  }
+}
+
+async function showRewardNotification(c, isTest) {
+  await Utils.ensureI18n();
+  const name = (c && typeof c.name === 'string' && c.name.trim()) ? c.name.trim().slice(0, 80) : 'Kick';
+  const opts = {
+    type: 'basic',
+    iconUrl: await getRewardImage(c),
+    title: Utils.i18n('rewardReadyTitle') || 'Your reward is ready!',
+    message: Utils.i18n('rewardReadyMsg', [name]) || `${name} can be claimed now.`,
+    priority: 1,
+  };
+  // Mo'Kick gibi sayfa bildirimleri 'kick.com' gösteriyor; bizimki karışmasın diye eklenti adı
+  if (!IS_FIREFOX) opts.contextMessage = 'KickAlert';
+  // v2.6.3: ödüle özel ses (Ayarlar > Olay sesleri > Kick ödülleri; varsayılan "Bozuk para yağmuru")
+  const snd = await resolveEventSound(null, 'reward');
+  if (!IS_FIREFOX) opts.silent = !snd.system;
+  chrome.notifications.create(`kickalert-reward-${isTest ? 'test' : 'r'}-${Date.now()}`, opts);
+  if (snd.type) await playEventSoundFile(snd.choice, snd.volume);
+}
+
+// v2.6.3: Ödül bildirimi teşhis kaydı (Test paneli > Durum > Ödül bildirimi).
+// Son 40 olay: jeton, anlık kanal durumu, Kick olayı, kontrol, bildirim. Kişisel veri yok.
+const REWARD_DIAG_KEY = '_rewardDiag';
+let _rewardDiagChain = Promise.resolve();
+function rwDiag(kind, msg) {
+  _rewardDiagChain = _rewardDiagChain.then(async () => {
+    try {
+      const cur = (await chrome.storage.local.get(REWARD_DIAG_KEY))[REWARD_DIAG_KEY] || [];
+      cur.push({ t: Date.now(), k: kind, m: String(msg || '').slice(0, 160) });
+      while (cur.length > 40) cur.shift();
+      await chrome.storage.local.set({ [REWARD_DIAG_KEY]: cur });
+    } catch (e) {}
+  });
+  return _rewardDiagChain;
+}
+
+async function checkRewards(force, via) {
+  if (_rewardBusy) { if (force) rwDiag('kontrol', 'başka kontrol sürüyordu, atlandı'); return; }
+  _rewardBusy = true;
+  try {
+    const now = Date.now();
+    if (!force) {
+      if ((await Storage.get(StorageKeys.REWARD_NOTIF)) === false) return;
+      const next = (await chrome.storage.local.get(REWARD_NEXT_KEY))[REWARD_NEXT_KEY] || 0;
+      if (now < next) return;
+    }
+    const res = await fetchRewardChallenges();
+    if (res.error) {
+      await chrome.storage.local.set({ [REWARD_NEXT_KEY]: now + (res.error === 'nologin' ? REWARD_MAX_GAP_MS : REWARD_ERR_GAP_MS) });
+      rwDiag('kontrol', `ödül listesi alınamadı (${res.error})`);
+      KLog.info('RWD-02', `Ödül listesi alınamadı (${res.error})`);
+      return;
+    }
+    const list = res.list;
+    let gap = _rewardNextGap(list, now);
+    const ready = list.filter(c => _rewardIsReady(c, now));
+    if (ready.length) {
+      const seen = (await chrome.storage.local.get(REWARD_SEEN_KEY))[REWARD_SEEN_KEY] || {};
+      for (const k of Object.keys(seen)) if (now - seen[k] > 3 * 24 * 3600 * 1000) delete seen[k];
+      const fresh = ready.filter(c => !seen[_rewardKey(c)]);
+      if (fresh.length) {
+        const canShow = (await Storage.getShowNotification()) && !(await isQuietNow());
+        if (canShow) {
+          for (const c of fresh) {
+            await showRewardNotification(c, false);
+            const lag = _rewardPushAt ? Math.round((Date.now() - _rewardPushAt) / 1000) : null;
+            rwDiag('bildirim', `${c.name || c.id} · ${via || 'zamanlı'}${via === 'anlık' && lag !== null ? ` · Kick olayından ${lag} sn sonra` : ''}`);
+            seen[_rewardKey(c)] = now;
+            KLog.info('RWD-03', `Ödül hazır bildirimi: ${c.name || c.id}`);
+          }
+        } else {
+          // Bildirimler kapalı ya da duraklatma/sessiz saat: işaretleme, 15 dk sonra yeniden bak
+          gap = Math.min(gap, REWARD_ERR_GAP_MS);
+          KLog.info('RWD-04', `Ödül hazır ama bildirim şu an gösterilemiyor (${fresh.length} ödül), sonra yeniden denenecek`);
+        }
+      }
+      await chrome.storage.local.set({ [REWARD_SEEN_KEY]: seen });
+    }
+    await chrome.storage.local.set({ [REWARD_NEXT_KEY]: now + gap });
+    rwDiag('kontrol', `${via || 'zamanlı'}: ${list.length} ödül, ${ready.length} hazır, sonraki ${Math.round(gap / 60000)} dk sonra`);
+    KLog.debug('RWD-01', `Ödüller kontrol edildi: ${list.length} ödül, ${ready.length} hazır, sonraki kontrol ${Math.round(gap / 60000)} dk sonra`);
+  } catch (e) {
+    KLog.warn('RWD-99', 'Ödül kontrolü hatası', e);
+  } finally {
+    _rewardBusy = false;
+  }
+}
+
+// Ayarlar'daki [Test]: gerçek ödül listesinden önizleme bildirimi (hazır olan varsa o)
+async function testRewardNotification() {
+  const res = await fetchRewardChallenges();
+  if (res.error) return { success: false, error: res.error };
+  const now = Date.now();
+  const pick = res.list.find(c => _rewardIsReady(c, now)) || res.list.find(c => c && c.featured) || res.list[0];
+  if (!pick) return { success: false, error: 'none' };
+  await showRewardNotification(pick, true);
+  return { success: true, name: pick.name || '' };
+}
+
+// ─── v2.6.3: Günlük ödül serisi hatırlatması ───
+// Kick'in Daily Reward'ı (contributes_to_streak) her gün UTC 00:00'da sıfırlanır;
+// alınmazsa seri bozulur. Kick'in günü bitmeden 3 saat önce Daily Reward hâlâ
+// alınmadıysa (dolmadıysa kalan dakikayı, dolduysa "al" hatırlatmasını) tek bildirim.
+// Ana alarm her turda checkStreakReminder() çağırır; ağ isteği sadece hatırlatma
+// penceresinde ve en sık 30 dk'da bir atılır. Seri 0 ise hatırlatılmaz.
+const STREAK_URL = 'https://web.kick.com/api/v1/gamification/streak?window_size=7';
+const STREAK_STATE_KEY = '_streakState';
+const STREAK_LEAD_MS = 3 * 60 * 60 * 1000;
+const STREAK_LAST_MS = 5 * 60 * 1000;
+let _streakBusy = false;
+
+function _nextUtcMidnight(now) {
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+}
+
+async function fetchStreakCount() {
+  try {
+    const token = await KickAPI.getSessionToken();
+    if (!token) return null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const r = await fetch(STREAK_URL, {
+        headers: { 'Accept': 'application/json', 'X-App-Platform': 'web', 'Authorization': 'Bearer ' + token },
+        credentials: 'include', redirect: 'error', signal: ctrl.signal,
+      });
+      if (!r.ok) return null;
+      const j = await r.json();
+      const n = j && j.data && j.data.current_streak;
+      return typeof n === 'number' ? n : null;
+    } finally { clearTimeout(timer); }
+  } catch (e) { return null; }
+}
+
+function _dailyChallenge(list) {
+  return list.find(c => c && c.contributes_to_streak === true) ||
+         list.find(c => c && c.recurrence === 'daily' && /daily/i.test(c.name || '')) || null;
+}
+
+async function showStreakNotification(daily, streak, isTest) {
+  await Utils.ensureI18n();
+  let end = Date.parse(daily.window && daily.window.ends_at);
+  if (isNaN(end)) end = _nextUtcMidnight(Date.now()); // Kick bitişi vermezse UTC gece yarısı
+  let endText = '';
+  {
+    const lang = String(Utils.getCurrentLang ? Utils.getCurrentLang() : 'en').replace('_', '-');
+    try { endText = new Date(end).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { endText = new Date(end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  }
+  const streakText = typeof streak === 'number' ? String(streak) : '-';
+  const cond = daily.condition || {};
+  const ready = typeof cond.progress === 'number' && typeof cond.threshold === 'number' && cond.progress >= cond.threshold;
+  const left = ready ? 0 : Math.max(1, Math.ceil((cond.threshold || 0) - (cond.progress || 0)));
+  const message = ready
+    ? Utils.i18n('streakMsgClaim', [endText, streakText])
+    : Utils.i18n('streakMsgWatch', [String(left), endText, streakText]);
+  const opts = {
+    type: 'basic',
+    iconUrl: await getRewardImage(daily),
+    title: Utils.i18n('streakTitle'),
+    message,
+    priority: 1,
+  };
+  if (!IS_FIREFOX) opts.contextMessage = 'KickAlert';
+  const snd = await resolveEventSound(null, 'reward'); // v2.6.3: ödül sesiyle aynı
+  if (!IS_FIREFOX) opts.silent = !snd.system;
+  chrome.notifications.create(`kickalert-reward-streak${isTest ? '-test' : ''}-${Date.now()}`, opts);
+  if (snd.type) await playEventSoundFile(snd.choice, snd.volume);
+}
+
+async function checkStreakReminder() {
+  if (_streakBusy) return;
+  _streakBusy = true;
+  try {
+    if ((await Storage.get(StorageKeys.STREAK_REMIND)) === false) return;
+    const now = Date.now();
+    const st = (await chrome.storage.local.get(STREAK_STATE_KEY))[STREAK_STATE_KEY] || {};
+    const end = (st.windowEnd && st.windowEnd > now) ? st.windowEnd : _nextUtcMidnight(now);
+    if (now < end - STREAK_LEAD_MS || now > end - STREAK_LAST_MS) return;
+    if (st.doneFor === end) return;
+    if (st.lastFetch && now - st.lastFetch < 30 * 60 * 1000) return;
+    st.lastFetch = now;
+    const res = await fetchRewardChallenges();
+    if (res.error) { await chrome.storage.local.set({ [STREAK_STATE_KEY]: st }); rwDiag('seri', `ödül listesi alınamadı (${res.error})`); return; }
+    const daily = _dailyChallenge(res.list);
+    if (!daily) { st.doneFor = end; await chrome.storage.local.set({ [STREAK_STATE_KEY]: st }); return; }
+    const realEnd = Date.parse(daily.window && daily.window.ends_at);
+    if (!isNaN(realEnd) && realEnd !== end) {
+      // Kick'in günü UTC gece yarısından farklıysa gerçek bitişe göre yeniden dene
+      st.windowEnd = realEnd; st.lastFetch = 0;
+      await chrome.storage.local.set({ [STREAK_STATE_KEY]: st });
+      return;
+    }
+    if (daily.claimed_at || daily.status === 'claimed') {
+      st.doneFor = end;
+      await chrome.storage.local.set({ [STREAK_STATE_KEY]: st });
+      rwDiag('seri', 'Daily Reward bugün alınmış, hatırlatma gerekmedi');
+      return;
+    }
+    const streak = await fetchStreakCount();
+    if (streak === 0) {
+      st.doneFor = end;
+      await chrome.storage.local.set({ [STREAK_STATE_KEY]: st });
+      rwDiag('seri', 'seri 0, hatırlatma gerekmedi');
+      return;
+    }
+    if (!(await Storage.getShowNotification()) || (await isQuietNow())) {
+      await chrome.storage.local.set({ [STREAK_STATE_KEY]: st });
+      rwDiag('seri', 'hatırlatma zamanı ama bildirim şu an gösterilemiyor, 30 dk sonra yeniden');
+      return;
+    }
+    await showStreakNotification(daily, streak, false);
+    st.doneFor = end;
+    await chrome.storage.local.set({ [STREAK_STATE_KEY]: st });
+    const c = daily.condition || {};
+    rwDiag('seri', `hatırlatma gösterildi (seri ${streak === null ? '?' : streak}, ${c.progress}/${c.threshold} dk, ${daily.status})`);
+  } catch (e) {
+    KLog.warn('RWD-20', 'Seri hatırlatması hatası', e);
+  } finally {
+    _streakBusy = false;
+  }
+}
+
+// Ayarlar'daki seri hatırlatması [Test]: o anki gerçek duruma göre önizleme
+async function testStreakNotification() {
+  const res = await fetchRewardChallenges();
+  if (res.error) return { success: false, error: res.error };
+  const daily = _dailyChallenge(res.list);
+  if (!daily) return { success: false, error: 'none' };
+  const streak = await fetchStreakCount();
+  await showStreakNotification(daily, streak, true);
+  return { success: true };
+}
+
+// Bildirime tıklanınca: açık Kick sekmesinde ödül penceresini aç, yoksa Kick'i aç
+async function openKickRewards() {
+  try {
+    const tabs = await chrome.tabs.query({ url: 'https://kick.com/*' });
+    if (tabs && tabs.length) {
+      const tab = tabs.find(t => t.active) || tabs.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0))[0];
+      await chrome.tabs.update(tab.id, { active: true });
+      try { await chrome.windows.update(tab.windowId, { focused: true }); } catch (e) {}
+      try { await chrome.tabs.sendMessage(tab.id, { type: 'KA_OPEN_REWARDS' }); } catch (e) {}
+      return;
+    }
+  } catch (e) {}
+  await chrome.tabs.create({ url: 'https://kick.com/?ka_rewards=1' });
+}
+
+// ─── v2.6.3: Ödül bildirimi için Kick'in kendi anlık kanalı ───
+// Kick, izleme hedefi dolunca kullanıcının özel kanalına (private-<kullanıcı id>)
+// App\Events\GamificationWatchTimeGoalReached olayı yollar. Bu kanal Kick'in
+// Centrifugo sunucusunda, sadece kullanıcıya verilen iki jetonla dinlenebilir:
+//   POST web.kick.com/api/v1/realtime/auth/connection {client_id} → bağlantı jetonu
+//        (JWT, sub = kullanıcı id, ~45 dk)
+//   POST web.kick.com/api/v1/realtime/auth/channel {channel} → kanal jetonu (~60 dk)
+// Centrifugo kick.com dışından gelen bağlantıyı kabul etmiyor; bu yüzden bağlantıyı
+// yayın oynayan Kick sekmesindeki content.js açar (tek sekme "sahip" olur, 90 sn
+// tick gelmezse sahiplik başka sekmeye geçer). Jetonları burada alıp sahibe veririz.
+// Olay gelince checkRewards(true) ile ödül listesi okunur ve kutunun kendi görseliyle
+// bildirim gösterilir. Zamanlanmış kontrol (checkRewards(false)) yedek olarak kalır.
+const REWARD_AUTH_CONN_URL = 'https://web.kick.com/api/v1/realtime/auth/connection';
+const REWARD_AUTH_CHAN_URL = 'https://web.kick.com/api/v1/realtime/auth/channel';
+const REWARD_RT_STATE_KEY = '_rewardRt';
+const REWARD_RT_OWNER_STALE_MS = 90 * 1000;
+const REWARD_RT_REFRESH_BEFORE_MS = 5 * 60 * 1000;
+let _rewardRtMem = null;          // storage.session yoksa yedek
+let _rewardRtTokenAt = 0;
+let _rewardPushAt = 0;
+
+async function _rewardRtState() {
+  try {
+    if (chrome.storage.session) return (await chrome.storage.session.get(REWARD_RT_STATE_KEY))[REWARD_RT_STATE_KEY] || {};
+  } catch (e) {}
+  return _rewardRtMem || {};
+}
+async function _rewardRtSave(st) {
+  _rewardRtMem = st;
+  try { if (chrome.storage.session) await chrome.storage.session.set({ [REWARD_RT_STATE_KEY]: st }); } catch (e) {}
+}
+
+function _jwtClaims(t) {
+  try {
+    const p = String(t).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(p + '='.repeat((4 - p.length % 4) % 4)));
+  } catch (e) { return null; }
+}
+
+async function _rewardAuthPost(url, body, token) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'accept': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(body), credentials: 'include', cache: 'no-store', redirect: 'error', signal: ctrl.signal,
+    });
+    if (r.status === 401) return { error: 'nologin' };
+    if (!r.ok) return { error: 'http' + r.status };
+    const j = await r.json();
+    const t = j && j.data && j.data.token;
+    return (typeof t === 'string' && t.length > 20) ? { token: t } : { error: 'notoken' };
+  } catch (e) {
+    return { error: (e && e.name === 'AbortError') ? 'timeout' : 'net' };
+  } finally { clearTimeout(timer); }
+}
+
+async function fetchRewardRtTokens() {
+  const session = await KickAPI.getSessionToken();
+  if (!session) return { error: 'nologin' };
+  const c = await _rewardAuthPost(REWARD_AUTH_CONN_URL, { client_id: crypto.randomUUID() }, session);
+  if (c.error) return c;
+  const cc = _jwtClaims(c.token);
+  const uid = cc && /^\d{1,15}$/.test(String(cc.sub || '')) ? String(cc.sub) : '';
+  if (!uid) return { error: 'nologin' };   // anonim jeton: kullanıcı oturumu yok
+  const channel = 'private-' + uid;
+  const s = await _rewardAuthPost(REWARD_AUTH_CHAN_URL, { channel }, session);
+  if (s.error) return s;
+  let url;
+  try { url = await fetchCentrifugoUrlFromKick(); } catch (e) { return { error: 'nourl' }; }
+  const sc = _jwtClaims(s.token);
+  const now = Date.now();
+  const exps = [cc && cc.exp, sc && sc.exp].filter(x => typeof x === 'number').map(x => x * 1000);
+  const exp = exps.length ? Math.min(...exps) : now + 40 * 60 * 1000;
+  return { rt: { url, ctok: c.token, stok: s.token, channel, exp } };
+}
+
+// content.js her 30 sn'de (yayın oynarken) bağlantı durumunu bildirir:
+// rt = { open, exp, fail }. Sahip sekmeye gerekirse yeni jeton döner.
+async function rewardRtTick(sender, rt) {
+  if ((await Storage.get(StorageKeys.REWARD_NOTIF)) === false) return { stop: true };
+  const tabId = sender && sender.tab && sender.tab.id;
+  if (typeof tabId !== 'number') return {};
+  const now = Date.now();
+  const st = await _rewardRtState();
+  if (st.backoffUntil && now < st.backoffUntil) return {};
+  if (st.owner && st.owner.tabId !== tabId && now - st.owner.at < REWARD_RT_OWNER_STALE_MS) return {};
+  const fail = rt && typeof rt.fail === 'number' ? rt.fail : 0;
+  if (fail >= 3) {
+    await _rewardRtSave({ owner: null, backoffUntil: now + 60 * 60 * 1000 });
+    rwDiag('anlık-kanal', `${fail} deneme başarısız, 1 saat sadece zamanlı kontrol`);
+    KLog.warn('RWD-12', `Ödül anlık kanalına bağlanılamadı (${fail} deneme), 1 saat zamanlanmış kontrolle devam`);
+    return { stop: true };
+  }
+  st.owner = { tabId, at: now };
+  await _rewardRtSave(st);
+  if (rt && rt.open && rt.exp && rt.exp - now > REWARD_RT_REFRESH_BEFORE_MS) return {};
+  if (now - _rewardRtTokenAt < 60 * 1000) return {};
+  _rewardRtTokenAt = now;
+  const res = await fetchRewardRtTokens();
+  if (res.error) {
+    if (res.error === 'nologin') {
+      st.backoffUntil = now + 30 * 60 * 1000;
+      await _rewardRtSave(st);
+    }
+    rwDiag('jeton', `alınamadı (${res.error})`);
+    KLog.info('RWD-11', `Ödül anlık kanalı jetonu alınamadı (${res.error})`);
+    return {};
+  }
+  rwDiag('jeton', `sekme ${tabId} için verildi, ${Math.round((res.rt.exp - now) / 60000)} dk geçerli`);
+  KLog.debug('RWD-13', `Ödül anlık kanalı jetonu verildi (sekme ${tabId}, ${Math.round((res.rt.exp - now) / 60000)} dk geçerli)`);
+  return { rt: res.rt };
+}
+
+// Sahip sekme Kick'ten ödül olayı aldı: hemen ödül listesine bak
+function rewardRtPush(event) {
+  const now = Date.now();
+  KLog.info('RWD-10', `Kick ödül olayı geldi: ${String(event || '').slice(0, 80)}`);
+  if (now - _rewardPushAt < 5000) return;
+  _rewardPushAt = now;
+  // Kick listeyi olaydan hemen sonra güncellemeyebilir: şimdi ve 20 sn sonra bak
+  rwDiag('kick-olayı', String(event || '').replace(/^App\\Events\\/, ''));
+  checkRewards(true, 'anlık').catch(() => {});
+  setTimeout(() => { checkRewards(true, 'anlık').catch(() => {}); }, 20000);
+}
+
 async function checkChannelMetaChanges(channels, notifiedLives, ctx) {
   if (ctx.isStale) return; // yedek veride başlık/kategori güvenilmez
   const prefs = await Storage.getChannelAlertPrefs();
@@ -3548,10 +4114,16 @@ function markRateGoodMoment() {
 
 chrome.notifications.onClicked.addListener(async (id) => {
   if (!id.startsWith('kickalert-')) return;
-  if (id.startsWith('kickalert-missed-')) { chrome.notifications.clear(id); return; } // v2.6.2: özet bildirimi
   dbg(`[KickAlert] Notification body clicked: ${id}`);
   const state = await getPersistedState();
   const entry = state.notifiedLives[id];
+  // v2.6.3: önce kanal bildirimine bak. Kanal bildirimi kimliği kickalert-<kanal>-<zaman>;
+  // "reward" ya da "missed" adlı bir kanalın kimliği de bu öneklerle başlar ve
+  // tıklanınca yayın yerine ödül penceresi açılıyordu. Kayıt yoksa tam kalıpla eşleştir.
+  if (!entry) {
+    if (/^kickalert-missed-\d+$/.test(id)) { chrome.notifications.clear(id); return; } // v2.6.2: özet bildirimi
+    if (/^kickalert-reward-(?:r|test|streak|streak-test)-\d+$/.test(id)) { chrome.notifications.clear(id); await openKickRewards(); return; } // v2.6.3: ödül hazır
+  }
   if (entry) {
     const url = typeof entry === 'string' ? entry : entry.url;
     await chrome.tabs.create({ url });
@@ -3614,8 +4186,17 @@ async function injectContentScriptToOpenKickTabs() {
       dbg('[KickAlert] Plan C inject: açık kick.com tab yok');
       return;
     }
-    let ok = 0, fail = 0;
+    let ok = 0, fail = 0, skip = 0;
     for (const tab of tabs) {
+      // v2.6.3: Sekmede hâlâ canlı bir içerik betiği varsa (tarayıcı açılışında geri
+      // yüklenen sekme, manifest betiği zaten çalıştı) ikinci kopyayı enjekte etme:
+      // ikinci kopya izleme süresi tikini, teşhis kayıtlarını ve dinleyicileri
+      // ikiye katlıyordu. Yüklenmekte olan sekmeye de dokunma, manifest betiği gelecek.
+      // Güncelleme sonrası eski betik yetim kalır, ping'e cevap veremez: enjekte edilir.
+      if (tab.status && tab.status !== 'complete') { skip++; continue; }
+      let alive = false;
+      try { const r = await chrome.tabs.sendMessage(tab.id, { type: 'KA_PING' }); alive = !!(r && r.ok); } catch (e) {}
+      if (alive) { skip++; continue; }
       try {
         await chrome.scripting.executeScript({
           target: { tabId: tab.id },
@@ -3627,7 +4208,7 @@ async function injectContentScriptToOpenKickTabs() {
         fail++;
       }
     }
-    dbg(`[KickAlert] Plan C inject: ${ok}/${tabs.length} kick.com tab'ı tazelendi (${fail} fail)`);
+    dbg(`[KickAlert] Plan C inject: ${ok}/${tabs.length} kick.com tab'ı tazelendi (${fail} fail, ${skip} zaten canlı/yükleniyor)`);
   } catch (e) {
     dbg('[KickAlert] Plan C inject hatası:', e.message);
   }
@@ -3782,6 +4363,47 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   if (msg.type === 'WATCH_TICK') {
     addWatchTime(msg.slug, msg.sec);
     return false;
+  }
+
+  // v2.6.3: Kick sayfasında yayın oynuyor: ödül kontrolü zamanı geldiyse bak
+  // v2.6.3: + anlık kanal: sahip sekmeye Kick jetonları (rewardRtTick)
+  if (msg.type === 'REWARD_TICK') {
+    checkRewards(false).catch(() => {});
+    rewardRtTick(sender, msg.rt).then(respond).catch(() => respond({}));
+    return true;
+  }
+
+  // v2.6.3: Sahip sekme Kick'in ödül olayını yakaladı
+  if (msg.type === 'REWARD_PUSH') {
+    rewardRtPush(msg.event);
+    return false;
+  }
+
+  // v2.6.3: Sahip sekmenin anlık kanal durumu (sadece teşhis kaydı)
+  if (msg.type === 'REWARD_RT_STATE') {
+    const tid = sender && sender.tab && sender.tab.id;
+    rwDiag('anlık-kanal', `sekme ${tid}: ${String(msg.state || '').slice(0, 60)}`);
+    return false;
+  }
+
+  // v2.6.3: Test paneli için ödül teşhis kaydı
+  if (msg.type === 'GET_REWARD_DIAG') {
+    (async () => {
+      const g = await chrome.storage.local.get([REWARD_DIAG_KEY, REWARD_NEXT_KEY, REWARD_SEEN_KEY]);
+      respond({ success: true, log: g[REWARD_DIAG_KEY] || [], next: g[REWARD_NEXT_KEY] || 0, seen: g[REWARD_SEEN_KEY] || {}, rt: await _rewardRtState() });
+    })().catch(e => respond({ success: false, error: e && e.message }));
+    return true;
+  }
+
+  // v2.6.3: Ayarlar'daki ödül bildirimi [Test] düğmesi
+  if (msg.type === 'TEST_STREAK_NOTIF') {
+    testStreakNotification().then(respond).catch(e => respond({ success: false, error: e && e.message }));
+    return true;
+  }
+
+  if (msg.type === 'TEST_REWARD_NOTIF') {
+    testRewardNotification().then(respond).catch(e => respond({ success: false, error: e && e.message }));
+    return true;
   }
 
   // v2.5.92: offscreen LiveTracker'dan yayın taşıma olayı (Chrome)

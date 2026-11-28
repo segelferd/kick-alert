@@ -408,7 +408,7 @@
             <span class="toggle-slider"></span>
           </label>
         </div>
-        <div id="lang-browser-note" style="font-size:11px;color:var(--text-muted);padding:4px 0 0 22px;line-height:1.5;" data-i18n="langBrowserNote"></div>
+        <div id="lang-browser-note" style="font-size:11px;color:var(--text-muted);padding:4px 0 0 22px;line-height:1.5;"></div>
         <div class="lang-selector" id="lang-selector" style="display:none;margin-top:8px;"></div>
       </div>
       <div class="opt-section">
@@ -534,6 +534,23 @@
           <input type="checkbox" id="opt-missed-summary" />
           <span data-i18n="missedSummaryCheckbox">When a pause or quiet hours end, show who went live</span>
         </label>
+        <!-- v2.6.3 -->
+        <label class="opt-row">
+          <input type="checkbox" id="opt-reward-notif" />
+          <span data-i18n="rewardNotifCheckbox">Notify me when a Kick reward is ready to claim</span>
+        </label>
+        <div class="opt-slider-row opt-slider-row-compact" id="opt-reward-notif-row">
+          <span class="opt-slider-label" data-i18n="rewardNotifHint">You need to be signed in to Kick. Click the alert to claim it.</span>
+          <button id="opt-reward-test" class="opt-text-btn" data-i18n="testSoundVolume">[Test]</button>
+        </div>
+        <label class="opt-row">
+          <input type="checkbox" id="opt-streak-remind" />
+          <span data-i18n="streakRemindCheckbox">Remind me before my Daily Reward streak breaks</span>
+        </label>
+        <div class="opt-slider-row opt-slider-row-compact" id="opt-streak-remind-row">
+          <span class="opt-slider-label" data-i18n="streakRemindHint">3 hours before Kick's day ends, if today's Daily Reward isn't claimed yet.</span>
+          <button id="opt-streak-test" class="opt-text-btn" data-i18n="testSoundVolume">[Test]</button>
+        </div>
         <!-- v2.5.74: kendi zil ayarı olmayan ve yeni takip edilen kanallar için varsayılan + tümüne uygula -->
         <div class="opt-slider-row opt-slider-row-compact">
           <span class="opt-slider-label" data-i18n="defaultChannelModeLabel">Default channel alert</span>
@@ -681,6 +698,10 @@
                 <option value="change_flip" data-i18n="eventSoundChangeFlip">Page flip</option>
                 <option value="change_blip" data-i18n="eventSoundChangeBlip">Update blip</option>
               </optgroup>
+              <optgroup data-i18n-label="eventSoundGroupReward" label="Kick rewards">
+                <option value="reward_coins" data-i18n="eventSoundRewardCoins">Coin shower</option>
+                <option value="reward_chest" data-i18n="eventSoundRewardChest">Treasure chest</option>
+              </optgroup>
               <option value="windows" data-i18n="eventSoundWindows">Windows notification sound</option>
               <option value="silent" data-i18n="eventSoundSilent">Silent</option>
             </select>
@@ -727,6 +748,10 @@
                   <option value="change_flip" data-i18n="eventSoundChangeFlip">Page flip</option>
                   <option value="change_blip" data-i18n="eventSoundChangeBlip">Update blip</option>
                 </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupReward" label="Kick rewards">
+                  <option value="reward_coins" data-i18n="eventSoundRewardCoins">Coin shower</option>
+                  <option value="reward_chest" data-i18n="eventSoundRewardChest">Treasure chest</option>
+                </optgroup>
                 <option value="windows" data-i18n="eventSoundWindows">Windows notification sound</option>
                 <option value="silent" data-i18n="eventSoundSilent">Silent</option>
               </select>
@@ -759,6 +784,10 @@
                 <optgroup data-i18n-label="eventSoundGroupChange" label="Category / title change">
                   <option value="change_flip" data-i18n="eventSoundChangeFlip">Page flip</option>
                   <option value="change_blip" data-i18n="eventSoundChangeBlip">Update blip</option>
+                </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupReward" label="Kick rewards">
+                  <option value="reward_coins" data-i18n="eventSoundRewardCoins">Coin shower</option>
+                  <option value="reward_chest" data-i18n="eventSoundRewardChest">Treasure chest</option>
                 </optgroup>
                 <option value="windows" data-i18n="eventSoundWindows">Windows notification sound</option>
                 <option value="silent" data-i18n="eventSoundSilent">Silent</option>
@@ -793,6 +822,10 @@
                   <option value="change_flip" data-i18n="eventSoundChangeFlip">Page flip</option>
                   <option value="change_blip" data-i18n="eventSoundChangeBlip">Update blip</option>
                 </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupReward" label="Kick rewards">
+                  <option value="reward_coins" data-i18n="eventSoundRewardCoins">Coin shower</option>
+                  <option value="reward_chest" data-i18n="eventSoundRewardChest">Treasure chest</option>
+                </optgroup>
                 <option value="windows" data-i18n="eventSoundWindows">Windows notification sound</option>
                 <option value="silent" data-i18n="eventSoundSilent">Silent</option>
               </select>
@@ -826,10 +859,52 @@
                   <option value="change_flip" data-i18n="eventSoundChangeFlip">Page flip</option>
                   <option value="change_blip" data-i18n="eventSoundChangeBlip">Update blip</option>
                 </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupReward" label="Kick rewards">
+                  <option value="reward_coins" data-i18n="eventSoundRewardCoins">Coin shower</option>
+                  <option value="reward_chest" data-i18n="eventSoundRewardChest">Treasure chest</option>
+                </optgroup>
                 <option value="windows" data-i18n="eventSoundWindows">Windows notification sound</option>
                 <option value="silent" data-i18n="eventSoundSilent">Silent</option>
               </select>
               <button type="button" class="opt-evtype-test" data-evtype="host"><span class="material-icons-outlined">play_arrow</span></button>
+            </div>
+            <!-- v2.6.3 -->
+            <div class="opt-evtype-row" data-evtype="reward">
+              <span class="material-icons-outlined opt-evtype-ico">redeem</span>
+              <span class="opt-evtype-label" data-i18n="evTypeReward"></span>
+              <select class="opt-dnd-select opt-evtype-select" data-evtype="reward">
+                <option value="default" data-i18n="eventSoundUseGeneral">General sound</option>
+                <optgroup data-i18n-label="eventSoundGroupGeneral" label="General">
+                  <option value="soft" data-i18n="eventSoundSoft">Soft drop</option>
+                  <option value="chime" data-i18n="eventSoundChime">Light chime</option>
+                  <option value="tick" data-i18n="eventSoundTick">Tick</option>
+                  <option value="pop" data-i18n="eventSoundPop">Pop</option>
+                  <option value="marimba" data-i18n="eventSoundMarimba">Marimba</option>
+                </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupRaid" label="Raid">
+                  <option value="raid_fanfare" data-i18n="eventSoundRaidFanfare">Fanfare</option>
+                  <option value="raid_drums" data-i18n="eventSoundRaidDrums">Drum roll</option>
+                </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupEnd" label="Stream ended">
+                  <option value="end_goodnight" data-i18n="eventSoundEndGoodnight">Closing bell</option>
+                  <option value="end_powerdown" data-i18n="eventSoundEndPowerdown">Power down</option>
+                </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupHost" label="Stream moved">
+                  <option value="host_whoosh" data-i18n="eventSoundHostWhoosh">Whoosh</option>
+                  <option value="host_hop" data-i18n="eventSoundHostHop">Hop</option>
+                </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupChange" label="Category / title change">
+                  <option value="change_flip" data-i18n="eventSoundChangeFlip">Page flip</option>
+                  <option value="change_blip" data-i18n="eventSoundChangeBlip">Update blip</option>
+                </optgroup>
+                <optgroup data-i18n-label="eventSoundGroupReward" label="Kick rewards">
+                  <option value="reward_coins" data-i18n="eventSoundRewardCoins">Coin shower</option>
+                  <option value="reward_chest" data-i18n="eventSoundRewardChest">Treasure chest</option>
+                </optgroup>
+                <option value="windows" data-i18n="eventSoundWindows">Windows notification sound</option>
+                <option value="silent" data-i18n="eventSoundSilent">Silent</option>
+              </select>
+              <button type="button" class="opt-evtype-test" data-evtype="reward"><span class="material-icons-outlined">play_arrow</span></button>
             </div>
           </details>
           <p class="opt-sound-note" id="opt-event-sound-note" style="display:none;" data-i18n="eventSoundWinNote">If Windows still plays its own sound with an extension sound or Silent, turn off "Play a sound when a notification arrives" for your browser in Windows Settings → System → Notifications.</p>

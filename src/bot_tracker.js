@@ -43,6 +43,18 @@ const RECONNECT_MAX_MS = 30000;
 const PING_INTERVAL_MS = 30000;
 const CONNECTION_TIMEOUT_MS = 10000;
 
+// v2.6.3: Bilinen sohbet botları (kullanıcı adı, küçük harf) ve Kick'in "bot" rozeti
+const KNOWN_CHAT_BOTS = new Set(['botrix', 'kicklet', 'kickbot', 'nightbot', 'streamelements', 'moobot', 'fossabot']);
+function isKnownChatBot(p) {
+  try {
+    const name = String(p?.sender?.username || p?.sender?.slug || '').toLowerCase();
+    if (name && KNOWN_CHAT_BOTS.has(name)) return true;
+    const badges = p?.sender?.identity?.badges;
+    if (Array.isArray(badges) && badges.some(b => b && String(b.type || '').toLowerCase() === 'bot')) return true;
+  } catch (e) {}
+  return false;
+}
+
 const BotTracker = {
   ws: null,
   isConnecting: false,
@@ -256,9 +268,12 @@ const BotTracker = {
       try { this._radarCheck(info.slug, payload); } catch (e) {}
     }
 
-    info.messages.push({ t: now, userId });
     info.lastMsgAt = now; // v2.5.89: sessizlik bekçisi
     this.lastAnyMsgAt = now;
+    // v2.6.3: zamanlı mesaj atan sohbet botları (BotRix, Kicklet, KickBot...) aktif
+    // sohbetçi sayılmaz; küçük kanalda tek bot hesabı skoru yükseltiyordu.
+    if (isKnownChatBot(payload)) return;
+    info.messages.push({ t: now, userId });
 
     // Prune old messages
     const cutoff = now - TRACKING_WINDOW_MS;

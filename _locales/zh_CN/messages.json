@@ -782,7 +782,7 @@
     "message": "你还没有关注任何人。在 Kick 上关注一个频道，它就会自动显示在这里。"
   },
   "whatsNewBannerText": {
-    "message": "此版本为频道筛选加入观众门槛和延后匹配，并新增错过直播汇总和音量记忆。"
+    "message": "此版本会在 Kick 奖励可以领取时通知你，并在 Daily Reward 连续记录中断前提醒你。"
   },
   "optGroupGeneral": {
     "message": "常规"
@@ -833,22 +833,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.2 - 更聪明的筛选、错过的直播汇总、音量"
+    "message": "v2.6.3 - Kick 奖励提醒、连续记录提醒"
   },
   "releaseHistoryV0Body": {
-    "message": "• 频道筛选：可设置最低观众数；直播之后符合条件时（例如切换到你的分类）也会提醒\n• 筛选会显示当前直播能否通过，并提供添加当前分类的按钮\n• 暂停或免打扰时段结束后，一条通知列出这期间开播的频道\n• Chrome、Edge 和 Opera：通知可以一直显示，直到你关闭\n• 自动取消静音改用你上次的音量，而不是 100%\n• 广告拦截：直播广告和页面广告可分别开启；提示中现在明确提到 Kick 的服务条款\n• 卡片上放不下的标题和分类，鼠标悬停时会再次滚动显示"
+    "message": "• Kick 奖励：Daily Reward 或奖励宝箱一可以领取就通知你，并显示该宝箱的图片；点击即可打开 Kick 的奖励窗口\n• 连续记录提醒：在 Kick 的一天结束前 3 小时，如果今天的 Daily Reward 还没领取，就提醒你\n• 奖励通知有专属音效（金币雨、宝箱），可在“按事件使用不同声音”中更改\n• 广告拦截：也能拦截以预加载片段开头的直播广告（Kick 在 11 月做出的变化）\n• 机器人评分：BotRix、Kicklet 等聊天机器人不再计入活跃发言者"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.1 - 更流畅的界面、节日图标、撤销"
+    "message": "v2.6.2 - 更聪明的筛选、错过的直播汇总、音量"
   },
   "releaseHistoryV1Body": {
-    "message": "• 更流畅的界面：频道开播时卡片会平滑移动到位，刚开播的频道会短暂显示绿色光环，开启铃铛时铃铛会摇动，标签页切换也更平滑\n• 暂停和“静音 1 小时”会以图标周围的圆环显示剩余时间\n• 更简洁的卡片：铃铛和星标始终显示，其他按钮在鼠标指向卡片时出现\n• 撤销：取消收藏、清空通知历史、删除分组或移除聊天词语后，可在底部提示条中撤销\n• 列表为空时会提示你下一步该做什么\n• 节日图标：在你所在地区的部分节日，工具栏图标会换上应景的样式（可在设置中关闭）\n• Multi-Stream：有声音的直播会显示小均衡器，切换布局时画面会平滑移动\n• 所有图标风格统一，滚动时排序栏固定在顶部\n• 新网站：segelferd.github.io/kick-alert"
+    "message": "• 频道筛选：可设置最低观众数；直播之后符合条件时（例如切换到你的分类）也会提醒\n• 筛选会显示当前直播能否通过，并提供添加当前分类的按钮\n• 暂停或免打扰时段结束后，一条通知列出这期间开播的频道\n• Chrome、Edge 和 Opera：通知可以一直显示，直到你关闭\n• 自动取消静音改用你上次的音量，而不是 100%\n• 广告拦截：直播广告和页面广告可分别开启；提示中现在明确提到 Kick 的服务条款\n• 卡片上放不下的标题和分类，鼠标悬停时会再次滚动显示"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.5.111 - 暂停、聊天雷达、事件声音、Multi-Stream"
+    "message": "v2.6.1 - 更流畅的界面、节日图标、撤销"
   },
   "releaseHistoryV2Body": {
-    "message": "• 可从顶部栏将通知暂停 1 小时或到早上；Chrome 通知中的第二个按钮会将该频道静音 1 小时\n• 每个频道设置中的“会收到这个频道的通知吗？”检查会列出所有可能阻止提醒的因素\n• 后台聊天雷达：在最多 5 个频道中，有人写到你的用户名或你选择的词时会通知你，即使没有打开 Kick 标签页\n• 为突袭、直播结束、直播转移和分类变更制作的 10 个新声音，每个事件可单独选择声音\n• Multi-Stream：直播默认静音开始，一键只听一个直播，聊天在侧边面板中打开\n• 主播把直播转到其他频道时的可选提醒，以及届时关闭自动打开的标签页的选项\n• 卡片紧凑布局；聊天集成关闭时，聊天通知设置保持隐藏\n• 聊天过滤器也能识别伪装写法（相似字母、不可见字符、分隔开的字母）\n• 机器人评分从第一分钟起使用 Kick 自己的聊天人数，并考虑所有聊天模式\n• Kick 主服务停止发送时启用备用实时连接\n• 之前仍为英文的提示文字现在会显示为你选择的语言，并优化了多种语言的措辞\n• 修复：开启云同步时，在弹窗中更改的设置不再被还原；有额外的 kick.com 权限时 Multi-Stream 播放器可以正常使用；Chrome 图标卡片会列出正在直播的频道"
+    "message": "• 更流畅的界面：频道开播时卡片会平滑移动到位，刚开播的频道会短暂显示绿色光环，开启铃铛时铃铛会摇动，标签页切换也更平滑\n• 暂停和“静音 1 小时”会以图标周围的圆环显示剩余时间\n• 更简洁的卡片：铃铛和星标始终显示，其他按钮在鼠标指向卡片时出现\n• 撤销：取消收藏、清空通知历史、删除分组或移除聊天词语后，可在底部提示条中撤销\n• 列表为空时会提示你下一步该做什么\n• 节日图标：在你所在地区的部分节日，工具栏图标会换上应景的样式（可在设置中关闭）\n• Multi-Stream：有声音的直播会显示小均衡器，切换布局时画面会平滑移动\n• 所有图标风格统一，滚动时排序栏固定在顶部\n• 新网站：segelferd.github.io/kick-alert"
   },
   "settingsBackupTitle": {
     "message": "备份与恢复"
@@ -1790,5 +1790,47 @@
   "diagViewersBelow": {
     "message": "当前低于观众门槛（$2 / $1）。达到后会提醒。",
     "description": "Diagnosis warning: the stream live now is below the threshold. $1 = threshold, $2 = current viewers"
+  },
+  "rewardNotifCheckbox": {
+    "message": "Kick 奖励可以领取时通知我"
+  },
+  "rewardNotifHint": {
+    "message": "需要登录 Kick。点击通知即可领取。"
+  },
+  "rewardReadyTitle": {
+    "message": "你的奖励已就绪！"
+  },
+  "rewardReadyMsg": {
+    "message": "现在可以领取 $1 了。"
+  },
+  "rewardTestNone": {
+    "message": "未找到 Kick 奖励。你登录 Kick 了吗？"
+  },
+  "streakRemindCheckbox": {
+    "message": "Daily Reward 连续记录中断前提醒我"
+  },
+  "streakRemindHint": {
+    "message": "如果今天的 Daily Reward 还没领取，会在 Kick 的一天结束前 3 小时提醒。"
+  },
+  "streakTitle": {
+    "message": "别让连续记录中断！"
+  },
+  "streakMsgClaim": {
+    "message": "Daily Reward 已就绪，请在 $1 前领取。连续天数：$2"
+  },
+  "streakMsgWatch": {
+    "message": "还需观看：$1 分钟。Kick 的一天将在 $2 结束。连续天数：$3"
+  },
+  "evTypeReward": {
+    "message": "Kick 奖励"
+  },
+  "eventSoundGroupReward": {
+    "message": "Kick 奖励"
+  },
+  "eventSoundRewardCoins": {
+    "message": "金币雨"
+  },
+  "eventSoundRewardChest": {
+    "message": "宝箱"
   }
 }

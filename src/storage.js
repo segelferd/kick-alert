@@ -8,7 +8,8 @@
 // diğerleri olay türlerine göre üretilmiş özgün sesler (raid, yayın bitti, taşındı, değişim, genel).
 const EVENT_SOUND_CHOICES = ['soft', 'chime', 'tick', 'pop', 'marimba',
   'raid_fanfare', 'raid_drums', 'end_goodnight', 'end_powerdown',
-  'host_whoosh', 'host_hop', 'change_flip', 'change_blip'];
+  'host_whoosh', 'host_hop', 'change_flip', 'change_blip',
+  'reward_coins', 'reward_chest']; // v2.6.3: Kick ödülü / seri hatırlatması sesleri
 
 const StorageKeys = {
   SHOW_NOTIFICATION: 'showNotification',
@@ -46,7 +47,7 @@ const StorageKeys = {
   CHANNEL_ALERT_PREFS: 'channelAlertPrefs',
   WATCH_TIME_ENABLED: 'watchTimeEnabled', // v2.5.55: varsayılan açık (undefined = açık)
   // v2.5.63: kanal olayı (değişim / yayın bitti / raid) bildirim sesi ve seviyesi
-  EVENT_SOUND_BY_TYPE: 'eventSoundByType', // v2.5.99: { change|end|raid|host: 'default' | EVENT_SOUND_CHOICES | 'windows' | 'silent' }
+  EVENT_SOUND_BY_TYPE: 'eventSoundByType', // v2.5.99: { change|end|raid|host|reward(v2.6.3): 'default' | EVENT_SOUND_CHOICES | 'windows' | 'silent' }
   EVENT_SOUND: 'eventSound',               // 'soft' | 'chime' | 'tick' | 'windows' | 'silent' (varsayılan soft)
   EVENT_SOUND_VOLUME: 'eventSoundVolume',  // 0-100 (varsayılan 60)
   FAVORITE_CHANNELS: 'favoriteChannels',
@@ -56,6 +57,8 @@ const StorageKeys = {
   SPECIAL_DAY_ICONS: 'specialDayIcons', // v2.6.0: özel günlerde ikon değişsin (varsayılan açık)
   NOTIF_STAY_OPEN: 'notifStayOpen', // v2.6.2: canlı bildirimi kullanıcı kapatana kadar ekranda tut (Chrome, varsayılan kapalı)
   MISSED_SUMMARY: 'missedSummary', // v2.6.2: duraklatma / sessiz saat bitince kaçırılanların özeti (varsayılan açık)
+  REWARD_NOTIF: 'rewardNotif', // v2.6.3: Kick ödülü (Daily Reward vb.) alınabilir olunca bildirim (varsayılan açık)
+  STREAK_REMIND: 'streakRemind', // v2.6.3: Daily Reward serisi bozulmadan 3 saat önce hatırlat (varsayılan açık)
   AD_BLOCK_STREAM: 'adBlockStream', // v2.6.2: reklam engeli açıkken yayın içi reklamlar (varsayılan açık)
   AD_BLOCK_PAGE: 'adBlockPage', // v2.6.2: reklam engeli açıkken sayfa reklamları (varsayılan açık)
   REMEMBER_VOLUME: 'rememberVolume', // v2.6.2: otomatik sesi açmada son ses seviyesi (varsayılan açık)
@@ -115,6 +118,8 @@ const StorageDefaults = {
   [StorageKeys.SPECIAL_DAY_ICONS]: true, // v2.6.0
   [StorageKeys.NOTIF_STAY_OPEN]: false, // v2.6.2
   [StorageKeys.MISSED_SUMMARY]: true, // v2.6.2
+  [StorageKeys.REWARD_NOTIF]: true, // v2.6.3
+  [StorageKeys.STREAK_REMIND]: true, // v2.6.3
   [StorageKeys.AD_BLOCK_STREAM]: true, // v2.6.2
   [StorageKeys.AD_BLOCK_PAGE]: true, // v2.6.2
   [StorageKeys.REMEMBER_VOLUME]: true, // v2.6.2
@@ -628,10 +633,12 @@ const Storage = {
     const ok = ['default'].concat(EVENT_SOUND_CHOICES, ['windows', 'silent']);
     const out = {};
     for (const k of ['change', 'end', 'raid', 'host']) out[k] = ok.includes(v[k]) ? v[k] : 'default';
+    // v2.6.3: ödül bildirimi varsayılan olarak kendi sesiyle (duyan ödül olduğunu anlasın)
+    out.reward = ok.includes(v.reward) ? v.reward : 'reward_coins';
     return out;
   },
   async setEventSoundForType(type, value) {
-    if (!['change', 'end', 'raid', 'host'].includes(type)) return;
+    if (!['change', 'end', 'raid', 'host', 'reward'].includes(type)) return;
     const cur = await this.getEventSoundByType();
     cur[type] = value;
     return this.set(StorageKeys.EVENT_SOUND_BY_TYPE, cur);
@@ -802,7 +809,7 @@ const Storage = {
     const merged = Object.assign({
       filterBlur: false,       // false = hide, true = blur
       botFilter: false,
-      botList: ['Nightbot', 'StreamElements', 'Moobot', 'Fossabot', 'KickBot'],
+      botList: ['Nightbot', 'StreamElements', 'Moobot', 'Fossabot', 'KickBot', 'BotRix', 'Kicklet'], // v2.6.3: BotRix, Kicklet
       emojiFilter: false,
       emojiThreshold: 5,
       repeatFilter: false,
@@ -1008,6 +1015,8 @@ const EXPORTABLE_SETTINGS_KEYS = [
   StorageKeys.CHANNEL_ALERT_PREFS, StorageKeys.WATCH_TIME_ENABLED,
   StorageKeys.EVENT_SOUND, StorageKeys.EVENT_SOUND_VOLUME, StorageKeys.EVENT_SOUND_BY_TYPE,
   StorageKeys.NOTIF_STAY_OPEN, StorageKeys.MISSED_SUMMARY, StorageKeys.AD_BLOCK_STREAM, StorageKeys.AD_BLOCK_PAGE, StorageKeys.REMEMBER_VOLUME, // v2.6.2
+  StorageKeys.REWARD_NOTIF, // v2.6.3
+  StorageKeys.STREAK_REMIND, // v2.6.3
 ];
 
 const SETTINGS_EXPORT_FORMAT_VERSION = 1;

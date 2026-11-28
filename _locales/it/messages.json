@@ -781,7 +781,7 @@
     "message": "Non segui ancora nessuno. Segui un canale su Kick e apparirà qui automaticamente."
   },
   "whatsNewBannerText": {
-    "message": "Questa versione aggiunge soglia spettatori e corrispondenza tardiva ai filtri dei canali, un riepilogo delle dirette perse e la memoria del volume."
+    "message": "Questa versione ti avvisa quando una ricompensa Kick è pronta e ti ricorda la serie di Daily Reward prima che si interrompa."
   },
   "optGroupGeneral": {
     "message": "Generale"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.2 - Filtri più intelligenti, riepilogo dirette perse, volume"
+    "message": "v2.6.3 - Avvisi ricompense Kick, promemoria serie"
   },
   "releaseHistoryV0Body": {
-    "message": "• Filtro canale: imposta un minimo di spettatori e ricevi un avviso se una diretta corrisponde più tardi (per esempio quando passa alla tua categoria)\n• Il filtro mostra se la diretta attuale passerebbe, con un pulsante per aggiungerne la categoria attuale\n• Alla fine di una pausa o del Non disturbare, una sola notifica elenca chi è andato in diretta nel frattempo\n• Chrome, Edge e Opera: le notifiche possono restare sullo schermo finché non le chiudi\n• La riattivazione automatica dell’audio usa il tuo ultimo volume invece del 100%\n• Blocco pubblicità: pubblicità della diretta e della pagina si attivano separatamente; l’avviso ora cita i Termini di servizio di Kick\n• Titoli e categorie troppo lunghi scorrono di nuovo al passaggio del mouse"
+    "message": "• Ricompense Kick: una notifica appena una Daily Reward o un forziere ricompensa si può riscattare, con l'immagine di quel forziere; cliccando si apre la finestra delle ricompense di Kick\n• Promemoria serie: 3 ore prima della fine della giornata su Kick, un promemoria se la Daily Reward di oggi non è ancora stata riscattata\n• Gli avvisi di ricompensa hanno suoni propri (Pioggia di monete, Forziere), modificabili in \"Un suono diverso per evento\"\n• Blocco pubblicità: intercetta anche le pubblicità della diretta che iniziano con segmenti precaricati, una modifica di Kick di novembre\n• Punteggio bot: i bot della chat come BotRix e Kicklet non contano più come utenti attivi in chat"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.1 - Interfaccia più fluida, icone dei giorni speciali, Annulla"
+    "message": "v2.6.2 - Filtri più intelligenti, riepilogo dirette perse, volume"
   },
   "releaseHistoryV1Body": {
-    "message": "• Interfaccia più fluida: le card scivolano al loro posto quando un canale va in live, i canali appena andati in live mostrano un breve anello verde, la campanella suona quando la attivi e le schede scorrono\n• La pausa e \"Silenzia per 1 ora\" mostrano il tempo rimasto come un anello intorno all’icona\n• Card più pulite: campanella e stella sono sempre visibili, gli altri pulsanti compaiono quando passi il mouse sulla card\n• Annulla: rimuovere un preferito, cancellare la cronologia notifiche, eliminare un gruppo o rimuovere una parola della chat si può annullare dalla barra in basso\n• Le liste vuote ora ti dicono cosa fare\n• Icone dei giorni speciali: in alcune festività della tua zona, l’icona nella barra degli strumenti assume un aspetto a tema (puoi disattivarla nelle Impostazioni)\n• Multi-Stream: la live con l’audio mostra un piccolo equalizzatore e i riquadri scorrono quando cambi layout\n• Un solo stile di icone ovunque, e la barra di ordinamento resta in alto mentre scorri\n• Nuovo sito: segelferd.github.io/kick-alert"
+    "message": "• Filtro canale: imposta un minimo di spettatori e ricevi un avviso se una diretta corrisponde più tardi (per esempio quando passa alla tua categoria)\n• Il filtro mostra se la diretta attuale passerebbe, con un pulsante per aggiungerne la categoria attuale\n• Alla fine di una pausa o del Non disturbare, una sola notifica elenca chi è andato in diretta nel frattempo\n• Chrome, Edge e Opera: le notifiche possono restare sullo schermo finché non le chiudi\n• La riattivazione automatica dell’audio usa il tuo ultimo volume invece del 100%\n• Blocco pubblicità: pubblicità della diretta e della pagina si attivano separatamente; l’avviso ora cita i Termini di servizio di Kick\n• Titoli e categorie troppo lunghi scorrono di nuovo al passaggio del mouse"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.5.111 - Pausa, radar della chat, suoni degli eventi, Multi-Stream"
+    "message": "v2.6.1 - Interfaccia più fluida, icone dei giorni speciali, Annulla"
   },
   "releaseHistoryV2Body": {
-    "message": "• Metti in pausa le notifiche per 1 ora o fino al mattino dalla barra in alto; il secondo pulsante di una notifica di Chrome silenzia quel canale per 1 ora\n• Il controllo \"Riceverai notifiche da questo canale?\" nelle impostazioni di ogni canale elenca tutto ciò che può bloccare un avviso\n• Radar della chat in background: ricevi una notifica quando il tuo nome utente o le parole scelte vengono scritti in un massimo di 5 canali, anche senza schede di Kick aperte\n• 10 nuovi suoni creati per raid, fine della diretta, diretta spostata e cambi di categoria, con un suono diverso per ogni evento\n• Multi-Stream: le dirette partono senza audio, ascolta una sola diretta con un clic e apri la chat in un pannello laterale\n• Avviso facoltativo quando uno streamer sposta la diretta su un altro canale e opzione per chiudere in quel caso le schede aperte automaticamente\n• Vista compatta delle card; le impostazioni delle notifiche della chat restano nascoste finché l'integrazione chat è disattivata\n• I filtri della chat riconoscono anche le scritture camuffate (lettere simili, caratteri invisibili, lettere separate)\n• Il punteggio bot usa dal primo minuto il conteggio dei partecipanti alla chat fornito da Kick e tiene conto di tutte le modalità della chat\n• Connessione istantanea di riserva se il servizio principale di Kick smette di inviare dati\n• I suggerimenti rimasti in inglese ora seguono la tua lingua, e i testi sono stati rivisti in diverse lingue\n• Correzioni: le impostazioni cambiate nel popup non tornano più indietro con la sincronizzazione cloud attiva; i player di Multi-Stream funzionano con il permesso kick.com aggiuntivo; la card dell'icona in Chrome elenca i canali in diretta"
+    "message": "• Interfaccia più fluida: le card scivolano al loro posto quando un canale va in live, i canali appena andati in live mostrano un breve anello verde, la campanella suona quando la attivi e le schede scorrono\n• La pausa e \"Silenzia per 1 ora\" mostrano il tempo rimasto come un anello intorno all’icona\n• Card più pulite: campanella e stella sono sempre visibili, gli altri pulsanti compaiono quando passi il mouse sulla card\n• Annulla: rimuovere un preferito, cancellare la cronologia notifiche, eliminare un gruppo o rimuovere una parola della chat si può annullare dalla barra in basso\n• Le liste vuote ora ti dicono cosa fare\n• Icone dei giorni speciali: in alcune festività della tua zona, l’icona nella barra degli strumenti assume un aspetto a tema (puoi disattivarla nelle Impostazioni)\n• Multi-Stream: la live con l’audio mostra un piccolo equalizzatore e i riquadri scorrono quando cambi layout\n• Un solo stile di icone ovunque, e la barra di ordinamento resta in alto mentre scorri\n• Nuovo sito: segelferd.github.io/kick-alert"
   },
   "settingsBackupTitle": {
     "message": "Backup e ripristino"
@@ -1789,5 +1789,47 @@
   "diagViewersBelow": {
     "message": "Al momento sotto la soglia ($2 su $1). L’avviso arriverà quando verrà raggiunta.",
     "description": "Diagnosis warning: the stream live now is below the threshold. $1 = threshold, $2 = current viewers"
+  },
+  "rewardNotifCheckbox": {
+    "message": "Avvisami quando una ricompensa di Kick è pronta da riscattare"
+  },
+  "rewardNotifHint": {
+    "message": "Devi aver effettuato l'accesso a Kick. Clicca sulla notifica per riscattare la ricompensa."
+  },
+  "rewardReadyTitle": {
+    "message": "La tua ricompensa è pronta!"
+  },
+  "rewardReadyMsg": {
+    "message": "Ora puoi riscattare $1."
+  },
+  "rewardTestNone": {
+    "message": "Nessuna ricompensa di Kick trovata. Hai effettuato l'accesso a Kick?"
+  },
+  "streakRemindCheckbox": {
+    "message": "Avvisami prima che la mia serie di Daily Reward si interrompa"
+  },
+  "streakRemindHint": {
+    "message": "3 ore prima della fine della giornata su Kick, se la Daily Reward di oggi non è ancora stata riscattata."
+  },
+  "streakTitle": {
+    "message": "Non perdere la tua serie!"
+  },
+  "streakMsgClaim": {
+    "message": "La Daily Reward è pronta. Riscattala prima delle ore $1. Serie: $2"
+  },
+  "streakMsgWatch": {
+    "message": "Tempo di visione rimanente: $1 min. La giornata su Kick finisce alle ore $2. Serie: $3"
+  },
+  "evTypeReward": {
+    "message": "Ricompense Kick"
+  },
+  "eventSoundGroupReward": {
+    "message": "Ricompense Kick"
+  },
+  "eventSoundRewardCoins": {
+    "message": "Pioggia di monete"
+  },
+  "eventSoundRewardChest": {
+    "message": "Forziere"
   }
 }

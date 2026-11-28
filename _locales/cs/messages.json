@@ -783,7 +783,7 @@
     "message": "Zatím nikoho nesledujete. Sledujte kanál na Kicku a automaticky se zobrazí zde."
   },
   "whatsNewBannerText": {
-    "message": "Tato verze přidává do filtrů kanálů limit diváků a pozdější shodu, souhrn zmeškaných streamů a paměť hlasitosti."
+    "message": "Tato verze vás upozorní, když je odměna na Kicku připravena, a připomene vám sérii Daily Reward dřív, než se přeruší."
   },
   "optGroupGeneral": {
     "message": "Obecné"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.2 - Chytřejší filtry, souhrn zmeškaných streamů, hlasitost"
+    "message": "v2.6.3 - Upozornění na odměny na Kicku, připomínka série"
   },
   "releaseHistoryV0Body": {
-    "message": "• Filtr kanálu: nastavte minimální počet diváků a nechte se upozornit, pokud stream začne odpovídat později (například když přejde do vaší kategorie)\n• Filtr ukazuje, zda by aktuální stream prošel, a nabízí tlačítko pro přidání jeho aktuální kategorie\n• Po skončení pozastavení nebo režimu Nerušit jedno oznámení vypíše, kdo mezitím začal streamovat\n• Chrome, Edge a Opera: oznámení mohou zůstat na obrazovce, dokud je nezavřete\n• Automatické zapnutí zvuku používá vaši poslední hlasitost místo 100 %\n• Blokování reklam: reklamy ve streamu a na stránce lze zapnout zvlášť; upozornění nyní výslovně zmiňuje Podmínky služby Kick\n• Názvy a kategorie, které se na kartu nevejdou, se při najetí myší znovu posouvají"
+    "message": "• Odměny na Kicku: upozornění hned, jak je možné vyzvednout Daily Reward nebo truhlu s odměnou, s obrázkem právě té truhly; kliknutím se otevře okno odměn na Kicku\n• Připomínka série: 3 hodiny před koncem dne na Kicku, pokud dnešní Daily Reward ještě není vyzvednuta\n• Upozornění na odměny mají vlastní zvuky (Déšť mincí, Truhla s pokladem), které můžete změnit v části „Jiný zvuk pro každou událost“\n• Blokování reklam: zachytí i reklamy ve streamu, které začínají předem načtenými segmenty (změna, kterou Kick udělal v listopadu)\n• Skóre botů: chatovací boti jako BotRix a Kicklet se už nepočítají mezi aktivní účastníky chatu"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.1 - Plynulejší rozhraní, ikony zvláštních dnů, Zpět"
+    "message": "v2.6.2 - Chytřejší filtry, souhrn zmeškaných streamů, hlasitost"
   },
   "releaseHistoryV1Body": {
-    "message": "• Plynulejší rozhraní: když kanál začne vysílat, karty se plynule přesunou na místo, kanály, které právě začaly, dostanou krátký zelený kroužek, zvonek při zapnutí zazvoní a karty v horní liště se přepínají plynule\n• Pozastavení a „Ztlumit na 1 hodinu“ ukazují zbývající čas jako kroužek kolem ikony\n• Přehlednější karty: zvonek a hvězdička jsou vidět vždy, ostatní tlačítka se objeví po najetí na kartu\n• Zpět: odebrání z oblíbených, vymazání historie oznámení, smazání skupiny nebo odebrání slova v chatu lze vrátit zpět na liště dole\n• Prázdné seznamy teď radí, co dál\n• Ikony zvláštních dnů: o několika svátcích ve vašem regionu dostane ikona na panelu nástrojů sváteční vzhled (lze vypnout v Nastavení)\n• Multi-Stream: stream se zvukem ukazuje malý ekvalizér a dlaždice se při změně rozložení plynule přesunou\n• Jednotný styl ikon a lišta řazení zůstává při posouvání nahoře\n• Nový web: segelferd.github.io/kick-alert"
+    "message": "• Filtr kanálu: nastavte minimální počet diváků a nechte se upozornit, pokud stream začne odpovídat později (například když přejde do vaší kategorie)\n• Filtr ukazuje, zda by aktuální stream prošel, a nabízí tlačítko pro přidání jeho aktuální kategorie\n• Po skončení pozastavení nebo režimu Nerušit jedno oznámení vypíše, kdo mezitím začal streamovat\n• Chrome, Edge a Opera: oznámení mohou zůstat na obrazovce, dokud je nezavřete\n• Automatické zapnutí zvuku používá vaši poslední hlasitost místo 100 %\n• Blokování reklam: reklamy ve streamu a na stránce lze zapnout zvlášť; upozornění nyní výslovně zmiňuje Podmínky služby Kick\n• Názvy a kategorie, které se na kartu nevejdou, se při najetí myší znovu posouvají"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.5.111 - Pozastavení, radar chatu, zvuky událostí, Multi-Stream"
+    "message": "v2.6.1 - Plynulejší rozhraní, ikony zvláštních dnů, Zpět"
   },
   "releaseHistoryV2Body": {
-    "message": "• Pozastavte upozornění na 1 hodinu nebo do rána z horní lišty; druhé tlačítko upozornění v Chromu ztlumí daný kanál na 1 hodinu\n• Kontrola „Přijde od tohoto kanálu upozornění?“ v nastavení každého kanálu ukáže vše, co může upozornění zablokovat\n• Radar chatu na pozadí: dostanete oznámení, když někdo napíše vaše uživatelské jméno nebo zvolená slova v až 5 kanálech, i bez otevřené karty Kick\n• 10 nových zvuků pro raidy, konec streamu, přesun streamu a změnu kategorie, s vlastním zvukem pro každou událost\n• Multi-Stream: streamy začínají ztlumené, jedním kliknutím posloucháte jen jeden stream, chat se otevře v bočním panelu\n• Volitelné upozornění, když streamer přesune stream na jiný kanál, a možnost v takovém případě zavřít automaticky otevřené karty\n• Kompaktní zobrazení karet; nastavení oznámení chatu zůstává skryté, dokud je integrace chatu vypnutá\n• Filtry chatu zachytí i maskovaný zápis (podobná písmena, neviditelné znaky, písmena oddělená mezerami)\n• Skóre botů od první minuty využívá vlastní počet účastníků chatu od Kicku a zohledňuje všechny režimy chatu\n• Záložní okamžité připojení, pokud hlavní služba Kicku přestane posílat data\n• Popisky, které zůstaly v angličtině, se nyní zobrazují ve vašem jazyce a texty byly v několika jazycích upraveny\n• Opravy: nastavení změněná v okně rozšíření se při zapnuté cloudové synchronizaci už nevracejí; přehrávače Multi-Stream fungují s dodatečným oprávněním kick.com; karta ikony v Chromu ukazuje živé kanály"
+    "message": "• Plynulejší rozhraní: když kanál začne vysílat, karty se plynule přesunou na místo, kanály, které právě začaly, dostanou krátký zelený kroužek, zvonek při zapnutí zazvoní a karty v horní liště se přepínají plynule\n• Pozastavení a „Ztlumit na 1 hodinu“ ukazují zbývající čas jako kroužek kolem ikony\n• Přehlednější karty: zvonek a hvězdička jsou vidět vždy, ostatní tlačítka se objeví po najetí na kartu\n• Zpět: odebrání z oblíbených, vymazání historie oznámení, smazání skupiny nebo odebrání slova v chatu lze vrátit zpět na liště dole\n• Prázdné seznamy teď radí, co dál\n• Ikony zvláštních dnů: o několika svátcích ve vašem regionu dostane ikona na panelu nástrojů sváteční vzhled (lze vypnout v Nastavení)\n• Multi-Stream: stream se zvukem ukazuje malý ekvalizér a dlaždice se při změně rozložení plynule přesunou\n• Jednotný styl ikon a lišta řazení zůstává při posouvání nahoře\n• Nový web: segelferd.github.io/kick-alert"
   },
   "settingsBackupTitle": {
     "message": "Zálohování a obnovení"
@@ -1791,5 +1791,47 @@
   "diagViewersBelow": {
     "message": "Právě teď pod limitem diváků ($2 z $1). Upozornění přijde, až bude dosažen.",
     "description": "Diagnosis warning: the stream live now is below the threshold. $1 = threshold, $2 = current viewers"
+  },
+  "rewardNotifCheckbox": {
+    "message": "Upozornit, až bude možné vyzvednout odměnu na Kicku"
+  },
+  "rewardNotifHint": {
+    "message": "Musíte být přihlášeni na Kick. Kliknutím na upozornění ji vyzvednete."
+  },
+  "rewardReadyTitle": {
+    "message": "Vaše odměna je připravena!"
+  },
+  "rewardReadyMsg": {
+    "message": "$1 si teď můžete vyzvednout."
+  },
+  "rewardTestNone": {
+    "message": "Žádné odměny na Kicku nenalezeny. Jste přihlášeni na Kick?"
+  },
+  "streakRemindCheckbox": {
+    "message": "Připomenout, než se přeruší série Daily Reward"
+  },
+  "streakRemindHint": {
+    "message": "3 hodiny před koncem dne na Kicku, pokud dnešní Daily Reward ještě není vyzvednuta."
+  },
+  "streakTitle": {
+    "message": "Nepřerušte svou sérii!"
+  },
+  "streakMsgClaim": {
+    "message": "Daily Reward je připravena. Vyzvedněte si ji do $1. Série: $2"
+  },
+  "streakMsgWatch": {
+    "message": "Zbývající doba sledování: $1 min. Den na Kicku končí v $2. Série: $3"
+  },
+  "evTypeReward": {
+    "message": "Odměny na Kicku"
+  },
+  "eventSoundGroupReward": {
+    "message": "Odměny na Kicku"
+  },
+  "eventSoundRewardCoins": {
+    "message": "Déšť mincí"
+  },
+  "eventSoundRewardChest": {
+    "message": "Truhla s pokladem"
   }
 }

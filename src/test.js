@@ -1092,6 +1092,40 @@ function renderBigStats(data) {
 }
 
 // ─── Status pills + sistem bilgisi yenile (yeniden yazıldı) ───
+// v2.6.3: Ödül bildirimi teşhisi (anlık kanal, Kick olayı, bildirim saatleri)
+async function refreshRewardDiag() {
+  const box = document.getElementById('diag-reward');
+  if (!box) return;
+  const r = await chrome.runtime.sendMessage({ type: 'GET_REWARD_DIAG' }).catch(() => null);
+  if (!r || !r.success) { box.textContent = 'Okunamadı'; return; }
+  const hhmmss = (t) => new Date(t).toLocaleTimeString('tr-TR', { hour12: false });
+  const owner = r.rt && r.rt.owner ? `sekme ${r.rt.owner.tabId}, son haber ${hhmmss(r.rt.owner.at)}` : 'yok';
+  const back = r.rt && r.rt.backoffUntil && r.rt.backoffUntil > Date.now() ? `bekleme ${hhmmss(r.rt.backoffUntil)}'e kadar` : 'yok';
+  const seen = Object.values(r.seen || {}).sort((a, b) => b - a).slice(0, 5).map(hhmmss).join(', ') || '-';
+  const line = (parts) => {
+    const div = document.createElement('div');
+    for (const [txt, color] of parts) {
+      const sp = document.createElement('span');
+      if (color) sp.style.color = color;
+      sp.textContent = txt;
+      div.appendChild(sp);
+    }
+    return div;
+  };
+  box.replaceChildren(
+    line([['Sonraki zamanlı kontrol: '], [r.next ? hhmmss(r.next) : '-', '#ccc']]),
+    line([['Anlık kanal sahibi: '], [owner, '#ccc']]),
+    line([['Anlık kanal beklemesi: '], [back, '#ccc']]),
+    line([['Son bildirimler: '], [seen, '#ccc']]),
+  );
+  const logBox = document.createElement('div');
+  logBox.style.cssText = 'margin-top:6px;border-top:1px solid var(--line);padding-top:6px;';
+  const log = (r.log || []).slice().reverse();
+  if (!log.length) logBox.textContent = 'Henüz kayıt yok';
+  for (const e of log) logBox.appendChild(line([[hhmmss(e.t) + ' ', '#888'], [e.k + ' ', '#ccc'], [e.m]]));
+  box.appendChild(logBox);
+}
+
 async function refreshDiagStatus() {
   // Bütün veri kaynaklarını paralel topla
   const [bo, st, dnr, stats, cookieResp, pusher] = await Promise.all([
@@ -1159,6 +1193,9 @@ async function refreshDiagStatus() {
       `;
     }
   }
+
+  // ─── v2.6.3: Ödül bildirimi teşhis kaydı ───
+  refreshRewardDiag().catch(() => {});
 
   // ─── DNR durum kartı (API & Cookie sekmesi) ───
   const dnrDetail = document.getElementById('dnr-status-detail');

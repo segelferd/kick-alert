@@ -349,7 +349,7 @@
   // DATERANGE sınıfları. Reklamlı akışta bunların dışında bir şey çıkarsa
   // (TR'de farklı reklam işareti kullanılıyor olabilir) sayfa başına bir kez
   // ADB-16 olarak yazılır ve listenin o kısmı örnek olarak saklanır.
-  var KNOWN_TAGS = { '#EXT-X-TWITCH-LIVE-SEQUENCE': 1, '#EXT-X-DISCONTINUITY': 1, '#EXTM3U': 1, '#EXT-X-VERSION': 1, '#EXT-X-TARGETDURATION': 1, '#EXT-X-MEDIA-SEQUENCE': 1, '#EXT-X-NET-LIVE-VIDEO-LIVE-SEQUENCE': 1, '#EXT-X-NET-LIVE-VIDEO-ELAPSED-SECS': 1, '#EXT-X-NET-LIVE-VIDEO-TOTAL-SECS': 1, '#EXT-X-DATERANGE': 1, '#EXT-X-PROGRAM-DATE-TIME': 1, '#EXT-X-PREFETCH': 1, '#EXTINF': 1 };
+  var KNOWN_TAGS = { '#EXT-X-TWITCH-LIVE-SEQUENCE': 1, '#EXT-X-DISCONTINUITY': 1, '#EXTM3U': 1, '#EXT-X-VERSION': 1, '#EXT-X-TARGETDURATION': 1, '#EXT-X-MEDIA-SEQUENCE': 1, '#EXT-X-NET-LIVE-VIDEO-LIVE-SEQUENCE': 1, '#EXT-X-NET-LIVE-VIDEO-ELAPSED-SECS': 1, '#EXT-X-NET-LIVE-VIDEO-TOTAL-SECS': 1, '#EXT-X-DATERANGE': 1, '#EXT-X-PROGRAM-DATE-TIME': 1, '#EXT-X-PREFETCH': 1, '#EXTINF': 1, '#EXT-X-ENDLIST': 1 }; // v2.6.3: ENDLIST = yayın bitti (reklam değil)
   var KNOWN_CLASSES = { 'timestamp': 1, 'live-video-net-stream-source': 1, 'live-video-net-assignment': 1 }; // v2.5.72: assignment = sunucu ataması (SERVING-ID/NODE/CLUSTER), TR testinde doğrulandı, reklam değil
   var diag = { polls: 0, ok: 0, errors: 0, refreshes: 0, lastPollAt: 0, lastOkAt: 0, lastError: '', startedAt: 0, seen: {}, findings: [], samples: [] };
   function diagSample(txt, idx, why) {
@@ -890,6 +890,11 @@
       var inAdBreak = false;
       var removedCount = 0;
       var totalSegments = 0;
+      // v2.6.3: Kasım 2026'dan beri Kick reklam arasını düşük gecikme ön yükleme
+      // satırlarıyla (#EXT-X-PREFETCH) başlatıyor; reklam arası içindeki bu
+      // satırlar oynatıcıya sadece ipucu, silinmeleri güvenli (oynatıcı normal
+      // listeyi bekler). Ara kapanmasa da silinir; gerçek segmentler eski kuralla.
+      var droppedPrefetch = 0;
       // v2.5.4: KRİTİK GÜVENLİK DÜZELTMESİ. Bir CUE-OUT'un karşılığı olan
       // CUE-IN bu manifest içinde HİÇ gelmezse (örn. yayıncı tam bir reklam
       // arası SIRASINDA yayını kapatırsa), eski kod listenin SONUNA kadar her
@@ -928,6 +933,7 @@
           continue;
         }
 
+        if (inAdBreak && trimmed.indexOf('#EXT-X-PREFETCH') === 0) { droppedPrefetch++; continue; } // v2.6.3
         if (trimmed.charAt(0) === '#' || trimmed === '') {
           if (inAdBreak) pendingAdLines.push(line); else outLines.push(line);
           continue;
@@ -948,8 +954,8 @@
       // çıkarılmış gibi görünüyorsa (parse hatası ihtimali), dokunma -
       // orijinali kullan. Yarım/bozuk bir playlist döndürmek, reklam
       // göstermekten çok daha kötü (akış tamamen durabilir).
-      if (removedCount === 0) return null;
-      if (removedCount >= totalSegments) return null;
+      if (removedCount === 0 && droppedPrefetch === 0) return null;
+      if (removedCount > 0 && removedCount >= totalSegments) return null;
 
       return outLines.join('\n');
     }
@@ -1019,7 +1025,29 @@
     // GÜVENLİK: sadece listede en az bir segment açıkça "live" etiketliyse
     // (etiket düzeni kullanılıyor demek) ve en az bir "live" segment kalıyorsa
     // uygulanır; etiketsiz (boş başlıklı) segmentler içerik sayılır.
+    // v2.6.3: Oynatıcının kendi listesine reklam sızdığında sonucu teşhise yaz:
+    // silindi-isaret / silindi-kaynak / gecti. Aynı sonuç en fazla 45 sn'de bir.
+    var leakLast = {};
+    function leakResult(result, txt) {
+      try {
+        var now = Date.now();
+        if (leakLast[result] && now - leakLast[result] < 45000) return;
+        leakLast[result] = now;
+        var i = txt.indexOf('stitched-ad'); if (i < 0) i = txt.indexOf('#EXT-X-CUE-OUT'); if (i < 0) i = 0;
+        post({ kaAbLeakResult: result, kaAbLeakText: txt.slice(Math.max(0, i - 1500), i + 2500) });
+      } catch (e) {}
+    }
     var STREAM_SOURCE_RE = /X-NET-LIVE-VIDEO-STREAM-SOURCE="?([^",]+)/i;
+    // v2.6.3: listede kalan reklam segmenti sayısı (teşhis: silindi / geçti)
+    function nonLiveSegmentCount(txt) {
+      var n = 0, inAd = false, ls = String(txt).split('\n'), m, src;
+      for (var i = 0; i < ls.length; i++) {
+        m = ls[i].match(STREAM_SOURCE_RE);
+        if (m) { inAd = m[1].trim().toLowerCase() !== 'live'; continue; }
+        if (ls[i].indexOf('#EXTINF:') === 0) { src = extinfSource(ls[i]); if (inAd || (src && src !== 'live')) n++; }
+      }
+      return n;
+    }
     function extinfSource(line) {
       var ci = line.indexOf(',');
       return (ci >= 0 ? line.slice(ci + 1) : '').trim().toLowerCase();
@@ -1033,6 +1061,7 @@
         l = lines[i];
         m = l.match(STREAM_SOURCE_RE);
         if (m) { inAd = m[1].trim().toLowerCase() !== 'live'; continue; }
+        if (inAd && l.indexOf('#EXT-X-PREFETCH') === 0) { adSegs++; continue; } // v2.6.3: reklamın ön yükleme satırı
         if (l.indexOf('#EXTINF:') === 0) {
           src = extinfSource(l);
           if (src === 'live') liveTagged++;
@@ -1046,6 +1075,7 @@
         m = l.match(STREAM_SOURCE_RE);
         if (m) { cur = m[1].trim().toLowerCase() !== 'live'; if (!cur) out.push(l); continue; }
         if (l.indexOf('#EXT-X-MAP') === 0) { if (!cur) out.push(l); continue; } // reklamın init segmenti
+        if (cur && l.indexOf('#EXT-X-PREFETCH') === 0) continue; // v2.6.3: reklamın ön yükleme satırı
         if (l.indexOf('#EXTINF:') === 0) {
           src = extinfSource(l);
           if (cur || (src && src !== 'live')) {
@@ -1091,27 +1121,26 @@
                   }).catch(function () { return resp; });
                 }).catch(function () { return resp; });
               }
-              if (txt.indexOf('#EXT-X-CUE-OUT') !== -1 || txt.indexOf('stitched-ad') !== -1) {
+              // v2.6.3: iki yöntem art arda uygulanır: önce açık işaretler (CUE-OUT /
+              // stitched-ad; reklam arasındaki ön yükleme satırları dahil), sonra
+              // IVS kaynak etiketi ("live" dışı segmentler). Eskiden ilk yöntem bir
+              // şey değiştirince ikincisi hiç denenmiyordu.
+              var hasMarkers = txt.indexOf('#EXT-X-CUE-OUT') !== -1 || txt.indexOf('stitched-ad') !== -1;
+              var stage = txt;
+              if (hasMarkers) {
                 post({ kaAbAdLeak: 1 });
-                try {
-                  var stripped = stripAdSegments(txt);
-                  if (stripped) {
-                    log('medya playlistinden reklam segmenti cikarildi (segment-cerrahi)');
-                    post({ kaAbSwapped: 1 }); // sayfa tarafı bunu 'adDetected' olarak yayınlayacak (mevcut bc.onmessage)
-                    return new Response(stripped, { status: resp.status, statusText: resp.statusText, headers: rebuildHeaders(resp) });
-                  }
-                } catch (e) { /* parse hatasi - orijinal akisa dokunulmadan devam */ }
+                try { var s1 = stripAdSegments(stage); if (s1) stage = s1; } catch (e) { stage = txt; /* parse hatasi - orijinale don */ }
               }
-              // v2.5.51: CUE-OUT yok ya da segment-cerrahi bir şey çıkaramadıysa IVS kaynak etiketine bak
-              try {
-                var strippedSrc = stripNonLiveSegments(txt);
-                if (strippedSrc) {
-                  post({ kaAbAdLeak: 1 });
-                  log('medya playlistinden "live" disi kaynak segmentleri cikarildi (IVS kaynak etiketi)');
-                  post({ kaAbSwapped: 1 });
-                  return new Response(strippedSrc, { status: resp.status, statusText: resp.statusText, headers: rebuildHeaders(resp) });
-                }
-              } catch (e) { /* parse hatasi - orijinal akisa dokunulmadan devam */ }
+              try { var s2 = stripNonLiveSegments(stage); if (s2) stage = s2; } catch (e) { /* parse hatasi - onceki asamayla devam */ }
+              if (stage !== txt) {
+                var adLeft = nonLiveSegmentCount(stage);
+                if (!hasMarkers) post({ kaAbAdLeak: 1 });
+                leakResult(adLeft ? 'gecti' : 'silindi', txt);
+                log('medya playlistinden reklam cikarildi (' + (hasMarkers ? 'isaret+' : '') + 'kaynak etiketi)' + (adLeft ? ', ' + adLeft + ' reklam segmenti kaldi' : ''));
+                post({ kaAbSwapped: 1 }); // sayfa tarafı bunu 'adDetected' olarak yayınlayacak (mevcut bc.onmessage)
+                return new Response(stage, { status: resp.status, statusText: resp.statusText, headers: rebuildHeaders(resp) });
+              }
+              if (hasMarkers) leakResult('gecti', txt); // v2.6.3: işaret vardı ama hiçbir yöntem silemedi
               if (!(txt.indexOf('#EXT-X-CUE-OUT') !== -1 || txt.indexOf('stitched-ad') !== -1) && VOD_STITCH_RE.test(url)) {
                 // v2.5.3: Açık CUE-OUT işaretçisi yoktu ama bu VOD-özel bir istek -
                 // host-bazlı yedek tekniği dene.
@@ -1252,6 +1281,12 @@
         window.__ka_ab_adsBlocked = (window.__ka_ab_adsBlocked || 0) + 1;
         window.postMessage({ source: 'ka-ab', type: 'adDetected', kind: 'video', n: pageNonce }, '*');
         window.postMessage({ source: 'ka-ab-log', level: 'info', code: 'ADB-02', text: 'Canlı yayın master\'ı reklamsız akışla değiştirildi (toplam: ' + window.__ka_ab_adsBlocked + ')' }, '*');
+      }
+      if (d && typeof d.kaAbLeakResult === 'string' && (!pageNonce || d._n === pageNonce)) { // v2.6.3
+        var lt = typeof d.kaAbLeakText === 'string' ? d.kaAbLeakText : '';
+        var lr = d.kaAbLeakResult.replace(/[^a-z-]/g, '').slice(0, 30);
+        emitDiag('leak', 'sizinti-' + lr, { sample: lt ? sanitizeSample(lt, firstLineIndex(lt, lt.indexOf('stitched-ad') >= 0 ? 'stitched-ad' : 'EXT-X-CUE-OUT')) : '' });
+        window.postMessage({ source: 'ka-ab-log', level: lr === 'gecti' ? 'warn' : 'info', code: 'ADB-17', text: 'Oynatıcı listesine reklam sızdı, sonuç: ' + lr }, '*');
       }
       if (d && d.kaAbAdLeak) {
         window.__ka_ab_adLeak = (window.__ka_ab_adLeak || 0) + 1;

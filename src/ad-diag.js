@@ -69,10 +69,10 @@ const AdDiag = (() => {
 
   function record(msg) {
     chain = chain.then(async () => {
-      const kind = msg.kind === 'marker' ? 'marker' : 'adbreak';
+      const kind = msg.kind === 'marker' ? 'marker' : msg.kind === 'leak' ? 'leak' : 'adbreak'; // v2.6.3: leak
       const marker = String(msg.marker || '').slice(0, 120);
       if (!marker) return;
-      const key = (kind === 'marker' ? 'm|' : 'a|') + marker;
+      const key = (kind === 'marker' ? 'm|' : kind === 'leak' ? 'l|' : 'a|') + marker;
       const o = await load();
       const now = Date.now();
       let it = o.items.find(x => x.key === key);

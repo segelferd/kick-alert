@@ -1475,6 +1475,7 @@ async function autoLaunchCard(ch, cardMode, batch) {
   // Fetch start time if missing
   if (ch.isLive && !ch.startedAt) {
     chrome.runtime.sendMessage({ type: 'GET_CHANNEL_START_TIME', slug: ch.channelSlug }, (res) => {
+      if (chrome.runtime.lastError) return; // v2.6.3: arka plan cevap veremezse "Unchecked runtime.lastError" düşmesin
       if (res?.success && res.startTime) {
         const durEl = card.querySelector('.stream-duration');
         if (durEl) durEl.textContent = Utils.formatDuration(res.startTime);
@@ -2712,6 +2713,8 @@ async function loadOptionsSettings() {
   if (optEl('opt-notif-stay-open')) optEl('opt-notif-stay-open').checked = (await Storage.get(StorageKeys.NOTIF_STAY_OPEN)) === true;
   if (optEl('opt-notif-stay-open-row') && KA_IS_FIREFOX) optEl('opt-notif-stay-open-row').style.display = 'none';
   if (optEl('opt-missed-summary')) optEl('opt-missed-summary').checked = (await Storage.get(StorageKeys.MISSED_SUMMARY)) !== false;
+  if (optEl('opt-reward-notif')) optEl('opt-reward-notif').checked = (await Storage.get(StorageKeys.REWARD_NOTIF)) !== false; // v2.6.3
+  if (optEl('opt-streak-remind')) optEl('opt-streak-remind').checked = (await Storage.get(StorageKeys.STREAK_REMIND)) !== false; // v2.6.3
   if (optEl('opt-remember-volume')) optEl('opt-remember-volume').checked = (await Storage.get(StorageKeys.REMEMBER_VOLUME)) !== false;
   optSyncRememberVolume();
   optEl('opt-auto-refresh').checked = await Storage.getAutoRefreshPopup();
@@ -3195,6 +3198,28 @@ function setupOptionsListeners() {
   if (optEl('opt-remember-volume')) optBind('opt-remember-volume', v => Storage.set(StorageKeys.REMEMBER_VOLUME, !!v)); // v2.6.2
   if (optEl('opt-notif-stay-open')) optBind('opt-notif-stay-open', v => Storage.set(StorageKeys.NOTIF_STAY_OPEN, !!v)); // v2.6.2
   if (optEl('opt-missed-summary')) optBind('opt-missed-summary', v => Storage.set(StorageKeys.MISSED_SUMMARY, !!v)); // v2.6.2
+  if (optEl('opt-reward-notif')) optBind('opt-reward-notif', v => Storage.set(StorageKeys.REWARD_NOTIF, !!v)); // v2.6.3
+  if (optEl('opt-streak-remind')) optBind('opt-streak-remind', v => Storage.set(StorageKeys.STREAK_REMIND, !!v)); // v2.6.3
+  optEl('opt-streak-test')?.addEventListener('click', async (e) => { // v2.6.3: seri hatırlatması önizlemesi
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const r = await chrome.runtime.sendMessage({ type: 'TEST_STREAK_NOTIF' });
+      if (!r || !r.success) kaToast(Utils.i18n('rewardTestNone') || 'No Kick rewards found. Are you signed in to Kick?');
+    } catch (err) {
+      kaToast(Utils.i18n('rewardTestNone') || 'No Kick rewards found. Are you signed in to Kick?');
+    } finally { setTimeout(() => { btn.disabled = false; }, 1500); }
+  });
+  optEl('opt-reward-test')?.addEventListener('click', async (e) => { // v2.6.3: gerçek ödül listesinden önizleme
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      const r = await chrome.runtime.sendMessage({ type: 'TEST_REWARD_NOTIF' });
+      if (!r || !r.success) kaToast(Utils.i18n('rewardTestNone') || 'No Kick rewards found. Are you signed in to Kick?');
+    } catch (err) {
+      kaToast(Utils.i18n('rewardTestNone') || 'No Kick rewards found. Are you signed in to Kick?');
+    } finally { setTimeout(() => { btn.disabled = false; }, 1500); }
+  });
   if (optEl('opt-ad-block-stream')) optBind('opt-ad-block-stream', v => Storage.set(StorageKeys.AD_BLOCK_STREAM, !!v)); // v2.6.2
   if (optEl('opt-ad-block-page')) optBind('opt-ad-block-page', v => Storage.set(StorageKeys.AD_BLOCK_PAGE, !!v)); // v2.6.2
   optBind('opt-reset-suspend', v => Storage.setResetSuspendOnRestart(v));
@@ -3653,7 +3678,8 @@ async function optRenderSyncIssues() {
 function optUpdateEvTypeSummary() {
   const d = optEl('opt-evtype');
   if (!d) return;
-  const custom = [...document.querySelectorAll('.opt-evtype-select')].some(s => s.value !== 'default');
+  // v2.6.3: ödül satırının varsayılanı kendi sesi (reward_coins), 'default' değil
+  const custom = [...document.querySelectorAll('.opt-evtype-select')].some(s => s.value !== (s.dataset.evtype === 'reward' ? 'reward_coins' : 'default'));
   d.classList.toggle('has-custom', custom);
   if (custom && !d._kaOpened) { d.open = true; d._kaOpened = true; }
 }

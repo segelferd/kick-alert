@@ -214,7 +214,7 @@
       const defaults = {
         filterBlur: false,
         botFilter: false,
-        botList: ['Nightbot', 'StreamElements', 'Moobot', 'Fossabot', 'KickBot'],
+        botList: ['Nightbot', 'StreamElements', 'Moobot', 'Fossabot', 'KickBot', 'BotRix', 'Kicklet'], // v2.6.3: BotRix, Kicklet
         emojiFilter: false,
         emojiThreshold: 5, // v2.5.45: storage.js'deki getChatSettings() varsayılanıyla eşitlendi (önceden 10'du, iki farklı varsayılan aynı dosyada tutarsızdı)
         repeatFilter: false,
@@ -374,7 +374,7 @@
         node.classList.add('ka-mention');
         if (canNotify('tag')) {
           try {
-            chrome.runtime.sendMessage({
+            const p = chrome.runtime.sendMessage({
               type: 'CHAT_TAG_NOTIFICATION',
               channel: slug,
               fromUser: username,
@@ -384,6 +384,9 @@
               chatScrolledUp: isScrolledUp,
               chatHidden: isKickChatHidden(),
             });
+            // v2.6.3: eklenti güncellenirken ya da arka plan yeniden başlarken söz reddedilirse
+            // "Uncaught (in promise)" olarak Hatalar'a düşmesin
+            if (p && typeof p.catch === 'function') p.catch(() => {});
           } catch (_) {}
         }
       }
@@ -395,7 +398,7 @@
       if (rawUser && (rawUser === slug || username === norm(slug))) {
         if (canNotify('broadcaster')) {
           try {
-            chrome.runtime.sendMessage({
+            const p = chrome.runtime.sendMessage({
               type: 'CHAT_BROADCASTER_NOTIFICATION',
               channel: slug,
               fromUser: rawUser,
@@ -404,6 +407,9 @@
               chatScrolledUp: isScrolledUp,
               chatHidden: isKickChatHidden(),
             });
+            // v2.6.3: eklenti güncellenirken ya da arka plan yeniden başlarken söz reddedilirse
+            // "Uncaught (in promise)" olarak Hatalar'a düşmesin
+            if (p && typeof p.catch === 'function') p.catch(() => {});
           } catch (_) {}
         }
       }

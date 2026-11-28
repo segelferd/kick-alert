@@ -783,7 +783,7 @@
     "message": "Du folgst noch niemandem. Folge einem Kanal auf Kick, und er erscheint hier automatisch."
   },
   "whatsNewBannerText": {
-    "message": "Diese Version bringt Kanalfiltern eine Zuschauer-Schwelle und nachträgliche Treffer, dazu eine Zusammenfassung verpasster Streams und eine gemerkte Lautstärke."
+    "message": "Diese Version meldet sich, wenn eine Kick-Belohnung bereitsteht, und erinnert dich, bevor deine Daily-Reward-Serie abreißt."
   },
   "optGroupGeneral": {
     "message": "Allgemein"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.2 - Schlauere Filter, Zusammenfassung verpasster Streams, Lautstärke"
+    "message": "v2.6.3 - Kick-Belohnungen, Serien-Erinnerung"
   },
   "releaseHistoryV0Body": {
-    "message": "• Kanalfilter: Lege eine Mindestzuschauerzahl fest und werde benachrichtigt, wenn ein Stream später passt (zum Beispiel beim Wechsel in deine Kategorie)\n• Der Filter zeigt, ob der aktuelle Stream durchkäme, mit einer Schaltfläche, um seine aktuelle Kategorie hinzuzufügen\n• Wenn eine Pause oder „Nicht stören“ endet, listet eine Benachrichtigung, wer inzwischen live gegangen ist\n• Chrome, Edge und Opera: Benachrichtigungen können angezeigt bleiben, bis du sie schließt\n• Das automatische Einschalten des Tons nutzt deine letzte Lautstärke statt 100 %\n• Werbeblockierung: Stream-Werbung und Seiten-Werbung lassen sich getrennt einschalten; der Hinweis nennt jetzt Kicks Nutzungsbedingungen\n• Zu lange Titel und Kategorien auf Karten laufen beim Überfahren mit der Maus wieder durch"
+    "message": "• Kick-Belohnungen: Benachrichtigung, sobald eine Daily Reward oder eine Belohnungskiste abgeholt werden kann, mit dem Bild genau dieser Kiste; ein Klick öffnet Kicks Belohnungsfenster\n• Serien-Erinnerung: 3 Stunden vor Ende des Kick-Tages eine Erinnerung, falls die heutige Daily Reward noch nicht abgeholt ist\n• Belohnungsbenachrichtigungen haben eigene Sounds (Münzregen, Schatztruhe), änderbar unter „Eigener Ton je Ereignis“\n• Werbeblocker: erkennt jetzt auch Stream-Werbung, die mit vorgeladenen Segmenten beginnt (eine Änderung von Kick im November)\n• Bot-Score: Chat-Bots wie BotRix und Kicklet zählen nicht mehr als aktive Chatter"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.1 - Flüssigere Oberfläche, Symbole an besonderen Tagen, Rückgängig"
+    "message": "v2.6.2 - Schlauere Filter, Zusammenfassung verpasster Streams, Lautstärke"
   },
   "releaseHistoryV1Body": {
-    "message": "• Flüssigere Oberfläche: Karten gleiten an ihren Platz, wenn ein Kanal live geht, neu gestartete Kanäle bekommen kurz einen grünen Ring, die Glocke klingelt beim Einschalten und die Tabs gleiten\n• Pause und \"1 Stunde stumm\" zeigen die Restzeit als Ring um das Symbol\n• Aufgeräumtere Karten: Glocke und Stern sind immer sichtbar, die anderen Schaltflächen erscheinen, wenn du auf eine Karte zeigst\n• Rückgängig: Wenn du einen Favoriten entfernst, den Benachrichtigungsverlauf löschst, eine Gruppe löschst oder ein Chat-Wort entfernst, kannst du das über die Leiste unten rückgängig machen\n• Leere Listen sagen dir jetzt, was du als Nächstes tun kannst\n• Symbole an besonderen Tagen: An einigen Feiertagen in deiner Region bekommt das Symbol in der Symbolleiste ein passendes Aussehen (in den Einstellungen abschaltbar)\n• Multi-Stream: Der Stream mit Ton zeigt einen kleinen Equalizer, und die Kacheln gleiten beim Wechsel des Layouts\n• Ein einheitlicher Symbolstil, und die Sortierleiste bleibt beim Scrollen oben\n• Neue Website: segelferd.github.io/kick-alert"
+    "message": "• Kanalfilter: Lege eine Mindestzuschauerzahl fest und werde benachrichtigt, wenn ein Stream später passt (zum Beispiel beim Wechsel in deine Kategorie)\n• Der Filter zeigt, ob der aktuelle Stream durchkäme, mit einer Schaltfläche, um seine aktuelle Kategorie hinzuzufügen\n• Wenn eine Pause oder „Nicht stören“ endet, listet eine Benachrichtigung, wer inzwischen live gegangen ist\n• Chrome, Edge und Opera: Benachrichtigungen können angezeigt bleiben, bis du sie schließt\n• Das automatische Einschalten des Tons nutzt deine letzte Lautstärke statt 100 %\n• Werbeblockierung: Stream-Werbung und Seiten-Werbung lassen sich getrennt einschalten; der Hinweis nennt jetzt Kicks Nutzungsbedingungen\n• Zu lange Titel und Kategorien auf Karten laufen beim Überfahren mit der Maus wieder durch"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.5.111 - Pause, Chat-Radar, Ereignistöne, Multi-Stream"
+    "message": "v2.6.1 - Flüssigere Oberfläche, Symbole an besonderen Tagen, Rückgängig"
   },
   "releaseHistoryV2Body": {
-    "message": "• Benachrichtigungen über die obere Leiste für 1 Stunde oder bis morgens pausieren; die zweite Schaltfläche einer Chrome-Benachrichtigung schaltet diesen Kanal für 1 Stunde stumm\n• Die Prüfung „Kommt von diesem Kanal eine Benachrichtigung?“ in den Kanaleinstellungen zeigt alles, was eine Benachrichtigung verhindern kann\n• Chat-Radar im Hintergrund: Du wirst benachrichtigt, wenn in bis zu 5 Kanälen dein Benutzername oder gewählte Wörter geschrieben werden, auch ohne geöffneten Kick-Tab\n• 10 neue Töne für Raids, Stream-Ende, umgeleitete Streams und Kategoriewechsel, mit eigenem Ton je Ereignis\n• Multi-Stream: Streams starten stumm, mit einem Klick nur einen Stream hören, Chat in einer Seitenleiste\n• Optionale Benachrichtigung, wenn ein Streamer seinen Stream auf einen anderen Kanal umleitet, und eine Option, automatisch geöffnete Tabs dann zu schließen\n• Kompakte Kartenansicht; Chat-Benachrichtigungseinstellungen bleiben ausgeblendet, solange die Chat-Integration aus ist\n• Chat-Filter erkennen auch verschleierte Schreibweisen (ähnlich aussehende Buchstaben, unsichtbare Zeichen, getrennte Buchstaben)\n• Der Bot-Score nutzt ab der ersten Minute Kicks eigene Chatterzahl und berücksichtigt alle Chat-Modi\n• Ersatz-Echtzeitverbindung, falls Kicks Hauptdienst verstummt\n• Tooltips, die auf Englisch geblieben waren, folgen jetzt deiner Sprache, und die Texte wurden in mehreren Sprachen überarbeitet\n• Korrekturen: Im Popup geänderte Einstellungen springen bei aktivem Cloud-Sync nicht mehr zurück; Multi-Stream-Player funktionieren mit der zusätzlichen kick.com-Berechtigung; die Symbolkarte in Chrome listet die Live-Kanäle"
+    "message": "• Flüssigere Oberfläche: Karten gleiten an ihren Platz, wenn ein Kanal live geht, neu gestartete Kanäle bekommen kurz einen grünen Ring, die Glocke klingelt beim Einschalten und die Tabs gleiten\n• Pause und \"1 Stunde stumm\" zeigen die Restzeit als Ring um das Symbol\n• Aufgeräumtere Karten: Glocke und Stern sind immer sichtbar, die anderen Schaltflächen erscheinen, wenn du auf eine Karte zeigst\n• Rückgängig: Wenn du einen Favoriten entfernst, den Benachrichtigungsverlauf löschst, eine Gruppe löschst oder ein Chat-Wort entfernst, kannst du das über die Leiste unten rückgängig machen\n• Leere Listen sagen dir jetzt, was du als Nächstes tun kannst\n• Symbole an besonderen Tagen: An einigen Feiertagen in deiner Region bekommt das Symbol in der Symbolleiste ein passendes Aussehen (in den Einstellungen abschaltbar)\n• Multi-Stream: Der Stream mit Ton zeigt einen kleinen Equalizer, und die Kacheln gleiten beim Wechsel des Layouts\n• Ein einheitlicher Symbolstil, und die Sortierleiste bleibt beim Scrollen oben\n• Neue Website: segelferd.github.io/kick-alert"
   },
   "settingsBackupTitle": {
     "message": "Sicherung & Wiederherstellung"
@@ -1791,5 +1791,47 @@
   "diagViewersBelow": {
     "message": "Gerade unter der Zuschauer-Schwelle ($2 von $1). Die Benachrichtigung kommt, sobald sie erreicht ist.",
     "description": "Diagnosis warning: the stream live now is below the threshold. $1 = threshold, $2 = current viewers"
+  },
+  "rewardNotifCheckbox": {
+    "message": "Benachrichtigen, wenn eine Kick-Belohnung abgeholt werden kann"
+  },
+  "rewardNotifHint": {
+    "message": "Du musst bei Kick angemeldet sein. Klicke auf die Benachrichtigung, um die Belohnung abzuholen."
+  },
+  "rewardReadyTitle": {
+    "message": "Deine Belohnung ist bereit!"
+  },
+  "rewardReadyMsg": {
+    "message": "$1 kann jetzt abgeholt werden."
+  },
+  "rewardTestNone": {
+    "message": "Keine Kick-Belohnungen gefunden. Bist du bei Kick angemeldet?"
+  },
+  "streakRemindCheckbox": {
+    "message": "Erinnern, bevor die Daily-Reward-Serie abreißt"
+  },
+  "streakRemindHint": {
+    "message": "3 Stunden vor Ende des Kick-Tages, wenn die heutige Daily Reward noch nicht abgeholt ist."
+  },
+  "streakTitle": {
+    "message": "Verlier deine Serie nicht!"
+  },
+  "streakMsgClaim": {
+    "message": "Die Daily Reward ist bereit. Hol sie vor $1 ab. Serie: $2"
+  },
+  "streakMsgWatch": {
+    "message": "Noch $1 Min. zuschauen. Der Kick-Tag endet um $2. Serie: $3"
+  },
+  "evTypeReward": {
+    "message": "Kick-Belohnungen"
+  },
+  "eventSoundGroupReward": {
+    "message": "Kick-Belohnungen"
+  },
+  "eventSoundRewardCoins": {
+    "message": "Münzregen"
+  },
+  "eventSoundRewardChest": {
+    "message": "Schatztruhe"
   }
 }

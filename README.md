@@ -4,7 +4,7 @@
 
 Your favorite streamer goes live at 3 AM. You're asleep. You miss it. KickAlert makes sure that never happens again - catching every surprise broadcast the instant it starts.
 
-🌐 **Website:** [segelferd.github.io/kick-alert](https://segelferd.github.io/kick-alert/) · **Current version:** 2.6.2 · [Changelog](CHANGELOG.md)
+🌐 **Website:** [segelferd.github.io/kick-alert](https://segelferd.github.io/kick-alert/) · **Current version:** 2.6.3 · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -21,11 +21,18 @@ Your favorite streamer goes live at 3 AM. You're asleep. You miss it. KickAlert 
 - **Notification history** with watch-time statistics
 - **Toolbar tooltip** - hover the icon to see who's live without opening the popup
 
+### 🎁 Kick Rewards
+- **Reward ready alert** - a notification the moment a Daily Reward or reward case can be claimed, with that case's own image and the label "KickAlert"; click it to open Kick's reward window
+- **Instant while Kick is open** - the Kick tab listens to Kick's own "reward ready" event for your account, with a scheduled check of the reward list as a fallback
+- **Streak reminder** - 3 hours before Kick's day ends, a reminder if today's Daily Reward isn't claimed yet
+- **Own sounds** - Coin shower or Treasure chest, set under "Different sound per event"
+
 ### 🤖 Bot-Inflated Stream Detection
 A lightweight scoring model flags channels that might be running inflated viewer counts:
 
 - **Live bot-suspicion score** per channel, colour-coded (very low → very high)
 - **Multi-signal analysis** - viewer-to-chatter ratio (including Kick's own active-chatter count), chat velocity, chat modes, username patterns, message diversity
+- Known chat bots (BotRix, Kicklet, Nightbot, StreamElements and others, or any account with Kick's bot badge) are not counted as active chatters
 - Runs entirely client-side - no chat data leaves the browser
 - Score badge shown inline on channel cards (always-on or anomaly-triggered, configurable)
 
@@ -91,7 +98,7 @@ A dedicated **Chat** tab with configurable filters - take back control of any ch
 - **Do Not Disturb** - schedule quiet hours; mute notifications, sounds and auto-launch independently
 - **Cloud sync** - sync settings across devices via your browser account
 - **Backup** - export and import all settings as a file
-- **Custom sounds** - upload your own audio files (up to 2 MB each), with volume control; 10 built-in event sounds
+- **Custom sounds** - upload your own audio files (up to 2 MB each), with volume control; 15 built-in event sounds
 - **Adjustable check interval** - fallback polling between 30-300 seconds
 - **14 languages** - EN, TR, DE, FR, ES, PT-BR, IT, RU, JA, KO, ZH-CN, AR, CS, SK (runtime switchable, auto-detected)
 
@@ -165,7 +172,7 @@ Coming soon to Opera Add-ons. Until then, Opera can install the Chrome Web Store
 | `declarativeNetRequestWithHostAccess` | Set Referer / Origin headers for Kick.com API; optional ad-domain blocking ruleset (disabled by default) |
 | `scripting` | Inject content script into open kick.com tabs (reliability fallback) |
 | host: `kick.com` | Fetch followed channels & live status |
-| host: `web.kick.com` | Get Kick's current real-time server settings and public active-chatter count |
+| host: `web.kick.com` | Get Kick's current real-time server settings and public active-chatter count; with reward notifications on, your own reward list, streak and real-time token (with your Kick session, as Kick's site does) |
 | host: `ws-us2.pusher.com` | Real-time WebSocket live events |
 | optional host: `*.kick.com` | Requested only for the backup real-time connection (Kick's Centrifugo server) when Kick's main service goes quiet; not asked on install or update |
 | optional host: ad domains | Requested only when Ad Blocking is turned on; lets the block rules stop ad requests from kick.com |
