@@ -53,6 +53,35 @@
     el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
   }
 
+  // v2.6.4: "Newly live" wave on an avatar. Drawn as a separate ring on the card
+  // (not a box-shadow on the avatar): the avatar's row clips overflow, which cut
+  // the old shadow wave into a square, and animating box-shadow repainted every
+  // frame on the main thread. This ring is rendered once at its final size and
+  // only its transform/opacity animate, so the compositor runs it smoothly even
+  // while the popup is still busy loading.
+  function liveWave(el) {
+    if (!el || reduced() || typeof el.animate !== 'function') return;
+    const card = el.closest('.channel-card');
+    if (!card) return;
+    const ar = el.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    if (!ar.width || !cr.width) return;
+    card.querySelectorAll(':scope > .ka-live-wave').forEach(n => n.remove());
+    const pad = 13, size = ar.width + pad * 2;
+    const ring = document.createElement('span');
+    ring.className = 'ka-live-wave';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.style.left = (ar.left - cr.left - card.clientLeft - pad) + 'px';
+    ring.style.top = (ar.top - cr.top - card.clientTop - pad) + 'px';
+    ring.style.width = ring.style.height = size + 'px';
+    card.appendChild(ring);
+    const from = (ar.width + 8) / size; // starts on the static live ring
+    const anim = ring.animate(
+      [{ transform: `scale(${from.toFixed(4)})`, opacity: 0.95 }, { transform: 'scale(1)', opacity: 0 }],
+      { duration: 1000, easing: 'cubic-bezier(.22,.7,.3,1)', iterations: 2 });
+    const done = () => ring.remove();
+    anim.onfinish = done; anim.oncancel = done;
+  }
+
   // Remaining-time ring on an element: --ka-left is the remaining share (0..1).
   function setRing(el, until, total) {
     if (!el) return;
@@ -117,5 +146,5 @@
     });
   }
 
-  window.KAMotion = { reduced, snapshot, flip, pulseClass, setRing, initTabIndicator, snapshotText, rollChanged };
+  window.KAMotion = { reduced, snapshot, flip, pulseClass, liveWave, setRing, initTabIndicator, snapshotText, rollChanged };
 })();

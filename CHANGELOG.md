@@ -5,6 +5,18 @@ meaningful milestone rather than every internal build - small consecutive
 patch versions with no user-facing change are folded into the entry that
 follows them.
 
+## v2.6.4 - Auto-claim Kick rewards, lighter popup
+
+- **Auto-claim ready rewards:** new option "Claim ready Kick rewards for me" under Options > Notifications & Monitoring (off by default). When a Daily, Weekly or campaign reward is ready, KickAlert sends the same request as Kick's own "Claim" button (`POST /api/v1/gamification/challenges/{id}/claim`), first from an open Kick tab and otherwise from the background, with your own Kick session. A claim only counts when Kick's reward list then shows the reward as claimed; failed claims are retried at most 3 times, then the normal "reward ready" alert is shown. Turning the option on claims a waiting reward right away. Campaign boxes follow Kick's own campaign terms, which the option's description says
+- **What you won:** after a claim, a notification shows the emote and its rarity ("TROLL emote, Uncommon") with the emote's own image (from `files.kick.com`, no new permission), or "You won XP." Rarity names are the ones Kick uses in each language. Short texts so they fit the collapsed Windows notification
+- **Reward notification click:** opens Kick's Rewards Hub (`kick.com/rewards-hub`). Kick's new design removed the header button the old click opened
+- **Newly live ring:** the green ring wave on avatars is now a separate ring animated with transform and opacity only. It was a box-shadow cut into a square by the card row and repainted every frame
+- **Lighter popup:** live channel start times are kept for 30 minutes and live details for 1 minute, with one request per channel at a time, instead of being asked again on every popup render (24 live channels: 97 requests through the Kick tab on opening, now 25). Background live and notification decisions still use fresh data. Preview images use the 640x360 size instead of 1920x1080. The pulsing frame on the Options button animates opacity instead of box-shadow, so the open popup no longer repaints every frame
+- **Kick's new design:** Kick renamed its icon attribute (`data-ic-icon` to `data-ds-icon`) and put the reply arrow on every message's "Reply" button. Chat reply detection now accepts both and skips that button, so the @mention alert for replies to you works again
+- New strings (14 languages): `rewardAutoCheckbox`, `rewardAutoHint`, `rewardClaimedTitle`, `rewardClaimedMsg`, `rewardClaimedMsgEmote`, `rewardClaimedMsgXp`, `rewardClaimedMsgPlain`, `rewardRarityCommon`, `rewardRarityUncommon`, `rewardRarityRare`, `rewardRarityEpic`, `rewardRarityLegendary`, `rewardRarityMythic`
+- What's New (14 languages): new V0 entry and banner; v2.6.3 and v2.6.2 kept
+- No new permissions. No remote code. New kick.com endpoint: `/api/v1/gamification/challenges/{id}/claim`
+
 ## v2.6.3 - Kick reward alerts, streak reminder
 
 - **Reward ready notification:** when a Kick reward (Daily Reward or a reward case) becomes claimable, KickAlert shows a notification with that reward's own case image (black background removed, transparent icon) and the label "KickAlert", so it is not confused with Kick's own or another extension's notification. Clicking it opens Kick's reward window. Settings > Notifications: "Notify when a Kick reward is ready" (on by default) with a Test button

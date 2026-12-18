@@ -202,12 +202,21 @@ body {
 
 /* Options tab notice dot (v2.3.15) */
 /* Options button frame - pulses red until the notice is dismissed (v2.3.17) */
+/* v2.6.4: the pulse used to animate box-shadow, which restyled and repainted the
+   popup on every frame while it was open (about a tenth of a CPU core). Now the
+   bright frame is a pseudo-element whose opacity animates on the compositor. */
 .menu-chip.options-notice-border {
-  animation: options-border-pulse 1.4s ease-in-out infinite;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.35);
+}
+.menu-chip.options-notice-border::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 1px var(--red, #ff4d4f);
+  animation: options-border-pulse 1.4s ease-in-out infinite; will-change: opacity;
 }
 @keyframes options-border-pulse {
-  0%, 100% { box-shadow: 0 0 0 1px var(--red, #ff4d4f); }
-  50% { box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.35); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 /* Options panel - one-time email login notice (v2.3.15) */
@@ -2594,12 +2603,14 @@ html.ka-welcome-open body { min-height: 600px; }
 .chat-radar-note { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.45; padding: 2px 0 6px; }
 
 /* ─── v2.6.0: Interface motion ─── */
-/* Newly live since the popup was last opened: one green ring wave on the avatar */
-@keyframes ka-new-live {
-  0%   { box-shadow: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 60%, transparent); }
-  100% { box-shadow: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent), 0 0 0 15px color-mix(in srgb, var(--accent) 0%, transparent); }
+/* Newly live since the popup was last opened: a green ring wave around the avatar.
+   v2.6.4: a separate ring on the card, animated with transform/opacity only
+   (KAMotion.liveWave), so it is round and smooth instead of clipped and repainted. */
+.ka-live-wave {
+  position: absolute; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--accent); pointer-events: none; z-index: 1;
+  will-change: transform, opacity; transform-origin: 50% 50%;
 }
-.channel-card.live .channel-avatar.ka-new-live { animation: ka-new-live .9s ease-out 2; }
 /* Bell: rings when switched to a sound mode, dips when silenced or muted */
 @keyframes ka-bell-ring {
   0%, 100% { transform: rotate(0); }

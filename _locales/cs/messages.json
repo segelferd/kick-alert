@@ -783,7 +783,7 @@
     "message": "Zatím nikoho nesledujete. Sledujte kanál na Kicku a automaticky se zobrazí zde."
   },
   "whatsNewBannerText": {
-    "message": "Tato verze vás upozorní, když je odměna na Kicku připravena, a připomene vám sérii Daily Reward dřív, než se přeruší."
+    "message": "Tato verze umí vyzvedávat odměny Kick za vás a odlehčuje okno."
   },
   "optGroupGeneral": {
     "message": "Obecné"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.3 - Upozornění na odměny na Kicku, připomínka série"
+    "message": "v2.6.4 - Automatické vyzvedávání odměn Kick, lehčí okno"
   },
   "releaseHistoryV0Body": {
-    "message": "• Odměny na Kicku: upozornění hned, jak je možné vyzvednout Daily Reward nebo truhlu s odměnou, s obrázkem právě té truhly; kliknutím se otevře okno odměn na Kicku\n• Připomínka série: 3 hodiny před koncem dne na Kicku, pokud dnešní Daily Reward ještě není vyzvednuta\n• Upozornění na odměny mají vlastní zvuky (Déšť mincí, Truhla s pokladem), které můžete změnit v části „Jiný zvuk pro každou událost“\n• Blokování reklam: zachytí i reklamy ve streamu, které začínají předem načtenými segmenty (změna, kterou Kick udělal v listopadu)\n• Skóre botů: chatovací boti jako BotRix a Kicklet se už nepočítají mezi aktivní účastníky chatu"
+    "message": "• Automatické vyzvedávání: zapněte „Vyzvedávat za mě připravené odměny Kick“ v části Možnosti > Oznámení a sledování a odměny Daily, Weekly i z kampaní se vyzvednou, jakmile jsou připravené. Oznámení ukáže, co jste vyhráli: emote a jeho vzácnost, nebo XP\n• Kliknutí na oznámení o odměně teď otevře centrum odměn Kicku\n• Lehčí okno: zelený kruh u kanálů, které právě začaly vysílat, je kulatý a plynulý, náhledy se načítají v menší velikosti a při otevření okna jde přes vaši kartu Kicku mnohem méně požadavků\n• Nový design Kicku: když vám někdo v chatu odpoví, upozornění na @zmínku opět funguje"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.2 - Chytřejší filtry, souhrn zmeškaných streamů, hlasitost"
+    "message": "v2.6.3 - Upozornění na odměny na Kicku, připomínka série"
   },
   "releaseHistoryV1Body": {
-    "message": "• Filtr kanálu: nastavte minimální počet diváků a nechte se upozornit, pokud stream začne odpovídat později (například když přejde do vaší kategorie)\n• Filtr ukazuje, zda by aktuální stream prošel, a nabízí tlačítko pro přidání jeho aktuální kategorie\n• Po skončení pozastavení nebo režimu Nerušit jedno oznámení vypíše, kdo mezitím začal streamovat\n• Chrome, Edge a Opera: oznámení mohou zůstat na obrazovce, dokud je nezavřete\n• Automatické zapnutí zvuku používá vaši poslední hlasitost místo 100 %\n• Blokování reklam: reklamy ve streamu a na stránce lze zapnout zvlášť; upozornění nyní výslovně zmiňuje Podmínky služby Kick\n• Názvy a kategorie, které se na kartu nevejdou, se při najetí myší znovu posouvají"
+    "message": "• Odměny na Kicku: upozornění hned, jak je možné vyzvednout Daily Reward nebo truhlu s odměnou, s obrázkem právě té truhly; kliknutím se otevře okno odměn na Kicku\n• Připomínka série: 3 hodiny před koncem dne na Kicku, pokud dnešní Daily Reward ještě není vyzvednuta\n• Upozornění na odměny mají vlastní zvuky (Déšť mincí, Truhla s pokladem), které můžete změnit v části „Jiný zvuk pro každou událost“\n• Blokování reklam: zachytí i reklamy ve streamu, které začínají předem načtenými segmenty (změna, kterou Kick udělal v listopadu)\n• Skóre botů: chatovací boti jako BotRix a Kicklet se už nepočítají mezi aktivní účastníky chatu"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.1 - Plynulejší rozhraní, ikony zvláštních dnů, Zpět"
+    "message": "v2.6.2 - Chytřejší filtry, souhrn zmeškaných streamů, hlasitost"
   },
   "releaseHistoryV2Body": {
-    "message": "• Plynulejší rozhraní: když kanál začne vysílat, karty se plynule přesunou na místo, kanály, které právě začaly, dostanou krátký zelený kroužek, zvonek při zapnutí zazvoní a karty v horní liště se přepínají plynule\n• Pozastavení a „Ztlumit na 1 hodinu“ ukazují zbývající čas jako kroužek kolem ikony\n• Přehlednější karty: zvonek a hvězdička jsou vidět vždy, ostatní tlačítka se objeví po najetí na kartu\n• Zpět: odebrání z oblíbených, vymazání historie oznámení, smazání skupiny nebo odebrání slova v chatu lze vrátit zpět na liště dole\n• Prázdné seznamy teď radí, co dál\n• Ikony zvláštních dnů: o několika svátcích ve vašem regionu dostane ikona na panelu nástrojů sváteční vzhled (lze vypnout v Nastavení)\n• Multi-Stream: stream se zvukem ukazuje malý ekvalizér a dlaždice se při změně rozložení plynule přesunou\n• Jednotný styl ikon a lišta řazení zůstává při posouvání nahoře\n• Nový web: segelferd.github.io/kick-alert"
+    "message": "• Filtr kanálu: nastavte minimální počet diváků a nechte se upozornit, pokud stream začne odpovídat později (například když přejde do vaší kategorie)\n• Filtr ukazuje, zda by aktuální stream prošel, a nabízí tlačítko pro přidání jeho aktuální kategorie\n• Po skončení pozastavení nebo režimu Nerušit jedno oznámení vypíše, kdo mezitím začal streamovat\n• Chrome, Edge a Opera: oznámení mohou zůstat na obrazovce, dokud je nezavřete\n• Automatické zapnutí zvuku používá vaši poslední hlasitost místo 100 %\n• Blokování reklam: reklamy ve streamu a na stránce lze zapnout zvlášť; upozornění nyní výslovně zmiňuje Podmínky služby Kick\n• Názvy a kategorie, které se na kartu nevejdou, se při najetí myší znovu posouvají"
   },
   "settingsBackupTitle": {
     "message": "Zálohování a obnovení"
@@ -1833,5 +1833,47 @@
   },
   "eventSoundRewardChest": {
     "message": "Truhla s pokladem"
+  },
+  "rewardAutoCheckbox": {
+    "message": "Vyzvedávat za mě připravené odměny Kick"
+  },
+  "rewardAutoHint": {
+    "message": "Boxy Daily, Weekly a kampaní se vyzvednou přes váš účet na Kicku, jakmile jsou připravené, a přijde upozornění. Pro kampaně platí podmínky účasti Kicku."
+  },
+  "rewardClaimedTitle": {
+    "message": "Vyzvednuto: $1!",
+    "description": "Notification title after KickAlert claimed a reward. $1 = reward name, e.g. Daily Reward"
+  },
+  "rewardClaimedMsg": {
+    "message": "Vzácnost: $1",
+    "description": "$1 = rarity label (rewardRarity*)"
+  },
+  "rewardClaimedMsgPlain": {
+    "message": "KickAlert odměnu vyzvedl za vás. Co jste vyhráli, uvidíte na Kicku."
+  },
+  "rewardRarityCommon": {
+    "message": "Běžný"
+  },
+  "rewardRarityUncommon": {
+    "message": "Neobvyklé"
+  },
+  "rewardRarityRare": {
+    "message": "Vzácný"
+  },
+  "rewardRarityEpic": {
+    "message": "Epický"
+  },
+  "rewardRarityLegendary": {
+    "message": "Legendární"
+  },
+  "rewardRarityMythic": {
+    "message": "Mýtický"
+  },
+  "rewardClaimedMsgEmote": {
+    "message": "Emote $1, $2",
+    "description": "$1 = emote name from Kick (e.g. TROLL), $2 = rarity label"
+  },
+  "rewardClaimedMsgXp": {
+    "message": "Získali jste XP."
   }
 }

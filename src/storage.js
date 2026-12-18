@@ -59,6 +59,7 @@ const StorageKeys = {
   MISSED_SUMMARY: 'missedSummary', // v2.6.2: duraklatma / sessiz saat bitince kaçırılanların özeti (varsayılan açık)
   REWARD_NOTIF: 'rewardNotif', // v2.6.3: Kick ödülü (Daily Reward vb.) alınabilir olunca bildirim (varsayılan açık)
   STREAK_REMIND: 'streakRemind', // v2.6.3: Daily Reward serisi bozulmadan 3 saat önce hatırlat (varsayılan açık)
+  REWARD_AUTO_CLAIM: 'rewardAutoClaim', // v2.6.4: hazır Kick ödüllerini otomatik al (varsayılan kapalı)
   AD_BLOCK_STREAM: 'adBlockStream', // v2.6.2: reklam engeli açıkken yayın içi reklamlar (varsayılan açık)
   AD_BLOCK_PAGE: 'adBlockPage', // v2.6.2: reklam engeli açıkken sayfa reklamları (varsayılan açık)
   REMEMBER_VOLUME: 'rememberVolume', // v2.6.2: otomatik sesi açmada son ses seviyesi (varsayılan açık)
@@ -120,6 +121,7 @@ const StorageDefaults = {
   [StorageKeys.MISSED_SUMMARY]: true, // v2.6.2
   [StorageKeys.REWARD_NOTIF]: true, // v2.6.3
   [StorageKeys.STREAK_REMIND]: true, // v2.6.3
+  [StorageKeys.REWARD_AUTO_CLAIM]: false, // v2.6.4
   [StorageKeys.AD_BLOCK_STREAM]: true, // v2.6.2
   [StorageKeys.AD_BLOCK_PAGE]: true, // v2.6.2
   [StorageKeys.REMEMBER_VOLUME]: true, // v2.6.2
@@ -1017,6 +1019,7 @@ const EXPORTABLE_SETTINGS_KEYS = [
   StorageKeys.NOTIF_STAY_OPEN, StorageKeys.MISSED_SUMMARY, StorageKeys.AD_BLOCK_STREAM, StorageKeys.AD_BLOCK_PAGE, StorageKeys.REMEMBER_VOLUME, // v2.6.2
   StorageKeys.REWARD_NOTIF, // v2.6.3
   StorageKeys.STREAK_REMIND, // v2.6.3
+  StorageKeys.REWARD_AUTO_CLAIM, // v2.6.4
 ];
 
 const SETTINGS_EXPORT_FORMAT_VERSION = 1;

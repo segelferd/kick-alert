@@ -25,7 +25,7 @@
 <details class="langs"><summary aria-label="Language">English</summary><ul><li><a href="../" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details>
 </header></div>
 <main id="main" class="wrap"><article class="article"><a class="back" href="../">KickAlert</a><h1>KickAlert - Privacy Policy</h1>
-<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Last updated:</strong> December 2026</p>
 <h2>Overview</h2>
 <p>KickAlert is a browser extension that notifies you in real time when your followed Kick.com streamers go live, offers optional chat filtering, and provides viewer analytics. Your privacy matters - this extension works entirely within your browser. The only data that can ever leave your device is the optional, off-by-default ad diagnostics summary described below, and only if you turn it on.</p>
 <h2>Data Collection</h2>
@@ -105,7 +105,7 @@
 </tr>
 <tr>
 <td><code>host: web.kick.com</code></td>
-<td>Ask Kick which real-time (Pusher) app to connect to, the same request Kick's own website makes; no cookies or personal data are sent. When Kick reward notifications are on, also read your own reward list and streak from Kick with your Kick session, the same requests Kick's website makes</td>
+<td>Ask Kick which real-time (Pusher) app to connect to, the same request Kick's own website makes; no cookies or personal data are sent. When Kick reward notifications are on, also read your own reward list and streak from Kick with your Kick session, the same requests Kick's website makes; if you turn on auto-claim, also claim ready rewards the way Kick's "Claim" button does</td>
 </tr>
 <tr>
 <td><code>optional host: Google ad domains</code> (doubleclick.net, googlesyndication.com, googleadservices.com, imasdk.googleapis.com, adservice.google.com, 2mdn.net, googletagservices.com, kickproduction.api.useinsider.com)</td>
@@ -125,7 +125,8 @@
 <p>KickAlert communicates only with:</p>
 <ul>
 <li><strong>kick.com</strong> - To fetch followed channels and their live status via the official API</li>
-<li><strong>web.kick.com</strong> - To get the current connection details (app key and region) for Kick's real-time service. The request contains only a random one-time identifier and the word "web", is sent without cookies, and is repeated at most every 12 hours or when the connection is rejected. When Kick reward notifications are on (Settings &gt; Notifications, on by default), KickAlert also asks web.kick.com, with your own Kick session and exactly as Kick's website does, for your reward list and Daily Reward streak (<code>/api/v1/gamification/...</code>) and for a short-lived token to Kick's real-time service for your account (<code>/api/v1/realtime/auth/...</code>). The answers are used only in your browser</li>
+<li><strong>web.kick.com</strong> - To get the current connection details (app key and region) for Kick's real-time service. The request contains only a random one-time identifier and the word "web", is sent without cookies, and is repeated at most every 12 hours or when the connection is rejected. When Kick reward notifications are on (Settings &gt; Notifications, on by default), KickAlert also asks web.kick.com, with your own Kick session and exactly as Kick's website does, for your reward list and Daily Reward streak (<code>/api/v1/gamification/...</code>) and for a short-lived token to Kick's real-time service for your account (<code>/api/v1/realtime/auth/...</code>). The answers are used only in your browser. Only if you turn on "Claim ready Kick rewards for me" (off by default), KickAlert also claims a ready reward for you with the same request as Kick's own "Claim" button (<code>/api/v1/gamification/challenges/{id}/claim</code>), sent from an open Kick tab or from the background with your Kick session</li>
+<li><strong>files.kick.com</strong> - Only after KickAlert claimed a reward for you: the image of the emote you won is downloaded once, without cookies, to show it in the notification</li>
 <li><strong>ws-us2.pusher.com</strong> - Kick's own real-time WebSocket service, used to receive instant live-stream events for channels you follow (only public stream-start events are read)</li>
 <li><strong>platform.kick.com</strong> - Kick's own Centrifugo real-time server, used only as a backup when the Pusher service goes quiet and only if you granted the optional *.kick.com permission (same public events, nothing about you is sent). Separately, while a Kick tab is open and Kick reward notifications are on, that Kick tab connects to Kick's real-time server (realtime.*.platform.kick.com) with the token above, as Kick's own website does, only to receive Kick's "reward ready" event for your account</li>
 <li><strong>player.kick.com</strong> - To embed live streams in the multi-stream viewer (via iframe); the Multi-Stream chat drawer embeds Kick's own pop-out chat page (kick.com/popout/&lt;channel&gt;/chat)</li>

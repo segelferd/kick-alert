@@ -384,7 +384,7 @@ async function markNewLive() {
   if (!prev) return; // ilk açılışta karşılaştıracak bir şey yok
   for (const slug of live) {
     if (prev.has(slug)) continue;
-    document.querySelectorAll(`[data-flip="${CSS.escape(slug)}"] .channel-avatar`).forEach(a => KAMotion.pulseClass(a, 'ka-new-live'));
+    document.querySelectorAll(`[data-flip="${CSS.escape(slug)}"] .channel-avatar`).forEach(a => KAMotion.liveWave(a));
   }
 }
 
@@ -2715,6 +2715,7 @@ async function loadOptionsSettings() {
   if (optEl('opt-missed-summary')) optEl('opt-missed-summary').checked = (await Storage.get(StorageKeys.MISSED_SUMMARY)) !== false;
   if (optEl('opt-reward-notif')) optEl('opt-reward-notif').checked = (await Storage.get(StorageKeys.REWARD_NOTIF)) !== false; // v2.6.3
   if (optEl('opt-streak-remind')) optEl('opt-streak-remind').checked = (await Storage.get(StorageKeys.STREAK_REMIND)) !== false; // v2.6.3
+  if (optEl('opt-reward-auto')) optEl('opt-reward-auto').checked = (await Storage.get(StorageKeys.REWARD_AUTO_CLAIM)) === true; // v2.6.4
   if (optEl('opt-remember-volume')) optEl('opt-remember-volume').checked = (await Storage.get(StorageKeys.REMEMBER_VOLUME)) !== false;
   optSyncRememberVolume();
   optEl('opt-auto-refresh').checked = await Storage.getAutoRefreshPopup();
@@ -3200,6 +3201,10 @@ function setupOptionsListeners() {
   if (optEl('opt-missed-summary')) optBind('opt-missed-summary', v => Storage.set(StorageKeys.MISSED_SUMMARY, !!v)); // v2.6.2
   if (optEl('opt-reward-notif')) optBind('opt-reward-notif', v => Storage.set(StorageKeys.REWARD_NOTIF, !!v)); // v2.6.3
   if (optEl('opt-streak-remind')) optBind('opt-streak-remind', v => Storage.set(StorageKeys.STREAK_REMIND, !!v)); // v2.6.3
+  if (optEl('opt-reward-auto')) optBind('opt-reward-auto', async v => { // v2.6.4: açılınca hazır bekleyen ödül hemen alınır
+    await Storage.set(StorageKeys.REWARD_AUTO_CLAIM, !!v);
+    if (v) { try { const p = chrome.runtime.sendMessage({ type: 'REWARD_AUTO_ON' }); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) {} }
+  });
   optEl('opt-streak-test')?.addEventListener('click', async (e) => { // v2.6.3: seri hatırlatması önizlemesi
     const btn = e.currentTarget;
     btn.disabled = true;

@@ -782,7 +782,7 @@
     "message": "你还没有关注任何人。在 Kick 上关注一个频道，它就会自动显示在这里。"
   },
   "whatsNewBannerText": {
-    "message": "此版本会在 Kick 奖励可以领取时通知你，并在 Daily Reward 连续记录中断前提醒你。"
+    "message": "此版本可以替你领取 Kick 奖励，并让弹窗更轻快。"
   },
   "optGroupGeneral": {
     "message": "常规"
@@ -833,22 +833,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.3 - Kick 奖励提醒、连续记录提醒"
+    "message": "v2.6.4 - 自动领取 Kick 奖励，弹窗更轻快"
   },
   "releaseHistoryV0Body": {
-    "message": "• Kick 奖励：Daily Reward 或奖励宝箱一可以领取就通知你，并显示该宝箱的图片；点击即可打开 Kick 的奖励窗口\n• 连续记录提醒：在 Kick 的一天结束前 3 小时，如果今天的 Daily Reward 还没领取，就提醒你\n• 奖励通知有专属音效（金币雨、宝箱），可在“按事件使用不同声音”中更改\n• 广告拦截：也能拦截以预加载片段开头的直播广告（Kick 在 11 月做出的变化）\n• 机器人评分：BotRix、Kicklet 等聊天机器人不再计入活跃发言者"
+    "message": "• 自动领取：在 设置 > 通知与监控 中打开“自动领取已就绪的 Kick 奖励”，Daily、Weekly 和活动奖励一就绪就会自动领取。通知会显示你获得了什么：表情及其稀有度，或 XP\n• 点击奖励通知现在会打开 Kick 的奖励中心\n• 弹窗更轻快：刚开播频道的绿色光环变得圆润流畅，预览图以更小的尺寸加载，打开弹窗时经由 Kick 标签页发出的请求大幅减少\n• Kick 新设计：聊天中有人回复你时，@提及提醒重新生效"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.2 - 更聪明的筛选、错过的直播汇总、音量"
+    "message": "v2.6.3 - Kick 奖励提醒、连续记录提醒"
   },
   "releaseHistoryV1Body": {
-    "message": "• 频道筛选：可设置最低观众数；直播之后符合条件时（例如切换到你的分类）也会提醒\n• 筛选会显示当前直播能否通过，并提供添加当前分类的按钮\n• 暂停或免打扰时段结束后，一条通知列出这期间开播的频道\n• Chrome、Edge 和 Opera：通知可以一直显示，直到你关闭\n• 自动取消静音改用你上次的音量，而不是 100%\n• 广告拦截：直播广告和页面广告可分别开启；提示中现在明确提到 Kick 的服务条款\n• 卡片上放不下的标题和分类，鼠标悬停时会再次滚动显示"
+    "message": "• Kick 奖励：Daily Reward 或奖励宝箱一可以领取就通知你，并显示该宝箱的图片；点击即可打开 Kick 的奖励窗口\n• 连续记录提醒：在 Kick 的一天结束前 3 小时，如果今天的 Daily Reward 还没领取，就提醒你\n• 奖励通知有专属音效（金币雨、宝箱），可在“按事件使用不同声音”中更改\n• 广告拦截：也能拦截以预加载片段开头的直播广告（Kick 在 11 月做出的变化）\n• 机器人评分：BotRix、Kicklet 等聊天机器人不再计入活跃发言者"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.1 - 更流畅的界面、节日图标、撤销"
+    "message": "v2.6.2 - 更聪明的筛选、错过的直播汇总、音量"
   },
   "releaseHistoryV2Body": {
-    "message": "• 更流畅的界面：频道开播时卡片会平滑移动到位，刚开播的频道会短暂显示绿色光环，开启铃铛时铃铛会摇动，标签页切换也更平滑\n• 暂停和“静音 1 小时”会以图标周围的圆环显示剩余时间\n• 更简洁的卡片：铃铛和星标始终显示，其他按钮在鼠标指向卡片时出现\n• 撤销：取消收藏、清空通知历史、删除分组或移除聊天词语后，可在底部提示条中撤销\n• 列表为空时会提示你下一步该做什么\n• 节日图标：在你所在地区的部分节日，工具栏图标会换上应景的样式（可在设置中关闭）\n• Multi-Stream：有声音的直播会显示小均衡器，切换布局时画面会平滑移动\n• 所有图标风格统一，滚动时排序栏固定在顶部\n• 新网站：segelferd.github.io/kick-alert"
+    "message": "• 频道筛选：可设置最低观众数；直播之后符合条件时（例如切换到你的分类）也会提醒\n• 筛选会显示当前直播能否通过，并提供添加当前分类的按钮\n• 暂停或免打扰时段结束后，一条通知列出这期间开播的频道\n• Chrome、Edge 和 Opera：通知可以一直显示，直到你关闭\n• 自动取消静音改用你上次的音量，而不是 100%\n• 广告拦截：直播广告和页面广告可分别开启；提示中现在明确提到 Kick 的服务条款\n• 卡片上放不下的标题和分类，鼠标悬停时会再次滚动显示"
   },
   "settingsBackupTitle": {
     "message": "备份与恢复"
@@ -1832,5 +1832,47 @@
   },
   "eventSoundRewardChest": {
     "message": "宝箱"
+  },
+  "rewardAutoCheckbox": {
+    "message": "自动领取已就绪的 Kick 奖励"
+  },
+  "rewardAutoHint": {
+    "message": "Daily、Weekly 和活动宝箱一就绪就会用你的 Kick 登录状态领取，并发送通知。活动宝箱适用 Kick 的参与条款。"
+  },
+  "rewardClaimedTitle": {
+    "message": "已领取 $1！",
+    "description": "Notification title after KickAlert claimed a reward. $1 = reward name, e.g. Daily Reward"
+  },
+  "rewardClaimedMsg": {
+    "message": "物品稀有度：$1",
+    "description": "$1 = rarity label (rewardRarity*)"
+  },
+  "rewardClaimedMsgPlain": {
+    "message": "KickAlert 已替你领取。可以在 Kick 上查看你获得了什么。"
+  },
+  "rewardRarityCommon": {
+    "message": "普通级"
+  },
+  "rewardRarityUncommon": {
+    "message": "不常见"
+  },
+  "rewardRarityRare": {
+    "message": "稀有"
+  },
+  "rewardRarityEpic": {
+    "message": "史诗级"
+  },
+  "rewardRarityLegendary": {
+    "message": "传说级"
+  },
+  "rewardRarityMythic": {
+    "message": "神话"
+  },
+  "rewardClaimedMsgEmote": {
+    "message": "表情 $1，$2",
+    "description": "$1 = emote name from Kick (e.g. TROLL), $2 = rarity label"
+  },
+  "rewardClaimedMsgXp": {
+    "message": "你获得了 XP。"
   }
 }

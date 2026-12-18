@@ -4,7 +4,7 @@
 
 Your favorite streamer goes live at 3 AM. You're asleep. You miss it. KickAlert makes sure that never happens again - catching every surprise broadcast the instant it starts.
 
-🌐 **Website:** [segelferd.github.io/kick-alert](https://segelferd.github.io/kick-alert/) · **Current version:** 2.6.3 · [Changelog](CHANGELOG.md)
+🌐 **Website:** [segelferd.github.io/kick-alert](https://segelferd.github.io/kick-alert/) · **Current version:** 2.6.4 · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -22,8 +22,9 @@ Your favorite streamer goes live at 3 AM. You're asleep. You miss it. KickAlert 
 - **Toolbar tooltip** - hover the icon to see who's live without opening the popup
 
 ### 🎁 Kick Rewards
-- **Reward ready alert** - a notification the moment a Daily Reward or reward case can be claimed, with that case's own image and the label "KickAlert"; click it to open Kick's reward window
+- **Reward ready alert** - a notification the moment a Daily Reward or reward case can be claimed, with that case's own image and the label "KickAlert"; click it to open Kick's Rewards Hub
 - **Instant while Kick is open** - the Kick tab listens to Kick's own "reward ready" event for your account, with a scheduled check of the reward list as a fallback
+- **Auto-claim (optional, off by default)** - Daily, Weekly and campaign rewards are claimed for you as soon as they are ready, with the same request as Kick's own "Claim" button; the notification shows what you won (the emote and its rarity, or XP)
 - **Streak reminder** - 3 hours before Kick's day ends, a reminder if today's Daily Reward isn't claimed yet
 - **Own sounds** - Coin shower or Treasure chest, set under "Different sound per event"
 
@@ -172,7 +173,7 @@ Coming soon to Opera Add-ons. Until then, Opera can install the Chrome Web Store
 | `declarativeNetRequestWithHostAccess` | Set Referer / Origin headers for Kick.com API; optional ad-domain blocking ruleset (disabled by default) |
 | `scripting` | Inject content script into open kick.com tabs (reliability fallback) |
 | host: `kick.com` | Fetch followed channels & live status |
-| host: `web.kick.com` | Get Kick's current real-time server settings and public active-chatter count; with reward notifications on, your own reward list, streak and real-time token (with your Kick session, as Kick's site does) |
+| host: `web.kick.com` | Get Kick's current real-time server settings and public active-chatter count; with reward notifications on, your own reward list, streak and real-time token, and with auto-claim on, claiming ready rewards (with your Kick session, as Kick's site does) |
 | host: `ws-us2.pusher.com` | Real-time WebSocket live events |
 | optional host: `*.kick.com` | Requested only for the backup real-time connection (Kick's Centrifugo server) when Kick's main service goes quiet; not asked on install or update |
 | optional host: ad domains | Requested only when Ad Blocking is turned on; lets the block rules stop ad requests from kick.com |

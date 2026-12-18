@@ -827,6 +827,14 @@ const KickAPI = {
         page++;
       } while (cursor && page < 20);
 
+      // v2.6.4: popup için tutulan başlangıç saati ve yayın ayrıntısı önbelleğinden
+      // kapanan kanallar silinir (yeni yayında yeniden öğrenilir).
+      for (const ch of all) {
+        const key = String(ch.channelSlug || '').toLowerCase();
+        if (!key) continue;
+        if (!ch.isLive) { this._startCache.delete(key); this._liveDetailsCache.delete(key); }
+      }
+
       // Başarılı - taze veri, fallback cache'i güncelle
       this._followedFallback = { channels: all, cachedAt: Date.now() };
       this._lastFetchWasStale = false; // Risk#2: taze veri
@@ -861,6 +869,22 @@ const KickAPI = {
    * Get start time for a specific channel (fallback when followed API doesn't include it)
    * v2.3.0: Per-slug negative cache - 403 spamını önler.
    */
+  // v2.6.4: Popup için. Yayın başlangıcı yayın boyunca değişmez; 30 dk önbellekten
+  // verilir, aynı kanal için aynı anda tek istek atılır, kanal kapanınca silinir.
+  // Arka plandaki "yeni yayın mı" kararı önbelleksiz getChannelStartTime'ı kullanır.
+  async getChannelStartTimeCached(slug) {
+    const key = String(slug || '').toLowerCase();
+    const hit = this._startCache.get(key);
+    if (hit && Date.now() - hit.at < 30 * 60 * 1000) return hit.v;
+    if (this._startInflight.has(key)) return this._startInflight.get(key);
+    const p = this.getChannelStartTime(slug).then(v => {
+      if (v) this._startCache.set(key, { v, at: Date.now() });
+      return v;
+    }).finally(() => this._startInflight.delete(key));
+    this._startInflight.set(key, p);
+    return p;
+  },
+
   async getChannelStartTime(slug) {
     // Negatif cache: bu slug için yakın zamanda başarısız olduysak hiç deneme
     if (this._isNegativeCached(slug)) return null;
@@ -998,6 +1022,43 @@ const KickAPI = {
     }
   },
 
+  // v2.6.4: "url 1920w, url 1280w, ..." içinden en az minW genişlikteki en küçük girdi
+  _pickSrcset(srcset, minW) {
+    const items = String(srcset || '').split(',').map(x => x.trim().split(/\s+/))
+      .filter(p => p[0]).map(p => ({ url: p[0], w: parseInt(p[1], 10) || 0 }));
+    if (!items.length) return '';
+    const ok = items.filter(i => i.w >= minW).sort((a, b) => a.w - b.w);
+    if (ok.length) return ok[0].url;
+    return items.sort((a, b) => b.w - a.w)[0].url;
+  },
+
+  // v2.6.4: Popup her açılışta (ve her yenilemede) canlı kanal başına ayrıntı ve başlangıç
+  // saati istiyordu; istekler açık Kick sekmesi üzerinden gittiği için izlenen yayının
+  // sekmesine her seferinde onlarca istek düşüyordu. Kısa önbellek + aynı anda tek istek.
+  _liveDetailsCache: new Map(),   // slug -> { v, at }
+  _liveDetailsInflight: new Map(), // slug -> Promise
+  _LIVE_DETAILS_TTL_MS: 60000,
+  _startCache: new Map(),          // slug -> { v: ISO başlangıç, at } (sadece popup)
+  _startInflight: new Map(),
+
+  // Popup için önbellekli; bildirim akışı önbelleksiz getChannelLiveDetails'i kullanır.
+  async getChannelLiveDetailsCached(slug) {
+    const key = String(slug || '').toLowerCase();
+    const hit = this._liveDetailsCache.get(key);
+    if (hit && Date.now() - hit.at < this._LIVE_DETAILS_TTL_MS) return hit.v;
+    if (this._liveDetailsInflight.has(key)) return this._liveDetailsInflight.get(key);
+    const p = this.getChannelLiveDetails(slug).then(v => {
+      if (v) {
+        this._liveDetailsCache.set(key, { v, at: Date.now() });
+        if (v.startTime) this._startCache.set(key, { v: v.startTime, at: Date.now() });
+        if (this._liveDetailsCache.size > 300) this._liveDetailsCache.delete(this._liveDetailsCache.keys().next().value);
+      }
+      return v;
+    }).finally(() => this._liveDetailsInflight.delete(key));
+    this._liveDetailsInflight.set(key, p);
+    return p;
+  },
+
   /**
    * Get extra details for a live channel (thumbnail, startTime) in one call
    */
@@ -1035,7 +1096,10 @@ const KickAPI = {
         if (typeof thumb === 'string') {
           thumbnailUrl = convertStreamUrl(thumb);
         } else {
-          if (thumb.srcset) thumbnailUrl = convertStreamUrl(thumb.srcset.split(' ')[0]);
+          // v2.6.4: srcset'in ilk girdisi 1920x1080 oluyordu; kartta ~224 px gösterilen
+          // resim için her canlı kanalda 1080p indirip çözmek popup açılışını ağırlaştırıyordu.
+          // En az 480w olan en küçük girdi seçilir (Kick'te 640x360).
+          if (thumb.srcset) thumbnailUrl = convertStreamUrl(this._pickSrcset(thumb.srcset, 480));
           else if (thumb.responsive) thumbnailUrl = convertStreamUrl(thumb.responsive.split(' ')[0]);
           if (!thumbnailUrl && thumb.src)  thumbnailUrl = convertStreamUrl(thumb.src);
           if (!thumbnailUrl && thumb.url)  thumbnailUrl = convertStreamUrl(thumb.url);

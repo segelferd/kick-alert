@@ -783,7 +783,7 @@
     "message": "Du folgst noch niemandem. Folge einem Kanal auf Kick, und er erscheint hier automatisch."
   },
   "whatsNewBannerText": {
-    "message": "Diese Version meldet sich, wenn eine Kick-Belohnung bereitsteht, und erinnert dich, bevor deine Daily-Reward-Serie abreißt."
+    "message": "Diese Version kann deine Kick-Belohnungen für dich abholen und macht das Popup schlanker."
   },
   "optGroupGeneral": {
     "message": "Allgemein"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.3 - Kick-Belohnungen, Serien-Erinnerung"
+    "message": "v2.6.4 - Kick-Belohnungen automatisch abholen, schlankeres Popup"
   },
   "releaseHistoryV0Body": {
-    "message": "• Kick-Belohnungen: Benachrichtigung, sobald eine Daily Reward oder eine Belohnungskiste abgeholt werden kann, mit dem Bild genau dieser Kiste; ein Klick öffnet Kicks Belohnungsfenster\n• Serien-Erinnerung: 3 Stunden vor Ende des Kick-Tages eine Erinnerung, falls die heutige Daily Reward noch nicht abgeholt ist\n• Belohnungsbenachrichtigungen haben eigene Sounds (Münzregen, Schatztruhe), änderbar unter „Eigener Ton je Ereignis“\n• Werbeblocker: erkennt jetzt auch Stream-Werbung, die mit vorgeladenen Segmenten beginnt (eine Änderung von Kick im November)\n• Bot-Score: Chat-Bots wie BotRix und Kicklet zählen nicht mehr als aktive Chatter"
+    "message": "• Automatisch abholen: Schalte unter Optionen > Benachrichtigungen & Überwachung „Verfügbare Kick-Belohnungen für mich abholen“ ein, dann werden Daily-, Weekly- und Kampagnenbelohnungen abgeholt, sobald sie bereit sind. Die Benachrichtigung zeigt, was du gewonnen hast: das Emote und seine Seltenheit oder XP\n• Ein Klick auf eine Belohnungsbenachrichtigung öffnet jetzt Kicks Belohnungszentrum\n• Schlankeres Popup: Der grüne Ring bei Kanälen, die gerade live gegangen sind, ist rund und flüssig, Vorschaubilder laden in kleinerer Größe, und beim Öffnen gehen deutlich weniger Anfragen über deinen Kick-Tab\n• Kicks neues Design: Wenn dir jemand im Chat antwortet, funktioniert die @Erwähnungs-Benachrichtigung wieder"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.2 - Schlauere Filter, Zusammenfassung verpasster Streams, Lautstärke"
+    "message": "v2.6.3 - Kick-Belohnungen, Serien-Erinnerung"
   },
   "releaseHistoryV1Body": {
-    "message": "• Kanalfilter: Lege eine Mindestzuschauerzahl fest und werde benachrichtigt, wenn ein Stream später passt (zum Beispiel beim Wechsel in deine Kategorie)\n• Der Filter zeigt, ob der aktuelle Stream durchkäme, mit einer Schaltfläche, um seine aktuelle Kategorie hinzuzufügen\n• Wenn eine Pause oder „Nicht stören“ endet, listet eine Benachrichtigung, wer inzwischen live gegangen ist\n• Chrome, Edge und Opera: Benachrichtigungen können angezeigt bleiben, bis du sie schließt\n• Das automatische Einschalten des Tons nutzt deine letzte Lautstärke statt 100 %\n• Werbeblockierung: Stream-Werbung und Seiten-Werbung lassen sich getrennt einschalten; der Hinweis nennt jetzt Kicks Nutzungsbedingungen\n• Zu lange Titel und Kategorien auf Karten laufen beim Überfahren mit der Maus wieder durch"
+    "message": "• Kick-Belohnungen: Benachrichtigung, sobald eine Daily Reward oder eine Belohnungskiste abgeholt werden kann, mit dem Bild genau dieser Kiste; ein Klick öffnet Kicks Belohnungsfenster\n• Serien-Erinnerung: 3 Stunden vor Ende des Kick-Tages eine Erinnerung, falls die heutige Daily Reward noch nicht abgeholt ist\n• Belohnungsbenachrichtigungen haben eigene Sounds (Münzregen, Schatztruhe), änderbar unter „Eigener Ton je Ereignis“\n• Werbeblocker: erkennt jetzt auch Stream-Werbung, die mit vorgeladenen Segmenten beginnt (eine Änderung von Kick im November)\n• Bot-Score: Chat-Bots wie BotRix und Kicklet zählen nicht mehr als aktive Chatter"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.1 - Flüssigere Oberfläche, Symbole an besonderen Tagen, Rückgängig"
+    "message": "v2.6.2 - Schlauere Filter, Zusammenfassung verpasster Streams, Lautstärke"
   },
   "releaseHistoryV2Body": {
-    "message": "• Flüssigere Oberfläche: Karten gleiten an ihren Platz, wenn ein Kanal live geht, neu gestartete Kanäle bekommen kurz einen grünen Ring, die Glocke klingelt beim Einschalten und die Tabs gleiten\n• Pause und \"1 Stunde stumm\" zeigen die Restzeit als Ring um das Symbol\n• Aufgeräumtere Karten: Glocke und Stern sind immer sichtbar, die anderen Schaltflächen erscheinen, wenn du auf eine Karte zeigst\n• Rückgängig: Wenn du einen Favoriten entfernst, den Benachrichtigungsverlauf löschst, eine Gruppe löschst oder ein Chat-Wort entfernst, kannst du das über die Leiste unten rückgängig machen\n• Leere Listen sagen dir jetzt, was du als Nächstes tun kannst\n• Symbole an besonderen Tagen: An einigen Feiertagen in deiner Region bekommt das Symbol in der Symbolleiste ein passendes Aussehen (in den Einstellungen abschaltbar)\n• Multi-Stream: Der Stream mit Ton zeigt einen kleinen Equalizer, und die Kacheln gleiten beim Wechsel des Layouts\n• Ein einheitlicher Symbolstil, und die Sortierleiste bleibt beim Scrollen oben\n• Neue Website: segelferd.github.io/kick-alert"
+    "message": "• Kanalfilter: Lege eine Mindestzuschauerzahl fest und werde benachrichtigt, wenn ein Stream später passt (zum Beispiel beim Wechsel in deine Kategorie)\n• Der Filter zeigt, ob der aktuelle Stream durchkäme, mit einer Schaltfläche, um seine aktuelle Kategorie hinzuzufügen\n• Wenn eine Pause oder „Nicht stören“ endet, listet eine Benachrichtigung, wer inzwischen live gegangen ist\n• Chrome, Edge und Opera: Benachrichtigungen können angezeigt bleiben, bis du sie schließt\n• Das automatische Einschalten des Tons nutzt deine letzte Lautstärke statt 100 %\n• Werbeblockierung: Stream-Werbung und Seiten-Werbung lassen sich getrennt einschalten; der Hinweis nennt jetzt Kicks Nutzungsbedingungen\n• Zu lange Titel und Kategorien auf Karten laufen beim Überfahren mit der Maus wieder durch"
   },
   "settingsBackupTitle": {
     "message": "Sicherung & Wiederherstellung"
@@ -1833,5 +1833,47 @@
   },
   "eventSoundRewardChest": {
     "message": "Schatztruhe"
+  },
+  "rewardAutoCheckbox": {
+    "message": "Verfügbare Kick-Belohnungen für mich abholen"
+  },
+  "rewardAutoHint": {
+    "message": "Daily-, Weekly- und Kampagnenboxen werden mit deiner Kick-Sitzung abgeholt, sobald sie bereit sind, und du bekommst eine Benachrichtigung. Für Kampagnen gelten die Teilnahmebedingungen von Kick."
+  },
+  "rewardClaimedTitle": {
+    "message": "$1 abgeholt!",
+    "description": "Notification title after KickAlert claimed a reward. $1 = reward name, e.g. Daily Reward"
+  },
+  "rewardClaimedMsg": {
+    "message": "Seltenheit: $1",
+    "description": "$1 = rarity label (rewardRarity*)"
+  },
+  "rewardClaimedMsgPlain": {
+    "message": "KickAlert hat die Belohnung für dich abgeholt. Was du gewonnen hast, siehst du auf Kick."
+  },
+  "rewardRarityCommon": {
+    "message": "Gewöhnlich"
+  },
+  "rewardRarityUncommon": {
+    "message": "Ungewöhnlich"
+  },
+  "rewardRarityRare": {
+    "message": "Selten"
+  },
+  "rewardRarityEpic": {
+    "message": "Episch"
+  },
+  "rewardRarityLegendary": {
+    "message": "Legendär"
+  },
+  "rewardRarityMythic": {
+    "message": "Mythisch"
+  },
+  "rewardClaimedMsgEmote": {
+    "message": "Emote $1, $2",
+    "description": "$1 = emote name from Kick (e.g. TROLL), $2 = rarity label"
+  },
+  "rewardClaimedMsgXp": {
+    "message": "Du hast XP gewonnen."
   }
 }

@@ -196,6 +196,30 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === 'KA_OPEN_REWARDS') { kaOpenRewards(); return false; }
   // v2.6.3: arka plan, yeniden enjekte etmeden önce bu sekmede canlı bir kopya var mı diye sorar
   if (msg && msg.type === 'KA_PING') { try { sendResponse({ ok: 1 }); } catch (e) {} return false; }
+  // v2.6.4: Otomatik ödül alma. Kick'in "Talep et" düğmesinin attığı isteğin aynısı;
+  // sayfadan gittiği için kick.com kaynaklıdır. Sadece ödül kimliği ve oturum jetonu kullanılır.
+  if (msg && msg.type === 'KA_CLAIM_REWARD') {
+    const id = String(msg.id || '');
+    const token = String(msg.token || '');
+    if (!/^[0-9a-f][0-9a-f-]{7,63}$/i.test(id) || !token) { try { sendResponse({ status: 0, error: 'badid' }); } catch (e) {} return false; }
+    (async () => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const r = await fetch('https://web.kick.com/api/v1/gamification/challenges/' + encodeURIComponent(id) + '/claim', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'X-App-Platform': 'web', 'Authorization': 'Bearer ' + token },
+          credentials: 'include', signal: ctrl.signal,
+        });
+        let body = null;
+        try { body = await r.json(); } catch (e) {}
+        sendResponse({ status: r.status, body });
+      } catch (e) {
+        sendResponse({ status: 0, error: (e && e.name === 'AbortError') ? 'timeout' : 'net' });
+      } finally { clearTimeout(timer); }
+    })();
+    return true;
+  }
   if (msg && msg.type === 'KICK_API_PROXY_FETCH' && typeof msg.url === 'string') {
     (async () => {
       try {
@@ -419,10 +443,10 @@ window.addEventListener('message', function kaAdDiagBridge(e) {
     try {
       const v = document.querySelector('video');
       if (!v || v.paused || v.ended || v.readyState < 3) return;
-      const { watchTimeEnabled, rewardNotif } = await chrome.storage.local.get(['watchTimeEnabled', 'rewardNotif']);
+      const { watchTimeEnabled, rewardNotif, rewardAutoClaim } = await chrome.storage.local.get(['watchTimeEnabled', 'rewardNotif', 'rewardAutoClaim']);
       // v2.6.3: yayın oynarken ödül kontrolüne haber ver (izleme süresi ayarından bağımsız;
       // arka plan zamanı gelince Kick'e sorar, bu sekme sahipse anlık kanal jetonu döner)
-      if (rewardNotif !== false) kaRewardTick();
+      if (rewardNotif !== false || rewardAutoClaim === true) kaRewardTick(); // v2.6.4: otomatik alma da kontrol ister
       else kaRwClose();
       const slug = slugNow();
       if (!slug) return;

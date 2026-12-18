@@ -106,16 +106,20 @@
   const norm = s => (s || '').toLowerCase().replace(/-/g, '_').trim();
 
   // v2.5.23: Kick'in native "yanıt veriyor" göstergesi - mesajın en üstünde,
-  // eğri ok ikonlu bir buton içinde, kime yanıt verildiğini gösterir. Sabit
-  // bir CSS class'ına DEĞİL, semantik ve değişmesi daha düşük ihtimalli olan
-  // data-ic-icon="ArrowCurveLeft" özniteliğine dayanıyoruz (kullanıcının
-  // gerçek Elements çıktısıyla doğrulanmıştır). İlk <span> her zaman
-  // ORİJİNAL (yanıtlanan) mesajın sahibinin kullanıcı adını taşıyor.
+  // eğri ok ikonlu bir buton içinde, kime yanıt verildiğini gösterir. İlk <span>
+  // her zaman ORİJİNAL (yanıtlanan) mesajın sahibinin kullanıcı adını taşıyor.
+  // v2.6.4: Kick ikon özniteliğini data-ic-icon'dan data-ds-icon'a çevirdi ve aynı
+  // ikonu her mesajın "Yanıtla" düğmesine de koydu (aria-label'lı, sadece ikon).
+  // İkisi de aranır; o düğme elenir, sadece etiketsiz yanıt göstergesi sayılır.
+  const REPLY_ICON_SEL = 'svg[data-ic-icon="ArrowCurveLeft"], svg[data-ds-icon="ArrowCurveLeft"]';
   function getReplyTargetUsername(node) {
     try {
-      const icon = node.querySelector('svg[data-ic-icon="ArrowCurveLeft"]');
-      if (!icon) return null;
-      const btn = icon.closest('button');
+      let btn = null;
+      for (const icon of node.querySelectorAll(REPLY_ICON_SEL)) {
+        const b = icon.closest('button');
+        if (b && !b.hasAttribute('aria-label') && !b.hasAttribute('data-icon-only')) { btn = b; break; }
+      }
+      if (!btn) return null;
       const nameSpan = btn && btn.querySelector('span.ml-1 > span');
       return nameSpan ? norm(nameSpan.textContent) : null;
     } catch (_) {

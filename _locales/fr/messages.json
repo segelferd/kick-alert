@@ -781,7 +781,7 @@
     "message": "Tu ne suis encore personne. Suis une chaîne sur Kick, elle apparaîtra automatiquement ici."
   },
   "whatsNewBannerText": {
-    "message": "Cette version te prévient quand une récompense Kick est prête et te rappelle de garder ta série de Daily Reward."
+    "message": "Cette version peut récupérer tes récompenses Kick pour toi et allège la popup."
   },
   "optGroupGeneral": {
     "message": "Général"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.3 - Alertes de récompenses Kick, rappel de série"
+    "message": "v2.6.4 - Récupération auto des récompenses Kick, popup plus légère"
   },
   "releaseHistoryV0Body": {
-    "message": "• Récompenses Kick : une notification dès qu’une Daily Reward ou un coffre de récompense peut être récupéré, avec l’image de ce coffre ; un clic ouvre la fenêtre des récompenses de Kick\n• Rappel de série : 3 heures avant la fin de la journée Kick, un rappel si la Daily Reward du jour n’a pas encore été récupérée\n• Les alertes de récompense ont leurs propres sons (Pluie de pièces, Coffre au trésor), modifiables dans « Un son différent par événement »\n• Blocage des pubs : détecte aussi les pubs de stream qui commencent par des segments préchargés, un changement fait par Kick en novembre\n• Score des bots : les bots de chat comme BotRix et Kicklet ne comptent plus comme participants actifs du chat"
+    "message": "• Récupération auto : active « Récupérer pour moi les récompenses Kick disponibles » dans Options > Notifications et surveillance et les récompenses Daily, Weekly et de campagne sont récupérées dès qu’elles sont prêtes. La notification montre ce que tu as gagné : l’emote et sa rareté, ou de l’XP\n• Un clic sur une notification de récompense ouvre maintenant le centre des récompenses de Kick\n• Popup plus légère : l’anneau vert des chaînes qui viennent de passer en live est rond et fluide, les aperçus se chargent en plus petit, et l’ouverture de la popup envoie bien moins de requêtes via ton onglet Kick\n• Nouveau design de Kick : quand quelqu’un te répond dans le chat, l’alerte de @mention fonctionne de nouveau"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.2 - Filtres plus malins, résumé des lives manqués, volume"
+    "message": "v2.6.3 - Alertes de récompenses Kick, rappel de série"
   },
   "releaseHistoryV1Body": {
-    "message": "• Filtre de chaîne : fixe un nombre minimum de spectateurs et sois prévenu si un live correspond plus tard (par exemple quand il passe dans ta catégorie)\n• Le filtre indique si le direct actuel passerait, avec un bouton pour ajouter sa catégorie actuelle\n• À la fin d’une pause ou du mode Ne pas déranger, une seule notification liste qui est passé en live entre-temps\n• Chrome, Edge et Opera : les notifications peuvent rester à l’écran jusqu’à ce que tu les fermes\n• La réactivation auto du son utilise ton dernier niveau de volume au lieu de 100 %\n• Blocage des pubs : pubs du stream et pubs de la page s’activent séparément ; l’avertissement cite désormais les conditions d’utilisation de Kick\n• Les titres et catégories trop longs défilent de nouveau au survol"
+    "message": "• Récompenses Kick : une notification dès qu’une Daily Reward ou un coffre de récompense peut être récupéré, avec l’image de ce coffre ; un clic ouvre la fenêtre des récompenses de Kick\n• Rappel de série : 3 heures avant la fin de la journée Kick, un rappel si la Daily Reward du jour n’a pas encore été récupérée\n• Les alertes de récompense ont leurs propres sons (Pluie de pièces, Coffre au trésor), modifiables dans « Un son différent par événement »\n• Blocage des pubs : détecte aussi les pubs de stream qui commencent par des segments préchargés, un changement fait par Kick en novembre\n• Score des bots : les bots de chat comme BotRix et Kicklet ne comptent plus comme participants actifs du chat"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.1 - Interface plus fluide, icônes des jours spéciaux, Annuler"
+    "message": "v2.6.2 - Filtres plus malins, résumé des lives manqués, volume"
   },
   "releaseHistoryV2Body": {
-    "message": "• Interface plus fluide : les cartes glissent à leur place quand une chaîne lance un live, les chaînes qui viennent de passer en live ont un bref anneau vert, la cloche sonne quand tu l’actives et les onglets glissent\n• La pause et « Couper pendant 1 h » affichent le temps restant sous forme d’anneau autour de l’icône\n• Cartes plus épurées : la cloche et l’étoile restent visibles, les autres boutons apparaissent quand tu survoles une carte\n• Annuler : retirer un favori, effacer l’historique des notifications, supprimer un groupe ou retirer un mot du chat peut être annulé depuis la barre en bas\n• Les listes vides t’indiquent maintenant quoi faire\n• Icônes des jours spéciaux : lors de certains jours fériés de ta région, l’icône de la barre d’outils prend un style adapté (désactivable dans les Paramètres)\n• Multi-Stream : le live dont le son est activé affiche un petit égaliseur, et les tuiles glissent quand tu changes la disposition\n• Un seul style d’icônes partout, et la barre de tri reste en haut pendant le défilement\n• Nouveau site : segelferd.github.io/kick-alert"
+    "message": "• Filtre de chaîne : fixe un nombre minimum de spectateurs et sois prévenu si un live correspond plus tard (par exemple quand il passe dans ta catégorie)\n• Le filtre indique si le direct actuel passerait, avec un bouton pour ajouter sa catégorie actuelle\n• À la fin d’une pause ou du mode Ne pas déranger, une seule notification liste qui est passé en live entre-temps\n• Chrome, Edge et Opera : les notifications peuvent rester à l’écran jusqu’à ce que tu les fermes\n• La réactivation auto du son utilise ton dernier niveau de volume au lieu de 100 %\n• Blocage des pubs : pubs du stream et pubs de la page s’activent séparément ; l’avertissement cite désormais les conditions d’utilisation de Kick\n• Les titres et catégories trop longs défilent de nouveau au survol"
   },
   "settingsBackupTitle": {
     "message": "Sauvegarde et restauration"
@@ -1831,5 +1831,47 @@
   },
   "eventSoundRewardChest": {
     "message": "Coffre au trésor"
+  },
+  "rewardAutoCheckbox": {
+    "message": "Récupérer pour moi les récompenses Kick disponibles"
+  },
+  "rewardAutoHint": {
+    "message": "Les coffres Daily, Weekly et de campagne sont récupérés avec ta session Kick dès qu'ils sont prêts, et tu reçois une notification. Les conditions de participation de Kick s'appliquent aux campagnes."
+  },
+  "rewardClaimedTitle": {
+    "message": "Récompense récupérée : $1",
+    "description": "Notification title after KickAlert claimed a reward. $1 = reward name, e.g. Daily Reward"
+  },
+  "rewardClaimedMsg": {
+    "message": "Rareté : $1",
+    "description": "$1 = rarity label (rewardRarity*)"
+  },
+  "rewardClaimedMsgPlain": {
+    "message": "KickAlert a récupéré la récompense pour toi. Tu peux voir ce que tu as gagné sur Kick."
+  },
+  "rewardRarityCommon": {
+    "message": "Commun"
+  },
+  "rewardRarityUncommon": {
+    "message": "Peu commun"
+  },
+  "rewardRarityRare": {
+    "message": "Rare"
+  },
+  "rewardRarityEpic": {
+    "message": "Épique"
+  },
+  "rewardRarityLegendary": {
+    "message": "Légendaire"
+  },
+  "rewardRarityMythic": {
+    "message": "Mythique"
+  },
+  "rewardClaimedMsgEmote": {
+    "message": "Emote $1, $2",
+    "description": "$1 = emote name from Kick (e.g. TROLL), $2 = rarity label"
+  },
+  "rewardClaimedMsgXp": {
+    "message": "Tu as gagné de l'XP."
   }
 }
