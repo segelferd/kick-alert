@@ -781,7 +781,7 @@
     "message": "Non segui ancora nessuno. Segui un canale su Kick e apparirà qui automaticamente."
   },
   "whatsNewBannerText": {
-    "message": "Questa versione può riscattare le tue ricompense Kick al posto tuo e alleggerisce il popup."
+    "message": "Questa versione aggiunge al riscatto automatico una nota sul rischio per l'account e rende più sicuro il pannello di test."
   },
   "optGroupGeneral": {
     "message": "Generale"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.4 - Riscatto automatico delle ricompense Kick, popup più leggero"
+    "message": "v2.6.5 - Nota sul rischio per il riscatto automatico, pannello di test più sicuro"
   },
   "releaseHistoryV0Body": {
-    "message": "• Riscatto automatico: attiva \"Riscatta per me le ricompense Kick pronte\" in Opzioni > Notifiche e monitoraggio e le ricompense Daily, Weekly e delle campagne vengono riscattate appena sono pronte. La notifica mostra cosa hai vinto: l'emote e la sua rarità, oppure XP\n• Cliccando su una notifica di ricompensa ora si apre il centro ricompense di Kick\n• Popup più leggero: l'anello verde dei canali appena andati in live è rotondo e fluido, le anteprime si caricano più piccole e aprendo il popup partono molte meno richieste tramite la tua scheda Kick\n• Nuovo design di Kick: quando qualcuno ti risponde in chat, l'avviso di @menzione funziona di nuovo"
+    "message": "• Riscatto automatico: la descrizione dell'opzione ora indica che il riscatto automatico può comportare un rischio per il tuo account Kick. L'opzione resta disattivata finché non la attivi\n• Pannello di test: nomi, messaggi di errore e altri testi in arrivo vengono mostrati come testo semplice"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.3 - Avvisi ricompense Kick, promemoria serie"
+    "message": "v2.6.4 - Riscatto automatico delle ricompense Kick, popup più leggero"
   },
   "releaseHistoryV1Body": {
-    "message": "• Ricompense Kick: una notifica appena una Daily Reward o un forziere ricompensa si può riscattare, con l'immagine di quel forziere; cliccando si apre la finestra delle ricompense di Kick\n• Promemoria serie: 3 ore prima della fine della giornata su Kick, un promemoria se la Daily Reward di oggi non è ancora stata riscattata\n• Gli avvisi di ricompensa hanno suoni propri (Pioggia di monete, Forziere), modificabili in \"Un suono diverso per evento\"\n• Blocco pubblicità: intercetta anche le pubblicità della diretta che iniziano con segmenti precaricati, una modifica di Kick di novembre\n• Punteggio bot: i bot della chat come BotRix e Kicklet non contano più come utenti attivi in chat"
+    "message": "• Riscatto automatico: attiva \"Riscatta per me le ricompense Kick pronte\" in Opzioni > Notifiche e monitoraggio e le ricompense Daily, Weekly e delle campagne vengono riscattate appena sono pronte. La notifica mostra cosa hai vinto: l'emote e la sua rarità, oppure XP\n• Cliccando su una notifica di ricompensa ora si apre il centro ricompense di Kick\n• Popup più leggero: l'anello verde dei canali appena andati in live è rotondo e fluido, le anteprime si caricano più piccole e aprendo il popup partono molte meno richieste tramite la tua scheda Kick\n• Nuovo design di Kick: quando qualcuno ti risponde in chat, l'avviso di @menzione funziona di nuovo"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.2 - Filtri più intelligenti, riepilogo dirette perse, volume"
+    "message": "v2.6.3 - Avvisi ricompense Kick, promemoria serie"
   },
   "releaseHistoryV2Body": {
-    "message": "• Filtro canale: imposta un minimo di spettatori e ricevi un avviso se una diretta corrisponde più tardi (per esempio quando passa alla tua categoria)\n• Il filtro mostra se la diretta attuale passerebbe, con un pulsante per aggiungerne la categoria attuale\n• Alla fine di una pausa o del Non disturbare, una sola notifica elenca chi è andato in diretta nel frattempo\n• Chrome, Edge e Opera: le notifiche possono restare sullo schermo finché non le chiudi\n• La riattivazione automatica dell’audio usa il tuo ultimo volume invece del 100%\n• Blocco pubblicità: pubblicità della diretta e della pagina si attivano separatamente; l’avviso ora cita i Termini di servizio di Kick\n• Titoli e categorie troppo lunghi scorrono di nuovo al passaggio del mouse"
+    "message": "• Ricompense Kick: una notifica appena una Daily Reward o un forziere ricompensa si può riscattare, con l'immagine di quel forziere; cliccando si apre la finestra delle ricompense di Kick\n• Promemoria serie: 3 ore prima della fine della giornata su Kick, un promemoria se la Daily Reward di oggi non è ancora stata riscattata\n• Gli avvisi di ricompensa hanno suoni propri (Pioggia di monete, Forziere), modificabili in \"Un suono diverso per evento\"\n• Blocco pubblicità: intercetta anche le pubblicità della diretta che iniziano con segmenti precaricati, una modifica di Kick di novembre\n• Punteggio bot: i bot della chat come BotRix e Kicklet non contano più come utenti attivi in chat"
   },
   "settingsBackupTitle": {
     "message": "Backup e ripristino"
@@ -1836,7 +1836,7 @@
     "message": "Riscatta per me le ricompense Kick pronte"
   },
   "rewardAutoHint": {
-    "message": "Le casse Daily, Weekly e delle campagne vengono riscattate con la tua sessione Kick appena sono pronte, e riceverai una notifica. Per le campagne valgono le condizioni di partecipazione di Kick."
+    "message": "Le casse Daily, Weekly e delle campagne vengono riscattate con la tua sessione Kick appena sono pronte, e riceverai una notifica. Per le campagne valgono le condizioni di partecipazione di Kick. Il riscatto automatico può comportare un rischio per il tuo account Kick; la scelta è tua."
   },
   "rewardClaimedTitle": {
     "message": "$1 riscattata!",

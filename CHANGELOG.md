@@ -5,6 +5,13 @@ meaningful milestone rather than every internal build - small consecutive
 patch versions with no user-facing change are folded into the entry that
 follows them.
 
+## v2.6.5 - Risk note for auto-claim, safer test panel
+
+- **Auto-claim risk note:** the description under "Claim ready Kick rewards for me" now ends with "Automatic claiming may carry a risk for your Kick account; the choice is yours." (`rewardAutoHint`, 14 languages, and the fallback text in `html/popup.html`). The option itself is unchanged and still off by default
+- **Developer test panel:** channel names, cookie names, settings values, error messages and health messages are now escaped with `escapeHtml()` before they are written to the page (`src/test.js`), so incoming text is shown as plain text and cannot be read as HTML. No panel feature was removed
+- What's New (14 languages): new V0 entry and banner; v2.6.4 and v2.6.3 kept
+- No new strings, no new permissions, no new requests. No remote code
+
 ## v2.6.4 - Auto-claim Kick rewards, lighter popup
 
 - **Auto-claim ready rewards:** new option "Claim ready Kick rewards for me" under Options > Notifications & Monitoring (off by default). When a Daily, Weekly or campaign reward is ready, KickAlert sends the same request as Kick's own "Claim" button (`POST /api/v1/gamification/challenges/{id}/claim`), first from an open Kick tab and otherwise from the background, with your own Kick session. A claim only counts when Kick's reward list then shows the reward as claimed; failed claims are retried at most 3 times, then the normal "reward ready" alert is shown. Turning the option on claims a waiting reward right away. Campaign boxes follow Kick's own campaign terms, which the option's description says

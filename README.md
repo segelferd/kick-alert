@@ -4,7 +4,7 @@
 
 Your favorite streamer goes live at 3 AM. You're asleep. You miss it. KickAlert makes sure that never happens again - catching every surprise broadcast the instant it starts.
 
-🌐 **Website:** [segelferd.github.io/kick-alert](https://segelferd.github.io/kick-alert/) · **Current version:** 2.6.4 · [Changelog](CHANGELOG.md)
+🌐 **Website:** [segelferd.github.io/kick-alert](https://segelferd.github.io/kick-alert/) · **Current version:** 2.6.5 · [Changelog](CHANGELOG.md)
 
 ## Features
 

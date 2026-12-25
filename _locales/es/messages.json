@@ -781,7 +781,7 @@
     "message": "Aún no sigues a nadie. Sigue un canal en Kick y aparecerá aquí automáticamente."
   },
   "whatsNewBannerText": {
-    "message": "Esta versión puede reclamar tus recompensas de Kick por ti y hace el popup más ligero."
+    "message": "Esta versión añade a la reclamación automática un aviso de riesgo para la cuenta y hace más seguro el panel de pruebas."
   },
   "optGroupGeneral": {
     "message": "General"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.4 - Recompensas de Kick automáticas, popup más ligero"
+    "message": "v2.6.5 - Aviso de riesgo en la reclamación automática, panel de pruebas más seguro"
   },
   "releaseHistoryV0Body": {
-    "message": "• Reclamar automáticamente: activa \"Reclamar por mí las recompensas de Kick disponibles\" en Opciones > Notificaciones y monitoreo y las recompensas Daily, Weekly y de campaña se reclaman en cuanto están listas. El aviso muestra lo que has ganado: el emote y su rareza, o XP\n• Al hacer clic en un aviso de recompensa ahora se abre el centro de recompensas de Kick\n• Popup más ligero: el anillo verde de los canales que acaban de empezar a emitir es redondo y fluido, las vistas previas se cargan más pequeñas y al abrir el popup se envían muchas menos solicitudes por tu pestaña de Kick\n• Nuevo diseño de Kick: cuando alguien te responde en el chat, el aviso de @mención vuelve a funcionar"
+    "message": "• Reclamar automáticamente: la descripción de la opción ahora indica que la reclamación automática puede suponer un riesgo para tu cuenta de Kick. La opción sigue desactivada hasta que la actives\n• Panel de pruebas: los nombres, los mensajes de error y demás textos entrantes se muestran como texto sin formato"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.3 - Avisos de recompensas de Kick, recordatorio de racha"
+    "message": "v2.6.4 - Recompensas de Kick automáticas, popup más ligero"
   },
   "releaseHistoryV1Body": {
-    "message": "• Recompensas de Kick: un aviso en cuanto una Daily Reward o un cofre de recompensa se pueda reclamar, con la imagen de ese cofre; al hacer clic se abre la ventana de recompensas de Kick\n• Recordatorio de racha: 3 horas antes de que termine el día en Kick, un aviso si aún no has reclamado la Daily Reward de hoy\n• Los avisos de recompensa tienen sus propios sonidos (Lluvia de monedas, Cofre del tesoro), que puedes cambiar en \"Un sonido distinto por evento\"\n• Bloqueo de anuncios: también detecta los anuncios del directo que empiezan con segmentos precargados, un cambio que Kick hizo en noviembre\n• Puntuación de bots: los bots del chat como BotRix y Kicklet ya no cuentan como usuarios activos del chat"
+    "message": "• Reclamar automáticamente: activa \"Reclamar por mí las recompensas de Kick disponibles\" en Opciones > Notificaciones y monitoreo y las recompensas Daily, Weekly y de campaña se reclaman en cuanto están listas. El aviso muestra lo que has ganado: el emote y su rareza, o XP\n• Al hacer clic en un aviso de recompensa ahora se abre el centro de recompensas de Kick\n• Popup más ligero: el anillo verde de los canales que acaban de empezar a emitir es redondo y fluido, las vistas previas se cargan más pequeñas y al abrir el popup se envían muchas menos solicitudes por tu pestaña de Kick\n• Nuevo diseño de Kick: cuando alguien te responde en el chat, el aviso de @mención vuelve a funcionar"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.2 - Filtros más listos, resumen de directos perdidos, volumen"
+    "message": "v2.6.3 - Avisos de recompensas de Kick, recordatorio de racha"
   },
   "releaseHistoryV2Body": {
-    "message": "• Filtro de canal: fija un mínimo de espectadores y recibe aviso si un directo coincide más tarde (por ejemplo, al pasar a tu categoría)\n• El filtro muestra si el directo actual pasaría, con un botón para añadir su categoría actual\n• Al terminar una pausa o el modo No molestar, una sola notificación lista quién entró en directo mientras tanto\n• Chrome, Edge y Opera: las notificaciones pueden quedarse en pantalla hasta que las cierres\n• La activación automática del sonido usa tu último nivel de volumen en lugar del 100 %\n• Bloqueo de anuncios: los anuncios del directo y los de la página se activan por separado; el aviso ahora menciona los Términos de servicio de Kick\n• Los títulos y categorías que no caben vuelven a desplazarse al pasar el ratón"
+    "message": "• Recompensas de Kick: un aviso en cuanto una Daily Reward o un cofre de recompensa se pueda reclamar, con la imagen de ese cofre; al hacer clic se abre la ventana de recompensas de Kick\n• Recordatorio de racha: 3 horas antes de que termine el día en Kick, un aviso si aún no has reclamado la Daily Reward de hoy\n• Los avisos de recompensa tienen sus propios sonidos (Lluvia de monedas, Cofre del tesoro), que puedes cambiar en \"Un sonido distinto por evento\"\n• Bloqueo de anuncios: también detecta los anuncios del directo que empiezan con segmentos precargados, un cambio que Kick hizo en noviembre\n• Puntuación de bots: los bots del chat como BotRix y Kicklet ya no cuentan como usuarios activos del chat"
   },
   "settingsBackupTitle": {
     "message": "Copia de seguridad y restauración"
@@ -1836,7 +1836,7 @@
     "message": "Reclamar por mí las recompensas de Kick disponibles"
   },
   "rewardAutoHint": {
-    "message": "Las cajas Daily, Weekly y de campaña se reclaman con tu sesión de Kick en cuanto están listas, y recibes un aviso. En las campañas se aplican las condiciones de participación de Kick."
+    "message": "Las cajas Daily, Weekly y de campaña se reclaman con tu sesión de Kick en cuanto están listas, y recibes un aviso. En las campañas se aplican las condiciones de participación de Kick. La reclamación automática puede suponer un riesgo para tu cuenta de Kick; tú decides."
   },
   "rewardClaimedTitle": {
     "message": "¡$1 reclamada!",

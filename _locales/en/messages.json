@@ -783,7 +783,7 @@
     "message": "You're not following anyone yet. Follow a channel on Kick and it'll show up here automatically."
   },
   "whatsNewBannerText": {
-    "message": "This version can claim your Kick rewards for you and makes the popup lighter."
+    "message": "This version adds an account risk note to auto-claim and makes the test panel safer."
   },
   "optGroupGeneral": {
     "message": "General"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.4 - Auto-claim Kick rewards, lighter popup"
+    "message": "v2.6.5 - Risk note for auto-claim, safer test panel"
   },
   "releaseHistoryV0Body": {
-    "message": "• Auto-claim: turn on \"Claim ready Kick rewards for me\" in Options > Notifications & Monitoring and Daily, Weekly and campaign rewards are claimed as soon as they're ready. The notification shows what you won: the emote and its rarity, or XP\n• Clicking a reward notification now opens Kick's Rewards Hub\n• Lighter popup: the green ring for newly live channels is round and smooth, preview images load at a smaller size, and opening the popup sends far fewer requests through your Kick tab\n• Kick's new design: when someone replies to you in chat, the @mention alert works again"
+    "message": "• Auto-claim: the option's description now says that automatic claiming may carry a risk for your Kick account. The option stays off until you turn it on\n• Test panel: names, error messages and other incoming text are shown as plain text"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.3 - Kick reward alerts, streak reminder"
+    "message": "v2.6.4 - Auto-claim Kick rewards, lighter popup"
   },
   "releaseHistoryV1Body": {
-    "message": "• Kick rewards: get a notification as soon as a Daily Reward or reward case is ready to claim, with that case's own image; click it to open Kick's reward window\n• Streak reminder: 3 hours before Kick's day ends, a reminder if today's Daily Reward isn't claimed yet\n• Reward alerts have their own sounds (Coin shower, Treasure chest), which you can change under \"Different sound per event\"\n• Ad blocking: also catches stream ads that start with preloaded segments, a change Kick made in November\n• Bot score: chat bots such as BotRix and Kicklet no longer count as active chatters"
+    "message": "• Auto-claim: turn on \"Claim ready Kick rewards for me\" in Options > Notifications & Monitoring and Daily, Weekly and campaign rewards are claimed as soon as they're ready. The notification shows what you won: the emote and its rarity, or XP\n• Clicking a reward notification now opens Kick's Rewards Hub\n• Lighter popup: the green ring for newly live channels is round and smooth, preview images load at a smaller size, and opening the popup sends far fewer requests through your Kick tab\n• Kick's new design: when someone replies to you in chat, the @mention alert works again"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.2 - Smarter filters, missed-stream summary, volume"
+    "message": "v2.6.3 - Kick reward alerts, streak reminder"
   },
   "releaseHistoryV2Body": {
-    "message": "• Channel filter: set a minimum viewer count, and get notified if a stream starts matching later (for example when it switches to your category)\n• The filter shows whether the stream live now would pass, with a button to add its current category\n• When a pause or Do Not Disturb ends, one notification lists who went live meanwhile\n• Chrome, Edge and Opera: notifications can stay on screen until you close them\n• Auto-unmute uses your last volume level instead of 100%\n• Ad blocking: stream ads and page ads can be turned on separately; the warning now names Kick's Terms of Service\n• Card titles and categories that don't fit scroll again on hover"
+    "message": "• Kick rewards: get a notification as soon as a Daily Reward or reward case is ready to claim, with that case's own image; click it to open Kick's reward window\n• Streak reminder: 3 hours before Kick's day ends, a reminder if today's Daily Reward isn't claimed yet\n• Reward alerts have their own sounds (Coin shower, Treasure chest), which you can change under \"Different sound per event\"\n• Ad blocking: also catches stream ads that start with preloaded segments, a change Kick made in November\n• Bot score: chat bots such as BotRix and Kicklet no longer count as active chatters"
   },
   "settingsBackupTitle": {
     "message": "Backup & Restore"
@@ -1838,7 +1838,7 @@
     "message": "Claim ready Kick rewards for me"
   },
   "rewardAutoHint": {
-    "message": "Daily, Weekly and campaign boxes are claimed with your Kick session as soon as they're ready, and you get a notification. Kick's campaign terms apply."
+    "message": "Daily, Weekly and campaign boxes are claimed with your Kick session as soon as they're ready, and you get a notification. Kick's campaign terms apply. Automatic claiming may carry a risk for your Kick account; the choice is yours."
   },
   "rewardClaimedTitle": {
     "message": "$1 claimed!",

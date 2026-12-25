@@ -35,7 +35,7 @@ async function updateStatus() {
       row.innerHTML =
         '<div class="status-pill">Tarayıcı: <span>' + (isFF ? '🦊 Firefox' : '🟢 Chrome') + '</span></div>' +
         '<div class="status-pill">Bildirim: <span>' + (showNotif ? '✓ Açık' : '✗ Kapalı') + '</span></div>' +
-        '<div class="status-pill">Ses: <span>' + soundMode + ' %' + volume + '</span></div>' +
+        '<div class="status-pill">Ses: <span>' + escapeHtml(soundMode) + ' %' + escapeHtml(volume) + '</span></div>' +
         '<div class="status-pill">Anomali: <span>' + (settings.enabled ? '✓ Açık' : '✗ Kapalı') + '</span></div>' +
         '<div class="status-pill">DND: <span>' + (dndActive ? '🔴 Aktif' : '⚪ Kapalı') + '</span></div>';
     }
@@ -72,7 +72,7 @@ async function updateDnd() {
     if (!el) return;
     if (!enabled) { el.innerHTML = '<span style="color:#555">DND kapalı</span>'; return; }
     el.innerHTML =
-      'Saat: <b>' + start + ' - ' + end + '</b> · Şu an: <b style="color:' + (active ? '#e74c3c' : '#53FC18') + '">' + (active ? 'Aktif' : 'Pasif') + '</b><br>' +
+      'Saat: <b>' + escapeHtml(start) + ' - ' + escapeHtml(end) + '</b> · Şu an: <b style="color:' + (active ? '#e74c3c' : '#53FC18') + '">' + (active ? 'Aktif' : 'Pasif') + '</b><br>' +
       'Bildirim sustur: <b>' + (muteN ? '✓' : '✗') + '</b> · Ses sustur: <b>' + (muteS ? '✓' : '✗') + '</b> · Auto-launch sustur: <b>' + (muteA ? '✓' : '✗') + '</b>';
   } catch(e) { log('DND error: ' + e.message, 'err'); }
 }
@@ -340,7 +340,7 @@ function renderE2EResults(results) {
   const colors = { ok: '#53FC18', warn: '#f0a500', error: '#e74c3c', running: '#5ba4f5' };
   box.innerHTML = results.map(r =>
     `<div style="font-size:11px;padding:3px 0;border-bottom:1px solid #1a1a1a;color:${colors[r.status] || '#888'}">` +
-    `${icons[r.status] || '•'} <b>${r.step}</b> - ${r.detail}</div>`
+    `${icons[r.status] || '•'} <b>${escapeHtml(r.step)}</b> - ${escapeHtml(r.detail)}</div>`
   ).join('');
 }
 
@@ -363,7 +363,7 @@ async function runE2E() {
     }
   } catch(e) {
     log('E2E hata: ' + e.message, 'err');
-    box.innerHTML = '<div style="color:#e74c3c;font-size:11px;">❌ ' + e.message + '</div>';
+    box.innerHTML = '<div style="color:#e74c3c;font-size:11px;">❌ ' + escapeHtml(e.message) + '</div>';
   }
 }
 
@@ -373,7 +373,7 @@ async function runE2EForce() {
   if (!slug) { log('Slug gerekli - zorla bildirim testi için kanal adı girin', 'err'); return; }
   const box = document.getElementById('e2e-results');
   if (!box) { log('E2EForce: eski UI elementleri yok', 'err'); return; }
-  box.innerHTML = '<div style="color:#5ba4f5;font-size:11px;">⏳ Zorla bildirim testi - ' + slug + ' liveSlugs\'tan çıkarılıyor...</div>';
+  box.innerHTML = '<div style="color:#5ba4f5;font-size:11px;">⏳ Zorla bildirim testi - ' + escapeHtml(slug) + ' liveSlugs\'tan çıkarılıyor...</div>';
   log('Zorla bildirim testi: ' + slug, 'warn');
   try {
     // 1. liveSlugs'tan kanalı çıkar
@@ -525,7 +525,7 @@ async function diagApiTest() {
   const result = await chrome.runtime.sendMessage({ type: 'RUN_API_TEST' });
   const box = document.getElementById('diag-api-result');
   if (!result?.success) {
-    box.innerHTML = `<span style="color:#e74c3c;">❌ Hata: ${result?.error || 'bilinmiyor'}</span>`;
+    box.innerHTML = `<span style="color:#e74c3c;">❌ Hata: ${escapeHtml(result?.error || 'bilinmiyor')}</span>`;
     dlog(`API test FAIL: ${result?.error}`, 'err');
     return;
   }
@@ -546,7 +546,7 @@ async function diagRateTest() {
 
   const result = await chrome.runtime.sendMessage({ type: 'RUN_RATE_TEST', count: 5, delayMs: 5000 });
   if (!result?.success) {
-    box.innerHTML = `<span style="color:#e74c3c;">❌ Hata: ${result?.error}</span>`;
+    box.innerHTML = `<span style="color:#e74c3c;">❌ Hata: ${escapeHtml(result?.error)}</span>`;
     return;
   }
   const okPct = Math.round((result.okCount / result.total) * 100);
@@ -567,7 +567,7 @@ async function diagManualRefresh() {
   const result = await chrome.runtime.sendMessage({ type: 'MANUAL_SESSION_REFRESH' });
   const box = document.getElementById('diag-api-result');
   if (!result?.success) {
-    box.innerHTML = `<span style="color:#e74c3c;">❌ ${result?.error}</span>`;
+    box.innerHTML = `<span style="color:#e74c3c;">❌ ${escapeHtml(result?.error)}</span>`;
     dlog(`Refresh FAIL: ${result?.error}`, 'err');
     return;
   }
@@ -581,7 +581,7 @@ async function diagBackoffStatus() {
   const result = await chrome.runtime.sendMessage({ type: 'GET_BACKOFF_STATUS' });
   const box = document.getElementById('diag-backoff-result');
   if (!result?.success) {
-    box.innerHTML = `<span style="color:#e74c3c;">❌ ${result?.error}</span>`;
+    box.innerHTML = `<span style="color:#e74c3c;">❌ ${escapeHtml(result?.error)}</span>`;
     return;
   }
   const lines = [];
@@ -635,7 +635,7 @@ async function diagCookies(silent = false) {
   const result = await chrome.runtime.sendMessage({ type: 'GET_COOKIES' });
   const box = document.getElementById('diag-cookies-table');
   if (!result?.success) {
-    box.innerHTML = `<span style="color:#e74c3c;">❌ ${result?.error}</span>`;
+    box.innerHTML = `<span style="color:#e74c3c;">❌ ${escapeHtml(result?.error)}</span>`;
     return;
   }
   if (!result.cookies.length) {
@@ -662,7 +662,7 @@ async function diagCookies(silent = false) {
     if (c.httpOnly) flags.push('HttpOnly');
     if (c.secure) flags.push('Secure');
     return `<tr>
-      <td style="color:${c.name.startsWith('__cf') || c.name === 'cf_clearance' ? '#f0a500' : '#aaa'};">${c.name}</td>
+      <td style="color:${c.name.startsWith('__cf') || c.name === 'cf_clearance' ? '#f0a500' : '#aaa'};">${escapeHtml(c.name)}</td>
       <td>${c.length}</td>
       <td style="color:${expColor};">${expStr}</td>
       <td style="color:#666;font-size:10px;">${flags.join(', ')}</td>
@@ -686,7 +686,7 @@ async function diagChannels() {
   const result = await chrome.runtime.sendMessage({ type: 'GET_ANOMALY_TABLE' });
   const box = document.getElementById('diag-channels-table');
   if (!result?.success) {
-    box.innerHTML = `<span style="color:#e74c3c;">❌ ${result?.error}</span>`;
+    box.innerHTML = `<span style="color:#e74c3c;">❌ ${escapeHtml(result?.error)}</span>`;
     return;
   }
   if (!result.channels.length) {
@@ -696,8 +696,8 @@ async function diagChannels() {
   const rows = result.channels.map(c => {
     const rocColor = c.roc > 30 ? '#53FC18' : c.roc < -30 ? '#e74c3c' : '#aaa';
     return `<tr>
-      <td>${c.user || c.slug}</td>
-      <td><strong style="color:#5ba4f5;">${c.viewers?.toLocaleString('tr-TR') || '-'}</strong></td>
+      <td>${escapeHtml(c.user || c.slug)}</td>
+      <td><strong style="color:#5ba4f5;">${escapeHtml(c.viewers?.toLocaleString('tr-TR') || '-')}</strong></td>
       <td style="color:${rocColor};">${c.roc != null ? c.roc + '%' : '-'}</td>
       <td>${c.valley?.toLocaleString('tr-TR') || '-'}</td>
       <td>${c.peak?.toLocaleString('tr-TR') || '-'}</td>
@@ -735,7 +735,7 @@ async function diagBotScores() {
     const score = s?.score ?? null;
     const color = score > 70 ? '#e74c3c' : score > 40 ? '#f0a500' : '#53FC18';
     return `<tr>
-      <td>${slug}</td>
+      <td>${escapeHtml(slug)}</td>
       <td style="color:${color};font-weight:600;">${score != null ? score + '%' : '-'}</td>
       <td style="color:#888;font-size:10px;">${s?.lastUpdate ? fmtTimestamp(s.lastUpdate) : '-'}</td>
     </tr>`;
@@ -1008,10 +1008,10 @@ function renderHealthHeader(health, data) {
     issuesEl.classList.remove('warning', 'critical');
     issuesEl.classList.add(health.status === 'critical' ? 'critical' : 'warning');
     issuesList.innerHTML = health.issues
-      .map(i => `<li>${i.severity === 'crit' ? '🔴' : '🟡'} ${i.message}</li>`)
+      .map(i => `<li>${i.severity === 'crit' ? '🔴' : '🟡'} ${escapeHtml(i.message)}</li>`)
       .join('');
     if (health.suggestion) {
-      sugEl.innerHTML = '<strong>💡 Öneri:</strong> ' + health.suggestion;
+      sugEl.innerHTML = '<strong>💡 Öneri:</strong> ' + escapeHtml(health.suggestion);
       sugEl.style.display = 'block';
     } else {
       sugEl.style.display = 'none';
@@ -1185,7 +1185,7 @@ async function refreshDiagStatus() {
       sysInfo.innerHTML = `
         <div>Versiyon: <span style="color:#ccc;">${chrome.runtime.getManifest().version}</span></div>
         <div>Tarayıcı: <span style="color:#ccc;">${isFF ? 'Firefox' : 'Chrome'}</span></div>
-        <div>Aralık: <span style="color:#ccc;">${data.diag.checkInterval} sn</span></div>
+        <div>Aralık: <span style="color:#ccc;">${escapeHtml(data.diag.checkInterval)} sn</span></div>
         <div>Cache: <span style="color:#ccc;">${data.diag.ramCacheSize} (${data.diag.ramLiveCount} canlı)</span></div>
         <div>Storage: <span style="color:#ccc;">${fmtBytes(data.diag.storageBytes)}</span></div>
         <div>Alarm sıradaki: <span style="color:#ccc;">${data.diag.alarm ? fmtMs(Math.max(0, data.diag.alarm.scheduledTime - Date.now())) : '-'}</span></div>
