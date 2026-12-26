@@ -781,7 +781,7 @@
     "message": "Você ainda não segue ninguém. Siga um canal na Kick e ele aparecerá aqui automaticamente."
   },
   "whatsNewBannerText": {
-    "message": "Esta versão adiciona ao resgate automático um aviso de risco para a conta e deixa o painel de teste mais seguro."
+    "message": "Esta versão corrige a direção de leitura do texto em árabe e organiza as descrições na aba Chat."
   },
   "optGroupGeneral": {
     "message": "Geral"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Aviso de risco no resgate automático, painel de teste mais seguro"
+    "message": "v2.6.6 - Direção do texto em árabe, aba Chat mais organizada"
   },
   "releaseHistoryV0Body": {
-    "message": "• Resgate automático: a descrição da opção agora informa que o resgate automático pode trazer um risco para a sua conta da Kick. A opção continua desativada até você ativá-la\n• Painel de teste: nomes, mensagens de erro e outros textos recebidos são exibidos como texto simples"
+    "message": "• Árabe: os textos são lidos da direita para a esquerda; o layout do popup continua o mesmo\n• Aba Chat: as descrições não passam mais por baixo dos botões de ligar/desligar, em nenhum idioma\n• Os títulos das lives e as categorias seguem a direção de leitura do próprio idioma\n• Painel de teste: as colunas ROC, Valley, Peak e Idade são preenchidas, e carregar os cookies adiciona uma linha ao registro"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Resgate automático de recompensas da Kick, popup mais leve"
+    "message": "v2.6.5 - Aviso de risco no resgate automático, painel de teste mais seguro"
   },
   "releaseHistoryV1Body": {
-    "message": "• Resgate automático: ative \"Resgatar para mim as recompensas da Kick disponíveis\" em Opções > Notificações e monitoramento e as recompensas Daily, Weekly e de campanha são resgatadas assim que ficam prontas. A notificação mostra o que você ganhou: o emote e a raridade, ou XP\n• Clicar em uma notificação de recompensa agora abre a central de recompensas da Kick\n• Popup mais leve: o anel verde dos canais que acabaram de entrar ao vivo é redondo e suave, as prévias carregam em tamanho menor e abrir o popup envia bem menos solicitações pela sua aba da Kick\n• Novo visual da Kick: quando alguém responde a você no chat, o alerta de @menção volta a funcionar"
+    "message": "• Resgate automático: a descrição da opção agora informa que o resgate automático pode trazer um risco para a sua conta da Kick. A opção continua desativada até você ativá-la\n• Painel de teste: nomes, mensagens de erro e outros textos recebidos são exibidos como texto simples"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Avisos de recompensas da Kick, lembrete de sequência"
+    "message": "v2.6.4 - Resgate automático de recompensas da Kick, popup mais leve"
   },
   "releaseHistoryV2Body": {
-    "message": "• Recompensas da Kick: um aviso assim que uma Daily Reward ou um baú de recompensa puder ser resgatado, com a imagem desse baú; clique para abrir a janela de recompensas da Kick\n• Lembrete de sequência: 3 horas antes de o dia na Kick terminar, um lembrete se a Daily Reward de hoje ainda não tiver sido resgatada\n• Os avisos de recompensa têm sons próprios (Chuva de moedas, Baú do tesouro), que você pode trocar em \"Um som diferente por evento\"\n• Bloqueio de anúncios: também pega anúncios da live que começam com segmentos pré-carregados, uma mudança feita pela Kick em novembro\n• Pontuação de bots: bots de chat como BotRix e Kicklet não contam mais como participantes ativos do chat"
+    "message": "• Resgate automático: ative \"Resgatar para mim as recompensas da Kick disponíveis\" em Opções > Notificações e monitoramento e as recompensas Daily, Weekly e de campanha são resgatadas assim que ficam prontas. A notificação mostra o que você ganhou: o emote e a raridade, ou XP\n• Clicar em uma notificação de recompensa agora abre a central de recompensas da Kick\n• Popup mais leve: o anel verde dos canais que acabaram de entrar ao vivo é redondo e suave, as prévias carregam em tamanho menor e abrir o popup envia bem menos solicitações pela sua aba da Kick\n• Novo visual da Kick: quando alguém responde a você no chat, o alerta de @menção volta a funcionar"
   },
   "settingsBackupTitle": {
     "message": "Backup e restauração"

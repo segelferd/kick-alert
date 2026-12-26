@@ -5021,10 +5021,12 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
     (async () => {
       try {
         const live = cachedChannels.filter(c => c.isLive);
+        const history = await Storage.getViewerHistory();
+        const now = Date.now();
         const result = [];
         for (const ch of live) {
-          const vh = await Storage.getViewerHistory(ch.channelSlug);
-          const points = vh?.points || [];
+          const rec = history[ch.channelSlug];
+          const points = rec?.current || [];
           if (points.length === 0) {
             result.push({
               slug: ch.channelSlug,
@@ -5034,15 +5036,14 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
             continue;
           }
           const viewers = ch.viewerCount;
-          const valley = Math.min(...points.map(p => p.v));
-          const peak = Math.max(...points.map(p => p.v));
-          const oldest = points[0];
-          const ageMs = oldest ? Date.now() - oldest.t : 0;
-          const ageMin = Math.round(ageMs / 60000);
-          // ROC: Last vs N samples ago
-          const roc = points.length >= 2
-            ? Math.round(((viewers - points[0].v) / Math.max(points[0].v, 1)) * 100)
-            : 0;
+          // Değerler checkViewerAnomalies (ANM-01) ile aynı kaynaktan
+          const valley = rec.streamValley ?? Math.min(...points.map(p => p.v));
+          const peak = rec.streamPeak ?? Math.max(...points.map(p => p.v));
+          const ageMin = Math.round((ch.startedAt
+            ? now - new Date(ch.startedAt).getTime()
+            : now - points[0].t) / 60000);
+          // ROC: son 4 ölçüm ile önceki 4 ölçüm; yeterli ölçüm yoksa null
+          const roc = getRateOfChange(points)?.pct ?? null;
           result.push({
             slug: ch.channelSlug,
             user: ch.user,

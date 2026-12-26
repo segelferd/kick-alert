@@ -5,6 +5,15 @@ meaningful milestone rather than every internal build - small consecutive
 patch versions with no user-facing change are folded into the entry that
 follows them.
 
+## v2.6.6 - Arabic text direction, tidier Chat tab
+
+- **Arabic text direction:** with the Arabic interface, texts in the popup and the backup page now read from right to left (`html.ka-rtl` in `css/popup.css`, set in `src/popup.js` and `src/backup.js`). Only the text direction changes: rows, icons, switches and sliders stay where they are
+- **Chat tab:** the first line of a description no longer runs under the on/off switch, in all languages
+- **Stream titles and categories:** each one follows the reading direction of its own text, on the channel cards and in the history. Their position is unchanged
+- **Developer test panel:** the ROC, Valley, Peak and Age columns in the channel table are filled in. The panel looked for the viewer history in the wrong place, so they stayed empty; the values now come from the same data as the viewer spike and drop alerts. ROC stays "-" until there are enough measurements. Loading cookies with the button writes a line to the log
+- What's New (14 languages): new V0 entry and banner; v2.6.5 and v2.6.4 kept
+- No new strings, no new permissions, no new requests. No remote code
+
 ## v2.6.5 - Risk note for auto-claim, safer test panel
 
 - **Auto-claim risk note:** the description under "Claim ready Kick rewards for me" now ends with "Automatic claiming may carry a risk for your Kick account; the choice is yours." (`rewardAutoHint`, 14 languages, and the fallback text in `html/popup.html`). The option itself is unchanged and still off by default

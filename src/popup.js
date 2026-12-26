@@ -172,6 +172,8 @@ async function applyTheme() {
 }
 
 function setupI18n() {
+  // Arapça metinlerin yönü popup.css'teki html.ka-rtl kurallarıyla düzelir (yerleşim aynalanmaz)
+  document.documentElement.classList.toggle('ka-rtl', permWizIsRtl());
   setText('following-btn', Utils.i18n('following'));
   setText('autolaunch-btn', Utils.i18n('autoLaunchTab'));
   setText('history-btn', Utils.i18n('history'));

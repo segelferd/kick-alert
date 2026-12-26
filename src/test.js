@@ -640,6 +640,7 @@ async function diagCookies(silent = false) {
   }
   if (!result.cookies.length) {
     box.innerHTML = '<span style="color:#888;">Cookie bulunamadı (Kick.com\'a giriş yapılmamış olabilir)</span>';
+    if (!silent) dlog('0 cookie listelendi', 'info');
     return;
   }
   const now = Date.now();
@@ -1451,7 +1452,7 @@ function initDiagnosticPanel() {
   document.getElementById('btn-diag-backoff-status')?.addEventListener('click', diagBackoffStatus);
   document.getElementById('btn-diag-clear-backoff')?.addEventListener('click', diagClearBackoff);
   document.getElementById('btn-diag-force-recheck')?.addEventListener('click', diagForceRecheck);
-  document.getElementById('btn-diag-cookies')?.addEventListener('click', diagCookies);
+  document.getElementById('btn-diag-cookies')?.addEventListener('click', () => diagCookies());
   document.getElementById('btn-diag-channels')?.addEventListener('click', diagChannels);
   document.getElementById('btn-diag-bot-scores')?.addEventListener('click', diagBotScores);
   document.getElementById('btn-diag-set-interval')?.addEventListener('click', diagSetInterval);

@@ -783,7 +783,7 @@
     "message": "Zatím nikoho nesledujete. Sledujte kanál na Kicku a automaticky se zobrazí zde."
   },
   "whatsNewBannerText": {
-    "message": "Tato verze přidává k automatickému vyzvedávání upozornění na riziko pro účet a zvyšuje bezpečnost testovacího panelu."
+    "message": "Tato verze opravuje směr čtení arabského textu a upravuje popisy na kartě Chat."
   },
   "optGroupGeneral": {
     "message": "Obecné"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Upozornění na riziko u automatického vyzvedávání, bezpečnější testovací panel"
+    "message": "v2.6.6 - Směr arabského textu, přehlednější karta Chat"
   },
   "releaseHistoryV0Body": {
-    "message": "• Automatické vyzvedávání: popis volby nově uvádí, že automatické vyzvedávání může pro váš účet na Kicku představovat riziko. Volba zůstává vypnutá, dokud ji nezapnete\n• Testovací panel: jména, chybové zprávy a další příchozí texty se zobrazují jako prostý text"
+    "message": "• Arabština: texty se čtou zprava doleva; rozvržení vyskakovacího okna zůstává stejné\n• Karta Chat: popisy už v žádném jazyce nezasahují pod přepínače zapnuto/vypnuto\n• Názvy streamů a kategorie se řídí směrem čtení svého vlastního jazyka\n• Testovací panel: sloupce ROC, Valley, Peak a Stáří se vyplňují a načtení cookies přidá řádek do protokolu"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Automatické vyzvedávání odměn Kick, lehčí okno"
+    "message": "v2.6.5 - Upozornění na riziko u automatického vyzvedávání, bezpečnější testovací panel"
   },
   "releaseHistoryV1Body": {
-    "message": "• Automatické vyzvedávání: zapněte „Vyzvedávat za mě připravené odměny Kick“ v části Možnosti > Oznámení a sledování a odměny Daily, Weekly i z kampaní se vyzvednou, jakmile jsou připravené. Oznámení ukáže, co jste vyhráli: emote a jeho vzácnost, nebo XP\n• Kliknutí na oznámení o odměně teď otevře centrum odměn Kicku\n• Lehčí okno: zelený kruh u kanálů, které právě začaly vysílat, je kulatý a plynulý, náhledy se načítají v menší velikosti a při otevření okna jde přes vaši kartu Kicku mnohem méně požadavků\n• Nový design Kicku: když vám někdo v chatu odpoví, upozornění na @zmínku opět funguje"
+    "message": "• Automatické vyzvedávání: popis volby nově uvádí, že automatické vyzvedávání může pro váš účet na Kicku představovat riziko. Volba zůstává vypnutá, dokud ji nezapnete\n• Testovací panel: jména, chybové zprávy a další příchozí texty se zobrazují jako prostý text"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Upozornění na odměny na Kicku, připomínka série"
+    "message": "v2.6.4 - Automatické vyzvedávání odměn Kick, lehčí okno"
   },
   "releaseHistoryV2Body": {
-    "message": "• Odměny na Kicku: upozornění hned, jak je možné vyzvednout Daily Reward nebo truhlu s odměnou, s obrázkem právě té truhly; kliknutím se otevře okno odměn na Kicku\n• Připomínka série: 3 hodiny před koncem dne na Kicku, pokud dnešní Daily Reward ještě není vyzvednuta\n• Upozornění na odměny mají vlastní zvuky (Déšť mincí, Truhla s pokladem), které můžete změnit v části „Jiný zvuk pro každou událost“\n• Blokování reklam: zachytí i reklamy ve streamu, které začínají předem načtenými segmenty (změna, kterou Kick udělal v listopadu)\n• Skóre botů: chatovací boti jako BotRix a Kicklet se už nepočítají mezi aktivní účastníky chatu"
+    "message": "• Automatické vyzvedávání: zapněte „Vyzvedávat za mě připravené odměny Kick“ v části Možnosti > Oznámení a sledování a odměny Daily, Weekly i z kampaní se vyzvednou, jakmile jsou připravené. Oznámení ukáže, co jste vyhráli: emote a jeho vzácnost, nebo XP\n• Kliknutí na oznámení o odměně teď otevře centrum odměn Kicku\n• Lehčí okno: zelený kruh u kanálů, které právě začaly vysílat, je kulatý a plynulý, náhledy se načítají v menší velikosti a při otevření okna jde přes vaši kartu Kicku mnohem méně požadavků\n• Nový design Kicku: když vám někdo v chatu odpoví, upozornění na @zmínku opět funguje"
   },
   "settingsBackupTitle": {
     "message": "Zálohování a obnovení"

@@ -781,7 +781,7 @@
     "message": "Tu ne suis encore personne. Suis une chaîne sur Kick, elle apparaîtra automatiquement ici."
   },
   "whatsNewBannerText": {
-    "message": "Cette version ajoute à la récupération automatique une note sur le risque pour le compte et rend le panneau de test plus sûr."
+    "message": "Cette version corrige le sens de lecture du texte arabe et met en ordre les descriptions de l’onglet Chat."
   },
   "optGroupGeneral": {
     "message": "Général"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Note de risque pour la récupération auto, panneau de test plus sûr"
+    "message": "v2.6.6 - Sens du texte arabe, onglet Chat mieux rangé"
   },
   "releaseHistoryV0Body": {
-    "message": "• Récupération auto : la description de l’option indique désormais que la récupération automatique peut présenter un risque pour ton compte Kick. L’option reste désactivée tant que tu ne l’actives pas\n• Panneau de test : les noms, les messages d’erreur et les autres textes reçus sont affichés en texte brut"
+    "message": "• Arabe : les textes se lisent de droite à gauche ; la mise en page de la popup reste la même\n• Onglet Chat : les descriptions ne passent plus sous les interrupteurs marche/arrêt, dans toutes les langues\n• Les titres de stream et les catégories suivent le sens de lecture de leur propre langue\n• Panneau de test : les colonnes ROC, Valley, Peak et Âge sont remplies, et le chargement des cookies ajoute une ligne au journal"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Récupération auto des récompenses Kick, popup plus légère"
+    "message": "v2.6.5 - Note de risque pour la récupération auto, panneau de test plus sûr"
   },
   "releaseHistoryV1Body": {
-    "message": "• Récupération auto : active « Récupérer pour moi les récompenses Kick disponibles » dans Options > Notifications et surveillance et les récompenses Daily, Weekly et de campagne sont récupérées dès qu’elles sont prêtes. La notification montre ce que tu as gagné : l’emote et sa rareté, ou de l’XP\n• Un clic sur une notification de récompense ouvre maintenant le centre des récompenses de Kick\n• Popup plus légère : l’anneau vert des chaînes qui viennent de passer en live est rond et fluide, les aperçus se chargent en plus petit, et l’ouverture de la popup envoie bien moins de requêtes via ton onglet Kick\n• Nouveau design de Kick : quand quelqu’un te répond dans le chat, l’alerte de @mention fonctionne de nouveau"
+    "message": "• Récupération auto : la description de l’option indique désormais que la récupération automatique peut présenter un risque pour ton compte Kick. L’option reste désactivée tant que tu ne l’actives pas\n• Panneau de test : les noms, les messages d’erreur et les autres textes reçus sont affichés en texte brut"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Alertes de récompenses Kick, rappel de série"
+    "message": "v2.6.4 - Récupération auto des récompenses Kick, popup plus légère"
   },
   "releaseHistoryV2Body": {
-    "message": "• Récompenses Kick : une notification dès qu’une Daily Reward ou un coffre de récompense peut être récupéré, avec l’image de ce coffre ; un clic ouvre la fenêtre des récompenses de Kick\n• Rappel de série : 3 heures avant la fin de la journée Kick, un rappel si la Daily Reward du jour n’a pas encore été récupérée\n• Les alertes de récompense ont leurs propres sons (Pluie de pièces, Coffre au trésor), modifiables dans « Un son différent par événement »\n• Blocage des pubs : détecte aussi les pubs de stream qui commencent par des segments préchargés, un changement fait par Kick en novembre\n• Score des bots : les bots de chat comme BotRix et Kicklet ne comptent plus comme participants actifs du chat"
+    "message": "• Récupération auto : active « Récupérer pour moi les récompenses Kick disponibles » dans Options > Notifications et surveillance et les récompenses Daily, Weekly et de campagne sont récupérées dès qu’elles sont prêtes. La notification montre ce que tu as gagné : l’emote et sa rareté, ou de l’XP\n• Un clic sur une notification de récompense ouvre maintenant le centre des récompenses de Kick\n• Popup plus légère : l’anneau vert des chaînes qui viennent de passer en live est rond et fluide, les aperçus se chargent en plus petit, et l’ouverture de la popup envoie bien moins de requêtes via ton onglet Kick\n• Nouveau design de Kick : quand quelqu’un te répond dans le chat, l’alerte de @mention fonctionne de nouveau"
   },
   "settingsBackupTitle": {
     "message": "Sauvegarde et restauration"

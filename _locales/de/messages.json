@@ -783,7 +783,7 @@
     "message": "Du folgst noch niemandem. Folge einem Kanal auf Kick, und er erscheint hier automatisch."
   },
   "whatsNewBannerText": {
-    "message": "Diese Version ergänzt beim automatischen Abholen einen Hinweis zum Kontorisiko und macht das Testpanel sicherer."
+    "message": "Diese Version korrigiert die Leserichtung arabischer Texte und ordnet die Beschreibungen im Chat-Tab."
   },
   "optGroupGeneral": {
     "message": "Allgemein"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Risikohinweis beim automatischen Abholen, sichereres Testpanel"
+    "message": "v2.6.6 - Arabische Textrichtung, aufgeräumterer Chat-Tab"
   },
   "releaseHistoryV0Body": {
-    "message": "• Automatisch abholen: In der Beschreibung der Option steht jetzt, dass das automatische Abholen ein Risiko für dein Kick-Konto bedeuten kann. Die Option bleibt aus, bis du sie einschaltest\n• Testpanel: Namen, Fehlermeldungen und andere eingehende Texte werden als reiner Text angezeigt"
+    "message": "• Arabisch: Texte werden von rechts nach links gelesen; das Layout des Popups bleibt gleich\n• Chat-Tab: Beschreibungen laufen in keiner Sprache mehr unter die Ein/Aus-Schalter\n• Stream-Titel und Kategorien folgen der Leserichtung ihrer eigenen Sprache\n• Testpanel: Die Spalten ROC, Valley, Peak und Alter werden ausgefüllt, und das Laden der Cookies fügt dem Protokoll eine Zeile hinzu"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Kick-Belohnungen automatisch abholen, schlankeres Popup"
+    "message": "v2.6.5 - Risikohinweis beim automatischen Abholen, sichereres Testpanel"
   },
   "releaseHistoryV1Body": {
-    "message": "• Automatisch abholen: Schalte unter Optionen > Benachrichtigungen & Überwachung „Verfügbare Kick-Belohnungen für mich abholen“ ein, dann werden Daily-, Weekly- und Kampagnenbelohnungen abgeholt, sobald sie bereit sind. Die Benachrichtigung zeigt, was du gewonnen hast: das Emote und seine Seltenheit oder XP\n• Ein Klick auf eine Belohnungsbenachrichtigung öffnet jetzt Kicks Belohnungszentrum\n• Schlankeres Popup: Der grüne Ring bei Kanälen, die gerade live gegangen sind, ist rund und flüssig, Vorschaubilder laden in kleinerer Größe, und beim Öffnen gehen deutlich weniger Anfragen über deinen Kick-Tab\n• Kicks neues Design: Wenn dir jemand im Chat antwortet, funktioniert die @Erwähnungs-Benachrichtigung wieder"
+    "message": "• Automatisch abholen: In der Beschreibung der Option steht jetzt, dass das automatische Abholen ein Risiko für dein Kick-Konto bedeuten kann. Die Option bleibt aus, bis du sie einschaltest\n• Testpanel: Namen, Fehlermeldungen und andere eingehende Texte werden als reiner Text angezeigt"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Kick-Belohnungen, Serien-Erinnerung"
+    "message": "v2.6.4 - Kick-Belohnungen automatisch abholen, schlankeres Popup"
   },
   "releaseHistoryV2Body": {
-    "message": "• Kick-Belohnungen: Benachrichtigung, sobald eine Daily Reward oder eine Belohnungskiste abgeholt werden kann, mit dem Bild genau dieser Kiste; ein Klick öffnet Kicks Belohnungsfenster\n• Serien-Erinnerung: 3 Stunden vor Ende des Kick-Tages eine Erinnerung, falls die heutige Daily Reward noch nicht abgeholt ist\n• Belohnungsbenachrichtigungen haben eigene Sounds (Münzregen, Schatztruhe), änderbar unter „Eigener Ton je Ereignis“\n• Werbeblocker: erkennt jetzt auch Stream-Werbung, die mit vorgeladenen Segmenten beginnt (eine Änderung von Kick im November)\n• Bot-Score: Chat-Bots wie BotRix und Kicklet zählen nicht mehr als aktive Chatter"
+    "message": "• Automatisch abholen: Schalte unter Optionen > Benachrichtigungen & Überwachung „Verfügbare Kick-Belohnungen für mich abholen“ ein, dann werden Daily-, Weekly- und Kampagnenbelohnungen abgeholt, sobald sie bereit sind. Die Benachrichtigung zeigt, was du gewonnen hast: das Emote und seine Seltenheit oder XP\n• Ein Klick auf eine Belohnungsbenachrichtigung öffnet jetzt Kicks Belohnungszentrum\n• Schlankeres Popup: Der grüne Ring bei Kanälen, die gerade live gegangen sind, ist rund und flüssig, Vorschaubilder laden in kleinerer Größe, und beim Öffnen gehen deutlich weniger Anfragen über deinen Kick-Tab\n• Kicks neues Design: Wenn dir jemand im Chat antwortet, funktioniert die @Erwähnungs-Benachrichtigung wieder"
   },
   "settingsBackupTitle": {
     "message": "Sicherung & Wiederherstellung"

@@ -2716,3 +2716,27 @@ html[data-theme="dark"] .ka-toast-undo { color: #2d9a0f; }
 .ka-toast-undo:hover { background: color-mix(in srgb, var(--bg-primary) 10%, transparent); }
 /* Theme switch cross-fade */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+
+/* Arapça: yalnız metin öğelerinin yönü sağdan sola; satır düzeni, simge,
+   anahtar ve kaydırıcılar aynalanmaz. .tab-button sayaç rozeti taşıdığı için dışarıda. */
+html.ka-rtl :is([data-i18n]:not(.tab-button), [data-i18n-html],
+  #lang-browser-note, #opt-last-export-info, #opt-import-export-status,
+  #opt-cloud-sync-now-status, #opt-cloud-sync-issue, .sens-val,
+  .opt-perm-name, .opt-perm-state, .opt-perm-on-btn,
+  .whatsnew-banner-text, .release-history-version, .release-history-body,
+  .confirm-modal-title, .confirm-modal-body, .confirm-modal-btn,
+  .empty-state, .ka-empty h3, .ka-empty p, .ka-toast-text, .history-event,
+  .ch-diag-title, .ch-diag-head > span:last-child, .ch-diag-item > span:last-child,
+  #ch-filter-preview-text, #ch-filter-addcat-text, #ch-alert-change-state,
+  #pause-label, #pause-morning-label, .chat-radar-note,
+  #chat-status > span:not(.material-icons-outlined)) {
+  direction: rtl; unicode-bidi: isolate;
+}
+/* Dosya adı da gösterebilir: yönü içeriğe göre */
+html.ka-rtl .opt-sound-status { unicode-bidi: plaintext; }
+html.ka-rtl input::placeholder { direction: rtl; unicode-bidi: isolate; text-align: left; }
+/* Açıklamanın ilk satırı anahtarın altına girmesin (bütün diller). Boşluk
+   yalnız ilk satırı kısaltır (34px anahtar + 12px ara) */
+.chat-section[data-collapsible="true"] .chat-section-desc::before { content: ''; float: right; width: 46px; height: 8px; }
+/* Kick'ten gelen başlık ve kategori: yönü kendi içeriğine göre, yeri aynı */
+.marquee-inner, .history-title, .history-category { unicode-bidi: plaintext; text-align: left; }

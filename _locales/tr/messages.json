@@ -781,7 +781,7 @@
     "message": "Henüz kimseyi takip etmiyorsun. Kick'te bir kanalı takip et, burada otomatik görünecek."
   },
   "whatsNewBannerText": {
-    "message": "Bu sürüm otomatik ödül almaya hesap riski notu ekliyor ve test panelini daha güvenli yapıyor."
+    "message": "Bu sürüm Arapça metinlerin okuma yönünü düzeltiyor ve Chat sekmesindeki açıklamaları düzenliyor."
   },
   "optGroupGeneral": {
     "message": "Genel"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Otomatik almaya risk notu, daha güvenli test paneli"
+    "message": "v2.6.6 - Arapça metin yönü, daha düzenli Chat sekmesi"
   },
   "releaseHistoryV0Body": {
-    "message": "• Otomatik alma: seçeneğin açıklamasında artık otomatik almanın Kick hesabın için risk taşıyabileceği yazıyor. Sen açana kadar seçenek kapalı kalır\n• Test paneli: adlar, hata mesajları ve dışarıdan gelen diğer yazılar düz metin olarak gösterilir"
+    "message": "• Arapça: metinler sağdan sola okunuyor, popup'ın düzeni aynı kalıyor\n• Chat sekmesi: açıklamalar hiçbir dilde aç/kapa anahtarının altına girmiyor\n• Yayın başlığı ve kategori, kendi dilinin okuma yönünde gösteriliyor\n• Test paneli: ROC, Valley, Peak ve Yaş sütunları doluyor, çerezleri yüklemek günlüğe satır ekliyor"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Kick ödüllerini otomatik alma, daha hafif popup"
+    "message": "v2.6.5 - Otomatik almaya risk notu, daha güvenli test paneli"
   },
   "releaseHistoryV1Body": {
-    "message": "• Otomatik alma: Seçenekler > Bildirimler ve İzleme bölümünde \"Kick ödüllerini hazır olunca benim yerime al\" seçeneğini açarsan Daily, Weekly ve kampanya ödülleri hazır olur olmaz alınır. Bildirim ne kazandığını gösterir: emote ve nadirliği ya da XP\n• Ödül bildirimine tıklayınca artık Kick'in Ödül merkezi açılır\n• Daha hafif popup: yeni yayına başlayan kanallardaki yeşil halka yuvarlak ve akıcı, önizleme resimleri daha küçük boyutta yükleniyor, popup açılınca Kick sekmen üzerinden çok daha az istek gidiyor\n• Kick'in yeni tasarımı: sohbette biri sana yanıt verince @etiketleme bildirimi yeniden çalışıyor"
+    "message": "• Otomatik alma: seçeneğin açıklamasında artık otomatik almanın Kick hesabın için risk taşıyabileceği yazıyor. Sen açana kadar seçenek kapalı kalır\n• Test paneli: adlar, hata mesajları ve dışarıdan gelen diğer yazılar düz metin olarak gösterilir"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Kick ödül bildirimi, seri hatırlatması"
+    "message": "v2.6.4 - Kick ödüllerini otomatik alma, daha hafif popup"
   },
   "releaseHistoryV2Body": {
-    "message": "• Kick ödülleri: Daily Reward ya da bir ödül kutusu alınabilir olduğu anda, o kutunun kendi resmiyle bildirim gelir; tıklayınca Kick'in ödül penceresi açılır\n• Seri hatırlatması: Kick'in günü bitmeden 3 saat önce, bugünün Daily Reward'u henüz alınmadıysa hatırlatır\n• Ödül bildirimlerinin kendi sesleri var (Para yağmuru, Hazine sandığı); \"Olay türüne göre farklı ses\" bölümünden değiştirebilirsin\n• Reklam engelleme: ön yüklenmiş segmentlerle başlayan yayın reklamlarını da yakalar; bu, Kick'in kasımda yaptığı bir değişiklik\n• Bot skoru: BotRix ve Kicklet gibi sohbet botları artık aktif sohbetçi sayılmıyor"
+    "message": "• Otomatik alma: Seçenekler > Bildirimler ve İzleme bölümünde \"Kick ödüllerini hazır olunca benim yerime al\" seçeneğini açarsan Daily, Weekly ve kampanya ödülleri hazır olur olmaz alınır. Bildirim ne kazandığını gösterir: emote ve nadirliği ya da XP\n• Ödül bildirimine tıklayınca artık Kick'in Ödül merkezi açılır\n• Daha hafif popup: yeni yayına başlayan kanallardaki yeşil halka yuvarlak ve akıcı, önizleme resimleri daha küçük boyutta yükleniyor, popup açılınca Kick sekmen üzerinden çok daha az istek gidiyor\n• Kick'in yeni tasarımı: sohbette biri sana yanıt verince @etiketleme bildirimi yeniden çalışıyor"
   },
   "settingsBackupTitle": {
     "message": "Yedekleme ve Geri Yükleme"

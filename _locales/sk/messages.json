@@ -748,7 +748,7 @@
     "message": "Zatiaľ nikoho nesleduješ. Sleduj kanál na Kick a automaticky sa zobrazí tu."
   },
   "whatsNewBannerText": {
-    "message": "Táto verzia pridáva k automatickému vyzdvihovaniu upozornenie na riziko pre účet a robí testovací panel bezpečnejším."
+    "message": "Táto verzia opravuje smer čítania arabského textu a upravuje popisy na karte Chat."
   },
   "optGroupGeneral": {
     "message": "Všeobecné"
@@ -799,22 +799,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Upozornenie na riziko pri automatickom vyzdvihovaní, bezpečnejší testovací panel"
+    "message": "v2.6.6 - Smer arabského textu, prehľadnejšia karta Chat"
   },
   "releaseHistoryV0Body": {
-    "message": "• Automatické vyzdvihovanie: popis možnosti po novom uvádza, že automatické vyzdvihovanie môže pre tvoj účet na Kicku predstavovať riziko. Možnosť zostáva vypnutá, kým ju nezapneš\n• Testovací panel: mená, chybové hlásenia a ďalšie prichádzajúce texty sa zobrazujú ako obyčajný text"
+    "message": "• Arabčina: texty sa čítajú sprava doľava; rozloženie vyskakovacieho okna zostáva rovnaké\n• Karta Chat: popisy už v žiadnom jazyku nezasahujú pod prepínače zapnuté/vypnuté\n• Názvy streamov a kategórie sa riadia smerom čítania svojho vlastného jazyka\n• Testovací panel: stĺpce ROC, Valley, Peak a Vek sa vypĺňajú a načítanie cookies pridá riadok do záznamu"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Automatické vyzdvihovanie odmien Kick, ľahšie okno"
+    "message": "v2.6.5 - Upozornenie na riziko pri automatickom vyzdvihovaní, bezpečnejší testovací panel"
   },
   "releaseHistoryV1Body": {
-    "message": "• Automatické vyzdvihovanie: zapni „Vyzdvihovať za mňa pripravené odmeny Kick“ v časti Nastavenia > Oznámenia a monitorovanie a odmeny Daily, Weekly aj z kampaní sa vyzdvihnú hneď, ako sú pripravené. Upozornenie ukáže, čo si vyhral(a): emote a jeho vzácnosť, alebo XP\n• Kliknutie na upozornenie o odmene teraz otvorí centrum odmien Kicku\n• Ľahšie okno: zelený kruh pri kanáloch, ktoré práve začali vysielať, je okrúhly a plynulý, náhľady sa načítavajú v menšej veľkosti a pri otvorení okna ide cez tvoju kartu Kicku oveľa menej požiadaviek\n• Nový dizajn Kicku: keď ti niekto v chate odpovie, upozornenie na @zmienku opäť funguje"
+    "message": "• Automatické vyzdvihovanie: popis možnosti po novom uvádza, že automatické vyzdvihovanie môže pre tvoj účet na Kicku predstavovať riziko. Možnosť zostáva vypnutá, kým ju nezapneš\n• Testovací panel: mená, chybové hlásenia a ďalšie prichádzajúce texty sa zobrazujú ako obyčajný text"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Upozornenia na odmeny na Kicku, pripomienka série"
+    "message": "v2.6.4 - Automatické vyzdvihovanie odmien Kick, ľahšie okno"
   },
   "releaseHistoryV2Body": {
-    "message": "• Odmeny na Kicku: upozornenie hneď, ako si môžeš vyzdvihnúť Daily Reward alebo truhlicu s odmenou, s obrázkom práve tej truhlice; kliknutím sa otvorí okno odmien na Kicku\n• Pripomienka série: 3 hodiny pred koncom dňa na Kicku, ak dnešnú Daily Reward ešte nemáš vyzdvihnutú\n• Upozornenia na odmeny majú vlastné zvuky (Dážď mincí, Truhlica s pokladom), ktoré môžeš zmeniť v časti „Iný zvuk pre každú udalosť“\n• Blokovanie reklám: zachytí aj reklamy v streame, ktoré začínajú vopred načítanými segmentmi (zmena, ktorú Kick urobil v novembri)\n• Skóre botov: chatovací boti ako BotRix a Kicklet sa už nepočítajú medzi aktívnych účastníkov chatu"
+    "message": "• Automatické vyzdvihovanie: zapni „Vyzdvihovať za mňa pripravené odmeny Kick“ v časti Nastavenia > Oznámenia a monitorovanie a odmeny Daily, Weekly aj z kampaní sa vyzdvihnú hneď, ako sú pripravené. Upozornenie ukáže, čo si vyhral(a): emote a jeho vzácnosť, alebo XP\n• Kliknutie na upozornenie o odmene teraz otvorí centrum odmien Kicku\n• Ľahšie okno: zelený kruh pri kanáloch, ktoré práve začali vysielať, je okrúhly a plynulý, náhľady sa načítavajú v menšej veľkosti a pri otvorení okna ide cez tvoju kartu Kicku oveľa menej požiadaviek\n• Nový dizajn Kicku: keď ti niekto v chate odpovie, upozornenie na @zmienku opäť funguje"
   },
   "settingsBackupTitle": {
     "message": "Zálohovanie a obnovenie"

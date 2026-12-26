@@ -783,7 +783,7 @@
     "message": "You're not following anyone yet. Follow a channel on Kick and it'll show up here automatically."
   },
   "whatsNewBannerText": {
-    "message": "This version adds an account risk note to auto-claim and makes the test panel safer."
+    "message": "This version corrects the reading direction of Arabic text and tidies the descriptions in the Chat tab."
   },
   "optGroupGeneral": {
     "message": "General"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Risk note for auto-claim, safer test panel"
+    "message": "v2.6.6 - Arabic text direction, tidier Chat tab"
   },
   "releaseHistoryV0Body": {
-    "message": "• Auto-claim: the option's description now says that automatic claiming may carry a risk for your Kick account. The option stays off until you turn it on\n• Test panel: names, error messages and other incoming text are shown as plain text"
+    "message": "• Arabic: texts read from right to left; the layout of the popup stays the same\n• Chat tab: descriptions no longer run under the on/off switches, in every language\n• Stream titles and categories follow the reading direction of their own language\n• Test panel: the ROC, Valley, Peak and Age columns are filled in, and loading cookies adds a line to the log"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Auto-claim Kick rewards, lighter popup"
+    "message": "v2.6.5 - Risk note for auto-claim, safer test panel"
   },
   "releaseHistoryV1Body": {
-    "message": "• Auto-claim: turn on \"Claim ready Kick rewards for me\" in Options > Notifications & Monitoring and Daily, Weekly and campaign rewards are claimed as soon as they're ready. The notification shows what you won: the emote and its rarity, or XP\n• Clicking a reward notification now opens Kick's Rewards Hub\n• Lighter popup: the green ring for newly live channels is round and smooth, preview images load at a smaller size, and opening the popup sends far fewer requests through your Kick tab\n• Kick's new design: when someone replies to you in chat, the @mention alert works again"
+    "message": "• Auto-claim: the option's description now says that automatic claiming may carry a risk for your Kick account. The option stays off until you turn it on\n• Test panel: names, error messages and other incoming text are shown as plain text"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Kick reward alerts, streak reminder"
+    "message": "v2.6.4 - Auto-claim Kick rewards, lighter popup"
   },
   "releaseHistoryV2Body": {
-    "message": "• Kick rewards: get a notification as soon as a Daily Reward or reward case is ready to claim, with that case's own image; click it to open Kick's reward window\n• Streak reminder: 3 hours before Kick's day ends, a reminder if today's Daily Reward isn't claimed yet\n• Reward alerts have their own sounds (Coin shower, Treasure chest), which you can change under \"Different sound per event\"\n• Ad blocking: also catches stream ads that start with preloaded segments, a change Kick made in November\n• Bot score: chat bots such as BotRix and Kicklet no longer count as active chatters"
+    "message": "• Auto-claim: turn on \"Claim ready Kick rewards for me\" in Options > Notifications & Monitoring and Daily, Weekly and campaign rewards are claimed as soon as they're ready. The notification shows what you won: the emote and its rarity, or XP\n• Clicking a reward notification now opens Kick's Rewards Hub\n• Lighter popup: the green ring for newly live channels is round and smooth, preview images load at a smaller size, and opening the popup sends far fewer requests through your Kick tab\n• Kick's new design: when someone replies to you in chat, the @mention alert works again"
   },
   "settingsBackupTitle": {
     "message": "Backup & Restore"

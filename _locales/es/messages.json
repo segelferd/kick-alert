@@ -781,7 +781,7 @@
     "message": "Aún no sigues a nadie. Sigue un canal en Kick y aparecerá aquí automáticamente."
   },
   "whatsNewBannerText": {
-    "message": "Esta versión añade a la reclamación automática un aviso de riesgo para la cuenta y hace más seguro el panel de pruebas."
+    "message": "Esta versión corrige la dirección de lectura del texto árabe y ordena las descripciones de la pestaña Chat."
   },
   "optGroupGeneral": {
     "message": "General"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.5 - Aviso de riesgo en la reclamación automática, panel de pruebas más seguro"
+    "message": "v2.6.6 - Dirección del texto árabe, pestaña Chat más ordenada"
   },
   "releaseHistoryV0Body": {
-    "message": "• Reclamar automáticamente: la descripción de la opción ahora indica que la reclamación automática puede suponer un riesgo para tu cuenta de Kick. La opción sigue desactivada hasta que la actives\n• Panel de pruebas: los nombres, los mensajes de error y demás textos entrantes se muestran como texto sin formato"
+    "message": "• Árabe: los textos se leen de derecha a izquierda; el diseño del popup no cambia\n• Pestaña Chat: las descripciones ya no quedan debajo de los interruptores de activar/desactivar, en ningún idioma\n• Los títulos de los directos y las categorías siguen la dirección de lectura de su propio idioma\n• Panel de pruebas: las columnas ROC, Valley, Peak y Antigüedad se rellenan, y al cargar las cookies se añade una línea al registro"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.4 - Recompensas de Kick automáticas, popup más ligero"
+    "message": "v2.6.5 - Aviso de riesgo en la reclamación automática, panel de pruebas más seguro"
   },
   "releaseHistoryV1Body": {
-    "message": "• Reclamar automáticamente: activa \"Reclamar por mí las recompensas de Kick disponibles\" en Opciones > Notificaciones y monitoreo y las recompensas Daily, Weekly y de campaña se reclaman en cuanto están listas. El aviso muestra lo que has ganado: el emote y su rareza, o XP\n• Al hacer clic en un aviso de recompensa ahora se abre el centro de recompensas de Kick\n• Popup más ligero: el anillo verde de los canales que acaban de empezar a emitir es redondo y fluido, las vistas previas se cargan más pequeñas y al abrir el popup se envían muchas menos solicitudes por tu pestaña de Kick\n• Nuevo diseño de Kick: cuando alguien te responde en el chat, el aviso de @mención vuelve a funcionar"
+    "message": "• Reclamar automáticamente: la descripción de la opción ahora indica que la reclamación automática puede suponer un riesgo para tu cuenta de Kick. La opción sigue desactivada hasta que la actives\n• Panel de pruebas: los nombres, los mensajes de error y demás textos entrantes se muestran como texto sin formato"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.3 - Avisos de recompensas de Kick, recordatorio de racha"
+    "message": "v2.6.4 - Recompensas de Kick automáticas, popup más ligero"
   },
   "releaseHistoryV2Body": {
-    "message": "• Recompensas de Kick: un aviso en cuanto una Daily Reward o un cofre de recompensa se pueda reclamar, con la imagen de ese cofre; al hacer clic se abre la ventana de recompensas de Kick\n• Recordatorio de racha: 3 horas antes de que termine el día en Kick, un aviso si aún no has reclamado la Daily Reward de hoy\n• Los avisos de recompensa tienen sus propios sonidos (Lluvia de monedas, Cofre del tesoro), que puedes cambiar en \"Un sonido distinto por evento\"\n• Bloqueo de anuncios: también detecta los anuncios del directo que empiezan con segmentos precargados, un cambio que Kick hizo en noviembre\n• Puntuación de bots: los bots del chat como BotRix y Kicklet ya no cuentan como usuarios activos del chat"
+    "message": "• Reclamar automáticamente: activa \"Reclamar por mí las recompensas de Kick disponibles\" en Opciones > Notificaciones y monitoreo y las recompensas Daily, Weekly y de campaña se reclaman en cuanto están listas. El aviso muestra lo que has ganado: el emote y su rareza, o XP\n• Al hacer clic en un aviso de recompensa ahora se abre el centro de recompensas de Kick\n• Popup más ligero: el anillo verde de los canales que acaban de empezar a emitir es redondo y fluido, las vistas previas se cargan más pequeñas y al abrir el popup se envían muchas menos solicitudes por tu pestaña de Kick\n• Nuevo diseño de Kick: cuando alguien te responde en el chat, el aviso de @mención vuelve a funcionar"
   },
   "settingsBackupTitle": {
     "message": "Copia de seguridad y restauración"

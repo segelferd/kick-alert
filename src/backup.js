@@ -10,6 +10,7 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
   await Utils.initI18n();
+  document.documentElement.classList.toggle('ka-rtl', Utils.getCurrentLang() === 'ar'); // metin yönü: popup.css
   // v2.5.38: applyOptionsI18n() (popup.js'te) sadece #options-panel/#chat-panel
   // içindeki [data-i18n] elementlerini hedefliyor - bu sayfada o konteynerler
   // yok, o yüzden burada TÜM sayfayı tarayan basit, bağımsız bir sürüm var.
