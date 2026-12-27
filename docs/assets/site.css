@@ -216,3 +216,14 @@ html,body{overflow-x:clip}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .strip .track{animation:none}.zzz{display:none}.ninja{display:none}
 }
+
+/* ust menu: bes sitede ayni sira; telefonda ikinci satira iner, hicbir baglanti gizlenmez */
+.menu{display:flex;flex-wrap:wrap;gap:4px 22px;margin-inline-start:auto;margin-inline-end:22px;font-size:15px}
+.menu a{color:var(--muted);text-decoration:none;padding:4px 0}
+.menu a:hover,.menu a[aria-current]{color:var(--text)}
+.menu a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+@media (max-width:860px){header.top{flex-wrap:wrap;gap:12px 16px}.menu{order:3;width:100%;margin:0;gap:4px 18px}}
+.iki main section{scroll-margin-top:260px}
+.iki>.son{display:none}
+.iki:has(#tr:target,#tr :target)>.son{display:block}
+.iki:has(#tr:target,#tr :target)>.ilk,.iki:has(#tr:target,#tr :target) #en,.iki:has(#en:target) #tr,.iki:has(#en:target,#tr:target,#tr :target) main hr{display:none}
