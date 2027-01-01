@@ -119,6 +119,7 @@ const KickAPI = {
   // Retry config
   _retryDelays: [1000, 2000, 4000, 8000], // exponential backoff
   _lastBackoffUntil: 0, // timestamp - skip API calls until this time
+  _backoffNoLogin: false, // v2.6.7: bekleme girişsiz 401'den mi geldi (istek sınırı değil)
   _lastBackoffDuration: 0, // v2.3.0: son backoff süresi (adaptif uzatma için)
   _lastBackoffEndTime: 0,  // v2.3.0: son backoff bitiş zamanı (kısa sürede tekrar 403 ise uzat)
   _backoffLoadedFromStorage: false, // SW restart sonrası tek seferlik yükleme
@@ -476,18 +477,19 @@ const KickAPI = {
     if (this._backoffLoadedFromStorage) return;
     this._backoffLoadedFromStorage = true;
     try {
-      const r = await chrome.storage.local.get('_apiBackoffUntil');
+      const r = await chrome.storage.local.get(['_apiBackoffUntil', '_apiBackoffNoLogin']);
       const ts = r._apiBackoffUntil || 0;
       // Sadece gelecekteki bir timestamp ise yükle (eski/geçersiz değeri atla)
       if (ts > Date.now()) {
         this._lastBackoffUntil = ts;
+        this._backoffNoLogin = r._apiBackoffNoLogin === true;
       }
     } catch { /* sessizce devam */ }
   },
 
   async _saveBackoffToStorage(ts) {
     try {
-      await chrome.storage.local.set({ _apiBackoffUntil: ts });
+      await chrome.storage.local.set({ _apiBackoffUntil: ts, _apiBackoffNoLogin: this._backoffNoLogin });
     } catch { /* sessizce devam */ }
   },
 
@@ -497,9 +499,10 @@ const KickAPI = {
   // v2.3.0: Negatif cache de temizlenir (403 düşmüş slug'lar tekrar denenebilsin)
   async resetBackoff() {
     this._lastBackoffUntil = 0;
+    this._backoffNoLogin = false;
     this._negativeCache.clear();
     try {
-      await chrome.storage.local.remove('_apiBackoffUntil');
+      await chrome.storage.local.remove(['_apiBackoffUntil', '_apiBackoffNoLogin']);
     } catch { /* sessizce devam */ }
   },
 
@@ -606,6 +609,17 @@ const KickAPI = {
     // v2.1.0: SW restart sonrası backoff state'i storage'tan recover et
     await this._loadBackoffFromStorage();
 
+    // v2.6.7: Bekleme girişsiz 401'den geldiyse ve kullanıcı bu arada giriş yaptıysa beklemenin
+    // nedeni kalkmıştır; hemen denenir. Hâlâ girişsizse hata metnine "no login" eklenir,
+    // popup "istek sınırı" yerine giriş mesajını gösterir. Bekleme süresi değişmez.
+    if (this._backoffNoLogin && Date.now() < this._lastBackoffUntil && await this.getSessionToken()) {
+      this._backoffNoLogin = false;
+      this._lastBackoffUntil = 0;
+      this._lastBackoffDuration = 0;
+      this._saveBackoffToStorage(0);
+    }
+    const why = this._backoffNoLogin ? ' (no login)' : '';
+
     // v2.3.1: Backoff aktif ama her 2 dk'da bir session refresh ile recovery dene.
     // Eğer cookie tazelenince HTTP 200 dönerse → backoff'u kısa cooldown'a indir.
     // KRİTİK: refresh 200 dönse bile inline retry YAPMA - Cloudflare için 'recovery →
@@ -643,12 +657,12 @@ const KickAPI = {
             this._lastBackoffDuration = 0;
             this._saveBackoffToStorage(this._lastBackoffUntil);
             console.debug(`[KickAlert] Session refresh başarılı, ${NEXT_ATTEMPT_DELAY/1000}sn cooldown - şimdiki çağrı ATLANDI`);
-            throw new Error(`API recovery cooldown - retry after ${NEXT_ATTEMPT_DELAY/1000}s`);
+            throw new Error(`API recovery cooldown - retry after ${NEXT_ATTEMPT_DELAY/1000}s${why}`);
           } else {
-            throw new Error(`API backoff - retry after ${Math.ceil((this._lastBackoffUntil - Date.now()) / 1000)}s`);
+            throw new Error(`API backoff - retry after ${Math.ceil((this._lastBackoffUntil - Date.now()) / 1000)}s${why}`);
           }
         } else {
-          throw new Error(`API backoff - retry after ${Math.ceil((this._lastBackoffUntil - Date.now()) / 1000)}s`);
+          throw new Error(`API backoff - retry after ${Math.ceil((this._lastBackoffUntil - Date.now()) / 1000)}s${why}`);
         }
       }
     }
@@ -670,6 +684,7 @@ const KickAPI = {
           // Rate limited - enter backoff
           const retryAfter = parseInt(response.headers.get('Retry-After') || '30', 10);
           this._lastBackoffUntil = Date.now() + (retryAfter * 1000);
+          this._backoffNoLogin = false; // gerçek istek sınırı
           // v2.1.0: persist (SW restart'ta korunsun)
           this._saveBackoffToStorage(this._lastBackoffUntil);
           console.warn(`[KickAlert] Rate limited (429) - backing off ${retryAfter}s`);
@@ -749,6 +764,7 @@ const KickAPI = {
           }
 
           this._lastBackoffUntil = Date.now() + backoffMs;
+          this._backoffNoLogin = response.status === 401 && !hadToken;
           this._lastBackoffDuration = backoffMs;
           this._lastBackoffEndTime = this._lastBackoffUntil;
           this._saveBackoffToStorage(this._lastBackoffUntil);
@@ -760,6 +776,7 @@ const KickAPI = {
         // Success - reset backoff
         if (this._lastBackoffUntil !== 0) {
           this._lastBackoffUntil = 0;
+          this._backoffNoLogin = false;
           this._lastBackoffDuration = 0; // adaptif sıfırla - başarılı session yeni başlangıç
           // v2.1.0: storage'tan da temizle
           this._saveBackoffToStorage(0);

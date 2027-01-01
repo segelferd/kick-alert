@@ -32,6 +32,7 @@ function relayLog(level, code, text) {
 }
 
 const TRACKING_WINDOW_MS = 15 * 60 * 1000;     // 15 dk sliding window
+const MODES_CACHE_MS = 30 * 60 * 1000; // kickapi.js getChatroomModes TTL ile aynı
 const ACTIVE_CHATTER_MS = 5 * 60 * 1000;       // son 5 dk = aktif chatter
 // v2.5.91: Kick active-chatters total_count -> bizim 5 dk sayımımız. 22.10.2026
 // ölçümü: 2.800-47.000 izleyicili 8 kanal, 17 dakika, 5. dakikadan sonra 104
@@ -185,7 +186,7 @@ const BotTracker = {
       this.ensureConnection().then(() => {
         if (this.isConnected) {
           for (const [chatroomId, info] of this.channels) {
-            this._sendSubscribes(chatroomId, info.userId);
+            this._sendSubscribes(chatroomId, info.userId, info.channelId);
           }
         }
       });
@@ -210,7 +211,9 @@ const BotTracker = {
       relayLog('info', 'BOT-04', down ? `BotTracker bağlantısı ${Math.max(1, Math.round(down / 60000))} dakikalık kesintiden sonra geri geldi` : 'BotTracker bağlantısı kuruldu');
 
       for (const [chatroomId, info] of this.channels) {
-        this._sendSubscribes(chatroomId, info.userId);
+        // v2.6.7: bağlantı yokken mod olayı kaçmış olabilir; bkz. _seedModes
+        if (info.modesFromEvent) info.modesMayBeStale = true;
+        this._sendSubscribes(chatroomId, info.userId, info.channelId);
       }
 
       this.pingTimer = setInterval(() => {
@@ -243,6 +246,11 @@ const BotTracker = {
     // Chatroom mode updates: slow mode / sub-only mode
     if (data.event === 'App\\Events\\ChatroomUpdatedEvent') {
       this._handleChatroomUpdate(data);
+      return;
+    }
+    // v2.6.7: Kick'in sayfası aynı bilgiyi artık channel_{kanal id} üzerinden bu olayla alıyor
+    if (data.event === 'ChatSettingsChanged' || data.event === 'App\\Events\\ChatSettingsChanged') {
+      this._handleChatSettingsChanged(data);
       return;
     }
   },
@@ -357,9 +365,31 @@ const BotTracker = {
       info.modes.accountAge = !!payload.account_age.enabled;
       info.modesFromEvent = true;
     }
+    if (info.modesFromEvent) info.modesEventAt = Date.now();
   },
 
-  _sendSubscribes(chatroomId, userId) {
+  // v2.6.7: { settings: { channel_id, slow_mode: {enabled, duration_seconds}, ... } };
+  // alanlar web.kick.com/api/v1/channels/{id}/chat/settings yanıtıyla aynı (kickapi.js getChatroomModes)
+  _handleChatSettingsChanged(data) {
+    let s;
+    try { s = (typeof data.data === 'string' ? JSON.parse(data.data) : data.data)?.settings; } catch { return; }
+    const m = data.channel?.match(/^channel[._](\d+)$/);
+    if (!s || !m) return;
+    const channelId = Number(m[1]);
+    if (s.channel_id != null && Number(s.channel_id) !== channelId) return;
+    const info = [...this.channels.values()].find(c => c.channelId === channelId);
+    if (!info) return;
+    const modes = info.modes;
+    let any = false;
+    if (s.slow_mode) { modes.slowMode = !!s.slow_mode.enabled; modes.slowModeCooldown = modes.slowMode ? (Number(s.slow_mode.duration_seconds) || 0) : 0; any = true; }
+    if (s.subscribers_only_mode) { modes.subOnly = !!s.subscribers_only_mode.enabled; any = true; }
+    if (s.followers_only_mode) { modes.followersOnly = !!s.followers_only_mode.enabled; modes.followersMinMin = modes.followersOnly ? Math.round((Number(s.followers_only_mode.duration_seconds) || 0) / 60) : 0; any = true; }
+    if (s.emotes_only_mode) { modes.emotesOnly = !!s.emotes_only_mode.enabled; any = true; }
+    if (s.minimum_account_age) { modes.accountAge = !!s.minimum_account_age.enabled; any = true; }
+    if (any) { info.modesFromEvent = true; info.modesEventAt = Date.now(); }
+  },
+
+  _sendSubscribes(chatroomId, userId, channelId) {
     if (this.ws?.readyState !== WebSocket.OPEN) return;
     const subs = [
       `chatrooms.${chatroomId}.v2`,
@@ -370,6 +400,7 @@ const BotTracker = {
       subs.push(`channel_${userId}`);
       subs.push(`channel.${userId}`);
     }
+    if (channelId) subs.push(`channel_${channelId}`); // v2.6.7: ChatSettingsChanged
     for (const channel of subs) {
       this.ws.send(JSON.stringify({
         event: 'pusher:subscribe',
@@ -378,7 +409,7 @@ const BotTracker = {
     }
   },
 
-  _sendUnsubscribes(chatroomId, userId) {
+  _sendUnsubscribes(chatroomId, userId, channelId) {
     if (this.ws?.readyState !== WebSocket.OPEN) return;
     const subs = [
       `chatrooms.${chatroomId}.v2`,
@@ -389,6 +420,7 @@ const BotTracker = {
       subs.push(`channel_${userId}`);
       subs.push(`channel.${userId}`);
     }
+    if (channelId) subs.push(`channel_${channelId}`);
     for (const channel of subs) {
       try {
         this.ws.send(JSON.stringify({
@@ -399,30 +431,33 @@ const BotTracker = {
     }
   },
 
-  async addChannel(slug, chatroomId, userId, modes) {
+  async addChannel(slug, chatroomId, userId, modes, channelId) {
     if (this.channels.has(chatroomId)) return;
 
     this.channels.set(chatroomId, {
       slug,
       userId: userId || 0,
+      channelId: Number(channelId) || 0,
       addedAt: Date.now(), // v2.5.89: sessizlik bekçisi
       lastMsgAt: 0,
       messages: [],
       modes: { slowMode: false, slowModeCooldown: 0, subOnly: false, followersOnly: false, followersMinMin: 0, emotesOnly: false, accountAge: false },
       modesFromEvent: false,
+      modesEventAt: 0,
+      modesMayBeStale: false,
     });
     this._seedModes(chatroomId, modes);
 
     await this.ensureConnection();
     if (this.isConnected) {
-      this._sendSubscribes(chatroomId, userId);
+      this._sendSubscribes(chatroomId, userId, Number(channelId) || 0);
     }
   },
 
   removeChannel(chatroomId) {
     const info = this.channels.get(chatroomId);
     if (!info) return;
-    this._sendUnsubscribes(chatroomId, info.userId);
+    this._sendUnsubscribes(chatroomId, info.userId, info.channelId);
     this.channels.delete(chatroomId);
 
     if (this.channels.size === 0) {
@@ -446,20 +481,36 @@ const BotTracker = {
     // Add new channels
     for (const ch of newList) {
       if (!currentIds.has(ch.chatroomId)) {
-        await this.addChannel(ch.slug, ch.chatroomId, ch.userId, ch.modes);
+        await this.addChannel(ch.slug, ch.chatroomId, ch.userId, ch.modes, ch.channelId);
       } else {
         this._seedModes(ch.chatroomId, ch.modes);
+        this._learnChannelId(ch.chatroomId, Number(ch.channelId) || 0);
       }
     }
+  },
+
+  // v2.6.7: kanal kimliği takip başladıktan sonra öğrenildiyse yalnız eksik kanala abone ol.
+  // Bağlantı henüz yoksa kayıt yeter, abonelik bağlanınca gönderilir.
+  _learnChannelId(chatroomId, channelId) {
+    const info = this.channels.get(chatroomId);
+    if (!info || !channelId || info.channelId) return;
+    info.channelId = channelId;
+    if (!this.isConnected || this.ws?.readyState !== WebSocket.OPEN) return;
+    this.ws.send(JSON.stringify({ event: 'pusher:subscribe', data: { auth: '', channel: `channel_${channelId}` } }));
   },
 
   // v2.5.82: Sohbet modlarını (yavaş mod, abone modu) kanal bilgisinden başlat.
   // Önceden modlar sadece canlı ChatroomUpdatedEvent ile değişiyordu; takip
   // başladığında zaten yavaş moddaki bir kanal 1.0 çarpanla hesaplanıp skoru
-  // düşük çıkıyordu. Canlı olaydan gelen bilgi her zaman önceliklidir.
+  // düşük çıkıyordu. Canlı olaydan gelen bilgi önceliklidir.
+  // v2.6.7: olaydan sonra bağlantı koptuysa arada değişiklik kaçmış olabilir. Bu durumda
+  // kanal bilgisi yeniden kabul edilir, ama yalnız son olaydan MODES_CACHE_MS sonra:
+  // kickapi.js getChatroomModes yanıtı 30 dk önbellekte tutar, daha erken gelen değer
+  // olaydan eski olabilir. Ek istek yapılmaz.
   _seedModes(chatroomId, modes) {
     const info = this.channels.get(chatroomId);
-    if (!info || !modes || info.modesFromEvent) return;
+    if (!info || !modes) return;
+    if (info.modesFromEvent && !(info.modesMayBeStale && Date.now() - info.modesEventAt >= MODES_CACHE_MS)) return;
     info.modes = {
       slowMode: !!modes.slowMode,
       slowModeCooldown: Number(modes.slowModeCooldown) || 0,

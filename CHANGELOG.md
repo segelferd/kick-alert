@@ -5,6 +5,15 @@ meaningful milestone rather than every internal build - small consecutive
 patch versions with no user-facing change are folded into the entry that
 follows them.
 
+## v2.6.7 - More reliable chat filters, correct sign-in message
+
+- **Chat filters when switching channels:** the filters now follow you when Kick opens another channel without reloading the page (`src/chat.js`). Page changes are detected with the Navigation API plus a check once a second while the Chat features are on. Messages already in the chat when you arrive do not trigger mention or broadcaster alerts
+- **Messages made only of emotes:** the bot, user and emoji filters now apply to them; before, they were skipped. **If your emoji spam filter is on, you will see more messages blurred than before.** Word, repeated-message and mention checks still need text and skip these messages
+- **Not signed in to Kick:** the popup shows the sign-in message instead of a rate limit message while KickAlert waits before its next try (`src/kickapi.js`, `src/popup.js`). After you sign in, the next check runs without waiting
+- **Bot score:** chat mode changes (slow mode, followers-only, subscribers-only, emotes-only, account age) are also read from Kick's new `ChatSettingsChanged` event, and are refreshed after a dropped connection (`src/bot_tracker.js`). This uses one more public channel on the real-time connection that is already open
+- What's New (14 languages): new V0 entry and banner; v2.6.6 and v2.6.5 kept
+- No new strings, no new permissions, no new servers. No remote code
+
 ## v2.6.6 - Arabic text direction, tidier Chat tab
 
 - **Arabic text direction:** with the Arabic interface, texts in the popup and the backup page now read from right to left (`html.ka-rtl` in `css/popup.css`, set in `src/popup.js` and `src/backup.js`). Only the text direction changes: rows, icons, switches and sliders stay where they are

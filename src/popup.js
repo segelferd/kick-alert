@@ -499,6 +499,10 @@ function _pickFetchErrorKey(errorMsg) {
     // token:no → gerçekten hiç oturum çerezi yoktu, klasik "giriş yap" durumu
     return 'fetchError';
   }
+  // v2.6.7: girişsiz 401'in ardından gelen bekleme; istek sınırı değil, giriş gerekiyor
+  if (/\(no login\)$/.test(errorMsg)) {
+    return 'fetchError';
+  }
   // Cihaz tamamen offline - "giriş yap" değil, "internetini kontrol et"
   if (/^OFFLINE:/i.test(errorMsg)) {
     return 'fetchErrorOffline';

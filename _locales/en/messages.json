@@ -783,7 +783,7 @@
     "message": "You're not following anyone yet. Follow a channel on Kick and it'll show up here automatically."
   },
   "whatsNewBannerText": {
-    "message": "This version corrects the reading direction of Arabic text and tidies the descriptions in the Chat tab."
+    "message": "This version keeps the chat filters working when you switch channels and applies them to messages made only of emotes."
   },
   "optGroupGeneral": {
     "message": "General"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.6 - Arabic text direction, tidier Chat tab"
+    "message": "v2.6.7 - More reliable chat filters, correct sign-in message"
   },
   "releaseHistoryV0Body": {
-    "message": "• Arabic: texts read from right to left; the layout of the popup stays the same\n• Chat tab: descriptions no longer run under the on/off switches, in every language\n• Stream titles and categories follow the reading direction of their own language\n• Test panel: the ROC, Valley, Peak and Age columns are filled in, and loading cookies adds a line to the log"
+    "message": "• Chat filters keep working when you move to another channel without reloading the page\n• The bot, user and emoji filters also cover messages made only of emotes. If your emoji spam filter is on, you will see more messages blurred than before\n• If you are not signed in to Kick, the popup asks you to sign in instead of showing a rate limit message\n• The bot score follows chat mode changes, such as slow mode, and dropped connections more accurately"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.5 - Risk note for auto-claim, safer test panel"
+    "message": "v2.6.6 - Arabic text direction, tidier Chat tab"
   },
   "releaseHistoryV1Body": {
-    "message": "• Auto-claim: the option's description now says that automatic claiming may carry a risk for your Kick account. The option stays off until you turn it on\n• Test panel: names, error messages and other incoming text are shown as plain text"
+    "message": "• Arabic: texts read from right to left; the layout of the popup stays the same\n• Chat tab: descriptions no longer run under the on/off switches, in every language\n• Stream titles and categories follow the reading direction of their own language\n• Test panel: the ROC, Valley, Peak and Age columns are filled in, and loading cookies adds a line to the log"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.4 - Auto-claim Kick rewards, lighter popup"
+    "message": "v2.6.5 - Risk note for auto-claim, safer test panel"
   },
   "releaseHistoryV2Body": {
-    "message": "• Auto-claim: turn on \"Claim ready Kick rewards for me\" in Options > Notifications & Monitoring and Daily, Weekly and campaign rewards are claimed as soon as they're ready. The notification shows what you won: the emote and its rarity, or XP\n• Clicking a reward notification now opens Kick's Rewards Hub\n• Lighter popup: the green ring for newly live channels is round and smooth, preview images load at a smaller size, and opening the popup sends far fewer requests through your Kick tab\n• Kick's new design: when someone replies to you in chat, the @mention alert works again"
+    "message": "• Auto-claim: the option's description now says that automatic claiming may carry a risk for your Kick account. The option stays off until you turn it on\n• Test panel: names, error messages and other incoming text are shown as plain text"
   },
   "settingsBackupTitle": {
     "message": "Backup & Restore"

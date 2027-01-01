@@ -781,7 +781,7 @@
     "message": "Aún no sigues a nadie. Sigue un canal en Kick y aparecerá aquí automáticamente."
   },
   "whatsNewBannerText": {
-    "message": "Esta versión corrige la dirección de lectura del texto árabe y ordena las descripciones de la pestaña Chat."
+    "message": "En esta versión los filtros de chat también funcionan al cambiar de canal y se aplican a los mensajes formados solo por emotes."
   },
   "optGroupGeneral": {
     "message": "General"
@@ -832,22 +832,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.6 - Dirección del texto árabe, pestaña Chat más ordenada"
+    "message": "v2.6.7 - Filtros de chat más fiables, mensaje de inicio de sesión correcto"
   },
   "releaseHistoryV0Body": {
-    "message": "• Árabe: los textos se leen de derecha a izquierda; el diseño del popup no cambia\n• Pestaña Chat: las descripciones ya no quedan debajo de los interruptores de activar/desactivar, en ningún idioma\n• Los títulos de los directos y las categorías siguen la dirección de lectura de su propio idioma\n• Panel de pruebas: las columnas ROC, Valley, Peak y Antigüedad se rellenan, y al cargar las cookies se añade una línea al registro"
+    "message": "• Los filtros de chat siguen funcionando cuando pasas a otro canal sin recargar la página\n• Los filtros de bots, usuarios y emojis también se aplican a los mensajes formados solo por emotes. Si tienes activado el filtro de spam de emojis, verás más mensajes difuminados que antes\n• Si no has iniciado sesión en Kick, el popup te pide que inicies sesión en lugar de mostrar un límite de solicitudes\n• La puntuación de bots sigue con más precisión los cambios de modo del chat, como el modo lento, y los cortes de conexión"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.5 - Aviso de riesgo en la reclamación automática, panel de pruebas más seguro"
+    "message": "v2.6.6 - Dirección del texto árabe, pestaña Chat más ordenada"
   },
   "releaseHistoryV1Body": {
-    "message": "• Reclamar automáticamente: la descripción de la opción ahora indica que la reclamación automática puede suponer un riesgo para tu cuenta de Kick. La opción sigue desactivada hasta que la actives\n• Panel de pruebas: los nombres, los mensajes de error y demás textos entrantes se muestran como texto sin formato"
+    "message": "• Árabe: los textos se leen de derecha a izquierda; el diseño del popup no cambia\n• Pestaña Chat: las descripciones ya no quedan debajo de los interruptores de activar/desactivar, en ningún idioma\n• Los títulos de los directos y las categorías siguen la dirección de lectura de su propio idioma\n• Panel de pruebas: las columnas ROC, Valley, Peak y Antigüedad se rellenan, y al cargar las cookies se añade una línea al registro"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.4 - Recompensas de Kick automáticas, popup más ligero"
+    "message": "v2.6.5 - Aviso de riesgo en la reclamación automática, panel de pruebas más seguro"
   },
   "releaseHistoryV2Body": {
-    "message": "• Reclamar automáticamente: activa \"Reclamar por mí las recompensas de Kick disponibles\" en Opciones > Notificaciones y monitoreo y las recompensas Daily, Weekly y de campaña se reclaman en cuanto están listas. El aviso muestra lo que has ganado: el emote y su rareza, o XP\n• Al hacer clic en un aviso de recompensa ahora se abre el centro de recompensas de Kick\n• Popup más ligero: el anillo verde de los canales que acaban de empezar a emitir es redondo y fluido, las vistas previas se cargan más pequeñas y al abrir el popup se envían muchas menos solicitudes por tu pestaña de Kick\n• Nuevo diseño de Kick: cuando alguien te responde en el chat, el aviso de @mención vuelve a funcionar"
+    "message": "• Reclamar automáticamente: la descripción de la opción ahora indica que la reclamación automática puede suponer un riesgo para tu cuenta de Kick. La opción sigue desactivada hasta que la actives\n• Panel de pruebas: los nombres, los mensajes de error y demás textos entrantes se muestran como texto sin formato"
   },
   "settingsBackupTitle": {
     "message": "Copia de seguridad y restauración"

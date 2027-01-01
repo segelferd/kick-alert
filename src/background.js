@@ -2262,6 +2262,7 @@ async function syncBotTracker(channels) {
           slug: ch.channelSlug,
           chatroomId,
           userId: 0, // Pusher chat subscribe için chatroomId yeterli
+          channelId: Number(await Storage.getChannelId(ch.channelSlug)) || 0, // v2.6.7: ChatSettingsChanged için
           modes,
         });
       }

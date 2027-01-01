@@ -783,7 +783,7 @@
     "message": "Du folgst noch niemandem. Folge einem Kanal auf Kick, und er erscheint hier automatisch."
   },
   "whatsNewBannerText": {
-    "message": "Diese Version korrigiert die Leserichtung arabischer Texte und ordnet die Beschreibungen im Chat-Tab."
+    "message": "In dieser Version funktionieren die Chat-Filter auch nach einem Kanalwechsel und gelten auch für Nachrichten, die nur aus Emotes bestehen."
   },
   "optGroupGeneral": {
     "message": "Allgemein"
@@ -834,22 +834,22 @@
     "description": "Tooltip on the top-right link that opens kick.com."
   },
   "releaseHistoryV0Label": {
-    "message": "v2.6.6 - Arabische Textrichtung, aufgeräumterer Chat-Tab"
+    "message": "v2.6.7 - Zuverlässigere Chat-Filter, richtige Anmeldemeldung"
   },
   "releaseHistoryV0Body": {
-    "message": "• Arabisch: Texte werden von rechts nach links gelesen; das Layout des Popups bleibt gleich\n• Chat-Tab: Beschreibungen laufen in keiner Sprache mehr unter die Ein/Aus-Schalter\n• Stream-Titel und Kategorien folgen der Leserichtung ihrer eigenen Sprache\n• Testpanel: Die Spalten ROC, Valley, Peak und Alter werden ausgefüllt, und das Laden der Cookies fügt dem Protokoll eine Zeile hinzu"
+    "message": "• Die Chat-Filter funktionieren weiter, wenn du ohne Neuladen der Seite zu einem anderen Kanal wechselst\n• Bot-, Nutzer- und Emoji-Filter gelten auch für Nachrichten, die nur aus Emotes bestehen. Ist dein Emoji-Spam-Filter an, siehst du mehr verwischte Nachrichten als bisher\n• Wenn du nicht bei Kick angemeldet bist, bittet dich das Popup um die Anmeldung, statt ein Anfragelimit zu melden\n• Der Bot-Score berücksichtigt Änderungen des Chat-Modus, etwa den langsamen Modus, und Verbindungsabbrüche genauer"
   },
   "releaseHistoryV1Label": {
-    "message": "v2.6.5 - Risikohinweis beim automatischen Abholen, sichereres Testpanel"
+    "message": "v2.6.6 - Arabische Textrichtung, aufgeräumterer Chat-Tab"
   },
   "releaseHistoryV1Body": {
-    "message": "• Automatisch abholen: In der Beschreibung der Option steht jetzt, dass das automatische Abholen ein Risiko für dein Kick-Konto bedeuten kann. Die Option bleibt aus, bis du sie einschaltest\n• Testpanel: Namen, Fehlermeldungen und andere eingehende Texte werden als reiner Text angezeigt"
+    "message": "• Arabisch: Texte werden von rechts nach links gelesen; das Layout des Popups bleibt gleich\n• Chat-Tab: Beschreibungen laufen in keiner Sprache mehr unter die Ein/Aus-Schalter\n• Stream-Titel und Kategorien folgen der Leserichtung ihrer eigenen Sprache\n• Testpanel: Die Spalten ROC, Valley, Peak und Alter werden ausgefüllt, und das Laden der Cookies fügt dem Protokoll eine Zeile hinzu"
   },
   "releaseHistoryV2Label": {
-    "message": "v2.6.4 - Kick-Belohnungen automatisch abholen, schlankeres Popup"
+    "message": "v2.6.5 - Risikohinweis beim automatischen Abholen, sichereres Testpanel"
   },
   "releaseHistoryV2Body": {
-    "message": "• Automatisch abholen: Schalte unter Optionen > Benachrichtigungen & Überwachung „Verfügbare Kick-Belohnungen für mich abholen“ ein, dann werden Daily-, Weekly- und Kampagnenbelohnungen abgeholt, sobald sie bereit sind. Die Benachrichtigung zeigt, was du gewonnen hast: das Emote und seine Seltenheit oder XP\n• Ein Klick auf eine Belohnungsbenachrichtigung öffnet jetzt Kicks Belohnungszentrum\n• Schlankeres Popup: Der grüne Ring bei Kanälen, die gerade live gegangen sind, ist rund und flüssig, Vorschaubilder laden in kleinerer Größe, und beim Öffnen gehen deutlich weniger Anfragen über deinen Kick-Tab\n• Kicks neues Design: Wenn dir jemand im Chat antwortet, funktioniert die @Erwähnungs-Benachrichtigung wieder"
+    "message": "• Automatisch abholen: In der Beschreibung der Option steht jetzt, dass das automatische Abholen ein Risiko für dein Kick-Konto bedeuten kann. Die Option bleibt aus, bis du sie einschaltest\n• Testpanel: Namen, Fehlermeldungen und andere eingehende Texte werden als reiner Text angezeigt"
   },
   "settingsBackupTitle": {
     "message": "Sicherung & Wiederherstellung"

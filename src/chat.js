@@ -33,13 +33,15 @@
     'contact', 'about', 'settings', 'wallet', 'subscriptions',
     'inventory', 'messages', 'notifications', 'drops', 'clips',
     'leaderboards', 'store', 'events', 'help', 'signup', 'login',
-    'api', 'vods', 'channels', 'home', 'watch',
+    'api', 'vods', 'channels', 'home', 'watch', 'category', 'rewards-hub',
   ]);
-  const slug = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
-  if (!slug || NON_CHANNEL.has(slug)) {
-    console.debug('[KickAlert Chat] not a channel page, exiting');
-    return;
+  // v2.6.7: Kick sayfayı yenilemeden kanal değiştirir; betik kanal dışı sayfada da
+  // kalır, slug her geçişte güncellenir. Kanal sayfası değilse ''.
+  function channelSlug() {
+    const s = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+    return NON_CHANNEL.has(s) ? '' : s;
   }
+  let slug = channelSlug();
 
   // ─── Proven selectors (KickKit v1.0.0 verified) ───
   const CHAT_ROOT = '#chatroom-messages';
@@ -52,11 +54,13 @@
   let settings   = null;
   let chatRoot   = null;
   let chatObs    = null;
+  let waitObs    = null; // sohbet kutusunu bekleyen gözlemci
+  let watchTimer = null; // v2.6.7: adres ve sohbet kutusu denetimi (yalnız özellik açıkken)
   // v2.5.24: Akıllı bahsedilme sesi modu için - kullanıcı sohbeti alttan
   // ne kadar kaydırmış (aşağıda değilse, en son mesajları kaçırıyor olabilir).
   let isScrolledUp = false;
   const dupMap   = new Map();
-  let stylesInjected = false;
+  let primeUntil = 0; // v2.6.7: geçişten hemen sonra dolan geçmiş mesajlar "yeni" sayılmaz (bildirim yok)
 
   // v2.5.30: Kick'in KENDİ sohbet paneli tam ekran/theater modunda kapalı mı?
   // Mo'Kick'in kodunda GÜVENİLİR bir kaynak olarak kullanılan native
@@ -154,10 +158,7 @@
 
   // ─── Styles ───
   function injectStyles() {
-    if (stylesInjected || document.getElementById('ka-chat-style')) {
-      stylesInjected = true;
-      return;
-    }
+    if (document.getElementById('ka-chat-style')) return;
     const style = document.createElement('style');
     style.id = 'ka-chat-style';
     style.textContent = `
@@ -208,7 +209,6 @@
       }
     `;
     document.head.appendChild(style);
-    stylesInjected = true;
   }
 
   // ─── Settings ───
@@ -261,6 +261,22 @@
   // GERÇEKTEN FARKLI bir mesaj içeriyorsa bunu YENİ MESAJ sayıyoruz.
   const lastSeenContent = new WeakMap();
 
+  // Bot ve kullanıcı filtresi: mesajın metnine bakmaz. İşaretlediyse true döner.
+  function filterByUser(node, username) {
+    const blurMode = !!settings.filterBlur;
+    // 1. Bot filter
+    if (settings.botFilter && (settings.botList || []).some(b => norm(b) === username)) {
+      node.classList.add(blurMode ? 'ka-blur' : 'ka-hide-bot');
+      return true;
+    }
+    // 2. User filter
+    if (settings.userFilterEnabled && (settings.userList || []).some(u => u && norm(u) === username)) {
+      node.classList.add(blurMode ? 'ka-blur' : 'ka-hide-user');
+      return true;
+    }
+    return false;
+  }
+
   function processMessage(node, isNew, isPriming) {
     if (!node || !node.hasAttribute || !node.hasAttribute('data-index')) return;
 
@@ -276,7 +292,17 @@
     const text     = textSpan?.textContent?.trim() || '';
     const blurMode = !!settings.filterBlur;
 
-    if (!username || !text) return;
+    if (!username) return;
+    if (!text) {
+      // v2.6.7: yalnız emote'lu mesaj. Bot, kullanıcı ve emoji filtresi uygulanır; metne
+      // bakan filtreler ile etiket ve yayıncı bildirimi bu mesajları eskisi gibi atlar.
+      const emotes = node.querySelectorAll('[data-emote-id]').length;
+      if (emotes && !filterByUser(node, username) &&
+          settings.emojiFilter && emotes >= (settings.emojiThreshold || 10)) {
+        node.classList.add('ka-emoji-spam');
+      }
+      return;
+    }
 
     // v2.5.26: recycled (isNew=false) bir node'un içeriği, o node için EN SON
     // gördüğümüzden FARKLIYSA, bu aslında yeni bir mesajdır - isNew'ı buna
@@ -289,21 +315,8 @@
     }
     lastSeenContent.set(node, contentKey);
 
-    // 1. Bot filter
-    if (settings.botFilter && (settings.botList || []).length) {
-      if (settings.botList.some(b => norm(b) === username)) {
-        node.classList.add(blurMode ? 'ka-blur' : 'ka-hide-bot');
-        return;
-      }
-    }
-
-    // 2. User filter
-    if (settings.userFilterEnabled && (settings.userList || []).length) {
-      if (settings.userList.some(u => u && norm(u) === username)) {
-        node.classList.add(blurMode ? 'ka-blur' : 'ka-hide-user');
-        return;
-      }
-    }
+    // 1-2. Bot and user filters
+    if (filterByUser(node, username)) return;
 
     // 3. Word filter
     if (settings.wordFilterEnabled && (settings.wordList || []).length) {
@@ -421,18 +434,21 @@
   }
 
   // ─── Observer ───
+  const SCROLL_THRESHOLD = 100;
+  function onChatScroll(e) {
+    const root = e.currentTarget;
+    isScrolledUp = root.scrollHeight - root.scrollTop - root.clientHeight > SCROLL_THRESHOLD;
+  }
+
   function startObserver(root) {
-    chatObs && chatObs.disconnect();
+    stopObserver();
     chatRoot = root;
+    isScrolledUp = false;
 
     // v2.5.24: Sohbetin alttan uzaklığını izle - akıllı bahsedilme sesi
     // modu için. Basit bir eşik (100px) kullanıyoruz, hassas bir ölçüm
     // gerekmiyor, sadece "kullanıcı en son mesajları takip ediyor mu" sinyali.
-    const SCROLL_THRESHOLD = 100;
-    root.addEventListener('scroll', () => {
-      const distanceFromBottom = root.scrollHeight - root.scrollTop - root.clientHeight;
-      isScrolledUp = distanceFromBottom > SCROLL_THRESHOLD;
-    }, { passive: true });
+    root.addEventListener('scroll', onChatScroll, { passive: true });
 
     chatObs = new MutationObserver(mutations => {
       const recycled = new Set();
@@ -460,8 +476,9 @@
         }
       }
 
-      recycled.forEach(n => { if (!added.has(n)) processMessage(n, false); });
-      added.forEach(n => processMessage(n, true));
+      const prime = Date.now() < primeUntil;
+      recycled.forEach(n => { if (!added.has(n)) processMessage(n, false, prime); });
+      added.forEach(n => processMessage(n, !prime, prime));
     });
 
     chatObs.observe(root, {
@@ -478,14 +495,34 @@
     console.debug('[KickAlert Chat] observer started on ' + slug);
   }
 
+  // v2.6.7: Geçişte Kick önceki kanalın sohbetini gizleyip sayfada tutabiliyor; aynı
+  // kimlikle iki kutu olur. Ekranda görünen seçilir, hiçbiri görünmüyorsa eldeki korunur.
+  function findChatRoot() {
+    const all = document.querySelectorAll(CHAT_ROOT);
+    if (all.length < 2) return all[0] || null;
+    const list = [...all];
+    return list.find(e => e.getClientRects().length > 0) || (list.includes(chatRoot) ? chatRoot : list[list.length - 1]);
+  }
+
   function waitForChat(cb) {
-    const el = document.querySelector(CHAT_ROOT);
+    const el = findChatRoot();
     if (el) { cb(el); return; }
-    const obs = new MutationObserver(() => {
-      const found = document.querySelector(CHAT_ROOT);
-      if (found) { obs.disconnect(); cb(found); }
+    waitObs && waitObs.disconnect();
+    waitObs = new MutationObserver(() => {
+      const found = findChatRoot();
+      if (found) cb(found); // startObserver bekleyen gözlemciyi kapatır
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    waitObs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function clearMarks(root) {
+    root.querySelectorAll(MSG_SEL).forEach(n => {
+      n.classList.remove(
+        'ka-hide-bot', 'ka-hide-user', 'ka-hide-word', 'ka-hide-dup',
+        'ka-blur', 'ka-emoji-spam', 'ka-fav-msg', 'ka-keyword', 'ka-mention'
+      );
+      n.style.removeProperty('--ka-fav-color');
+    });
   }
 
   function reprocessAll() {
@@ -494,34 +531,31 @@
       // Defensive: remove ALL our classes from every node FIRST, then re-evaluate.
       // Prevents stale ka-emoji-spam / ka-blur from lingering when a switch is turned off
       // while virtual-scroll DOM nodes are off-screen or detached.
-      chatRoot.querySelectorAll(MSG_SEL).forEach(n => {
-        n.classList.remove(
-          'ka-hide-bot', 'ka-hide-user', 'ka-hide-word', 'ka-hide-dup',
-          'ka-blur', 'ka-emoji-spam', 'ka-fav-msg', 'ka-keyword', 'ka-mention'
-        );
-        n.style.removeProperty('--ka-fav-color');
-      });
+      clearMarks(chatRoot);
       chatRoot.querySelectorAll(MSG_SEL).forEach(n => processMessage(n, false));
     }
   }
 
-  function disable() {
-    const html = document.documentElement;
-    html.classList.remove('ka-chat-active');
+  // Eski sohbet kutusunun bütün gözlemcilerini ve işaretlerini bırakır
+  function stopObserver() {
+    waitObs && waitObs.disconnect();
     chatObs && chatObs.disconnect();
-    chatObs = null;
+    waitObs = chatObs = null;
     if (chatRoot) {
-      chatRoot.querySelectorAll(MSG_SEL).forEach(node => {
-        node.classList.remove(
-          'ka-hide-bot', 'ka-hide-user', 'ka-hide-word', 'ka-hide-dup',
-          'ka-blur', 'ka-emoji-spam', 'ka-fav-msg', 'ka-keyword', 'ka-mention'
-        );
-        node.style.removeProperty('--ka-fav-color');
-      });
+      chatRoot.removeEventListener('scroll', onChatScroll);
+      clearMarks(chatRoot);
     }
+    chatRoot = null;
+  }
+
+  function disable() {
+    document.documentElement.classList.remove('ka-chat-active');
+    stopObserver();
+    dupMap.clear();
   }
 
   function activate() {
+    if (!slug) { disable(); return; }
     injectStyles();
     document.documentElement.classList.add('ka-chat-active');
     waitForChat(startObserver);
@@ -535,62 +569,59 @@
     try {
       loadSettings(() => {
         if (!enabled) {
+          stopWatch();
           disable();
           return;
         }
-        injectStyles();
-        document.documentElement.classList.add('ka-chat-active');
-        if (!chatRoot || !document.contains(chatRoot)) {
-          waitForChat(startObserver);
-        } else {
-          reprocessAll();
-        }
+        startWatch();
+        if (slug && chatRoot && document.contains(chatRoot)) reprocessAll();
+        else activate();
       });
     } catch (_) {}
   });
 
-  // v2.5.12: SPA navigasyon tespiti - eskiden document.body'nin TÜM alt
-  // ağacını (subtree:true), sayfa açık olduğu sürece HİÇ DURMADAN izleyen
-  // bir MutationObserver kullanıyorduk, sadece URL değişip değişmediğini
-  // kontrol etmek için. Bu, Kick'in kendi React uygulamasının YOĞUN DOM
-  // değişikliği yaptığı anlarda (örn. yayın kapanışı - oynatıcı kaldırılıp
-  // "offline" kapağı eklenirken) gereksiz ek yük bindiriyor olabilirdi -
-  // tam da kullanıcının "yayın kapanınca oynatıcı takılı kalıyor" raporuyla
-  // aynı zamanlamada. Artık History API'sini doğrudan kancalayan, DOM'a hiç
-  // dokunmayan bir yönteme geçiyoruz (adblock-worker-hook.js'te zaten
-  // kullandığımız aynı desen) - sıfır sürekli DOM izleme maliyeti.
-  let lastUrl = location.href;
-  function checkSpaNavigation() {
-    if (location.href === lastUrl) return;
-    lastUrl = location.href;
-    const newSlug = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
-    if (NON_CHANNEL.has(newSlug)) return;
-    chatObs && chatObs.disconnect();
-    chatRoot = null;
-    dupMap.clear();
-    if (enabled) {
-      setTimeout(() => waitForChat(startObserver), 600);
+  // ─── Sayfa içi geçiş (v2.6.7) ───
+  // İçerik betiği ayrı bir dünyada çalışır: Kick'in kendi pushState çağrıları burada
+  // kancalanamaz (v2.5.12'deki kanca hiç tetiklenmiyordu). Navigation API olayı geçişi
+  // hemen bildirir; saniyelik denetim hem onun olmadığı tarayıcıyı hem de Kick'in sohbet
+  // kutusunu adres değişmeden yenilediği durumu yakalar. İkisi de DOM ağacını izlemez.
+  function checkPage() {
+    if (!enabled) return;
+    const s = channelSlug();
+    if (s !== slug) {
+      slug = s;
+      primeUntil = Date.now() + 3000;
+      disable();
+      activate();
+      return;
     }
+    if (!slug) return;
+    const root = findChatRoot();
+    if (root && root !== chatRoot) startObserver(root);
+    else if (!root && chatRoot) stopObserver(); // kutu sayfadan kaldırıldı; yenisi gelirse üstteki satır bağlanır
   }
-  try {
-    ['pushState', 'replaceState'].forEach(m => {
-      const orig = history[m];
-      if (typeof orig === 'function') {
-        history[m] = function () {
-          const r = orig.apply(this, arguments);
-          try { checkSpaNavigation(); } catch (e) {}
-          return r;
-        };
-      }
-    });
-    window.addEventListener('popstate', checkSpaNavigation);
-  } catch (e) {}
+  function startWatch() {
+    slug = channelSlug();
+    if (watchTimer) return;
+    watchTimer = setInterval(() => {
+      // Eklenti güncellendiyse yetim kalan kopya kendini durdurur
+      if (typeof kaContextAlive === 'function' && !kaContextAlive()) { enabled = false; stopWatch(); disable(); return; }
+      checkPage();
+    }, 1000);
+  }
+  function stopWatch() {
+    clearInterval(watchTimer);
+    watchTimer = null;
+  }
+  try { if (window.navigation) window.navigation.addEventListener('currententrychange', checkPage); } catch (e) {}
+  window.addEventListener('popstate', checkPage);
 
   // Init
   loadThrottle();
   loadSettings(() => {
     console.debug('[KickAlert Chat] enabled=' + enabled + ' slug=' + slug);
     if (!enabled) return;
+    startWatch();
     activate();
   });
 
